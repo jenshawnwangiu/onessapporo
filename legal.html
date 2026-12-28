@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>特定商取引法に基づく表記・キャンセルポリシー｜北狐之宿 ONE’s SAPPORO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Serif+TC:wght@200;300;400;500;700&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbfcfc;--card:#ffffff;--ink:#23272c;--mut:#646b73;--em:#2f4a62;--line:#e1e6ea;--serif:"Shippori Mincho","Noto Serif TC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#ffffff,#f1f4f7);color:var(--ink);font:16px/1.85 "Noto Sans TC",system-ui,sans-serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(4vw,16px);border-bottom:1px solid var(--line)}
+header a{color:var(--ink);text-decoration:none;font:500 20px var(--serif);letter-spacing:.06em}
+.lang{display:flex;gap:4px}
+.lang button{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:13px inherit;cursor:pointer;min-height:34px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:900px;margin:0 auto;padding:48px max(5vw,16px) 80px}
+h1{font:500 clamp(26px,3.4vw,38px)/1.4 var(--serif);letter-spacing:.04em;margin:0 0 8px}
+h2{font:500 22px var(--serif);margin:56px 0 14px;padding-top:8px;border-top:1px solid var(--line)}
+.lead{color:var(--mut);margin:0 0 24px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:14px 10px;border-bottom:1px solid var(--line)}
+th{width:30%;font-weight:400;color:var(--mut)}
+td{white-space:pre-line}
+.tbd{color:#a85f00;background:#fff4e0;border-bottom:1px dashed #a85f00}
+.pol{list-style:none;padding:0;margin:0}
+.pol li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pol b{font-weight:500}
+.note{color:var(--mut);font-size:14px;white-space:pre-line}
+footer{border-top:1px solid var(--line);padding:22px max(4vw,16px);color:var(--mut);font-size:14px}
+footer a{color:inherit}
+@media(max-width:600px){th,td{display:block;width:100%;padding:6px 0}th{padding-top:14px;border:0}}
+</style>
+</head>
+<body>
+<header><a href="index.html" id="home">北狐之宿 ONE’s SAPPORO</a>
+<div class="lang" role="group" aria-label="language"><button data-l="ja" aria-pressed="true">日本語</button><button data-l="zh">中文</button><button data-l="en">EN</button><button data-l="ko">한국어</button></div></header>
+<main id="m"></main>
+<footer id="f"></footer>
+<script>
+// 【 】 = Try 尚未提供的資料，上線前填入
+const TBD=s=>`<span class="tbd">【${s}】</span>`;
+const D={
+ja:{t:'特定商取引法に基づく表記',l:'当サイトでの宿泊予約・決済に関する表示です。',
+rows:[['販売事業者','株式会社トライ'],['運営統括責任者',TBD('代表者氏名')],['所在地',TBD('株式会社トライ 本店所在地')],['電話番号','080-6061-6347（受付 9:00〜21:00、緊急時は24時間）'],['メールアドレス','tryerr.staff+ones@gmail.com'],['施設',`北狐之宿 ONE’s SAPPORO（7室）\n北海道札幌市中央区北1条西19丁目1-17\n住宅宿泊事業者：日本王様合同会社\n住宅宿泊事業 届出番号：M010059949 ほか ${TBD('7室分の届出番号')}\n住宅宿泊管理業者：株式会社トライ ${TBD('管理業者登録番号')}`],['販売価格','各客室・各日の料金は予約画面に表示（消費税・清掃料込み）。'],['商品代金以外の必要料金','札幌市宿泊税（宿泊料金に応じて1人1泊200円〜）を別途申し受ける場合があります。インターネット接続料等はお客様のご負担となります。'],['お支払い方法','クレジットカード（Visa / Mastercard / JCB / American Express）、Apple Pay、Google Pay'],['お支払い時期','ご予約確定時にお支払いいただきます。'],['サービスの提供時期','ご予約の宿泊日。チェックイン 15:00以降、チェックアウト 10:00まで。'],['キャンセル・返金','下記「キャンセルポリシー」のとおり。返金は決済に使用したカードへ行い、カード会社により反映まで数日〜数週間かかる場合があります。'],['宿泊者名簿','住宅宿泊事業法に基づき、宿泊者全員の氏名・住所・職業、外国籍の方は国籍・旅券番号の提示が必要です。']],
+pt:'キャンセルポリシー',pl:'キャンセル料は宿泊料金の総額に対して以下のとおりです。',
+pol:[['チェックイン14日前まで','無料（全額返金）'],['13日前〜2日前','宿泊料金の50%'],['前日・当日・連絡なしの不泊','宿泊料金の100%']],
+pn:'・日付の変更は空室がある場合に限り、チェックイン14日前まで無料で承ります。\n・天災・交通機関の運休など、お客様の責によらない事由で宿泊できない場合はご相談ください。\n・宿泊人数の超過、パーティー、騒音（22:00〜8:00）、施設の損傷があった場合は、ご退去をお願いし、損害の実費を請求することがあります。'},
+zh:{t:'特定商取引法標示',l:'本網站訂房與付款相關的法定標示。',
+rows:[['銷售業者','株式會社トライ（Try Co., Ltd.）'],['負責人',TBD('代表者姓名')],['地址',TBD('株式會社トライ 公司地址')],['電話','080-6061-6347（9:00–21:00，緊急情況 24 小時）'],['Email','tryerr.staff+ones@gmail.com'],['設施',`北狐之宿 ONE’s SAPPORO（7 間房）\n北海道札幌市中央區北1條西19丁目1-17\n住宅宿泊事業者：日本王様合同會社\n届出番號：M010059949 等 ${TBD('7 間房的届出番號')}\n住宅宿泊管理業者：株式會社トライ ${TBD('管理業者登錄番號')}`],['價格','各房、各日的價格以訂房頁面為準（含消費稅與清潔費）。'],['其他費用','札幌市住宿稅（依房價每人每晚 200 日圓起）可能另外收取。'],['付款方式','信用卡（Visa / Mastercard / JCB / American Express）、Apple Pay、Google Pay'],['付款時間','訂房確認時付款。'],['服務提供時間','預訂的住宿日。15:00 後入住，10:00 前退房。'],['取消與退款','依下方「取消政策」。退款退回原付款卡片，入帳時間依發卡銀行而定，可能需要數天至數週。'],['住宿登記','依日本住宅宿泊事業法，所有住客需提供姓名、地址、職業；外國籍住客需提供國籍與護照號碼。']],
+pt:'取消政策',pl:'取消費以住宿總金額計算：',
+pol:[['入住 14 天前（含）以前','免費（全額退款）'],['入住前 13 天～2 天','住宿費的 50%'],['前一天、當天、未入住','住宿費的 100%']],
+pn:'・改期：有空房時，入住 14 天前以前可免費改一次。\n・因天災、交通停駛等非住客原因無法入住，請與我們聯絡。\n・超過人數、開派對、夜間噪音（22:00–8:00）或損壞設施，我們可能請您離開並請求實際損害費用。'},
+en:{t:'Legal Notice (Specified Commercial Transactions Act)',l:'Disclosures for bookings and payments made on this website.',
+rows:[['Seller','Try Co., Ltd. (株式会社トライ)'],['Responsible person',TBD('Representative name')],['Address',TBD('Try Co., Ltd. registered address')],['Phone','+81 80-6061-6347 (9:00–21:00; 24h for emergencies)'],['Email','tryerr.staff+ones@gmail.com'],['Property',`Hokko no Yado ONE’s SAPPORO (7 rooms)\n1-17 Kita 1-jo Nishi 19-chome, Chuo-ku, Sapporo, Hokkaido\nOperator: Nihon Ousama LLC\nNotification No. M010059949 etc. ${TBD('numbers for all 7 rooms')}\nManagement: Try Co., Ltd. ${TBD('registration number')}`],['Price','Shown on the booking screen for each room and night (tax and cleaning included).'],['Other charges','Sapporo accommodation tax (from ¥200 per person per night, depending on the rate) may be charged separately.'],['Payment methods','Credit card (Visa / Mastercard / JCB / American Express), Apple Pay, Google Pay'],['Payment timing','At the time the booking is confirmed.'],['Service','On the booked dates. Check-in from 15:00, check-out by 10:00.'],['Cancellation & refunds','See the Cancellation Policy below. Refunds go back to the card used; your card issuer may take several days to a few weeks to post them.'],['Guest register','Japanese law requires the name, address and occupation of every guest, and the nationality and passport number of non-Japanese guests.']],
+pt:'Cancellation Policy',pl:'Cancellation fees are a percentage of the total stay price:',
+pol:[['Up to 14 days before check-in','Free (full refund)'],['13 to 2 days before','50%'],['1 day before, same day, or no-show','100%']],
+pn:'・Date changes are free up to 14 days before check-in, subject to availability.\n・If you cannot stay because of natural disasters or transport suspensions beyond your control, please contact us.\n・Exceeding the guest limit, parties, noise (22:00–8:00) or damage may result in being asked to leave and being charged for actual damages.'},
+ko:{t:'특정상거래법에 따른 표기',l:'본 사이트의 숙박 예약 및 결제에 관한 표기입니다.',
+rows:[['판매 사업자','주식회사 트라이 (株式会社トライ)'],['책임자',TBD('대표자 성명')],['주소',TBD('주식회사 트라이 본점 주소')],['전화','080-6061-6347 (9:00–21:00, 긴급 시 24시간)'],['이메일','tryerr.staff+ones@gmail.com'],['시설',`북호의 숙소 ONE’s SAPPORO (7실)\n홋카이도 삿포로시 주오구 기타1조 니시19초메 1-17\n주택숙박사업자: 일본왕님 합동회사\n신고번호: M010059949 외 ${TBD('7실 신고번호')}\n관리업자: 주식회사 트라이 ${TBD('등록번호')}`],['가격','객실·날짜별 요금은 예약 화면에 표시 (소비세·청소비 포함).'],['기타 비용','삿포로시 숙박세 (요금에 따라 1인 1박 200엔~)가 별도로 부과될 수 있습니다.'],['결제 방법','신용카드 (Visa / Mastercard / JCB / American Express), Apple Pay, Google Pay'],['결제 시기','예약 확정 시 결제합니다.'],['서비스 제공 시기','예약한 숙박일. 15:00 이후 체크인, 10:00까지 체크아웃.'],['취소·환불','아래 취소 정책에 따릅니다. 환불은 결제한 카드로 진행되며 카드사에 따라 반영까지 며칠~몇 주가 걸릴 수 있습니다.'],['숙박자 명부','일본 법률에 따라 모든 투숙객의 성명·주소·직업, 외국인은 국적·여권번호가 필요합니다.']],
+pt:'취소 정책',pl:'취소 수수료는 총 숙박 요금 기준입니다:',
+pol:[['체크인 14일 전까지','무료 (전액 환불)'],['13일 전~2일 전','50%'],['전날·당일·노쇼','100%']],
+pn:'・날짜 변경은 빈 객실이 있을 경우 체크인 14일 전까지 무료입니다.\n・천재지변, 교통 운휴 등 고객 책임이 아닌 사유로 숙박할 수 없는 경우 문의해 주세요.\n・인원 초과, 파티, 소음(22:00–8:00), 시설 파손 시 퇴실을 요청하고 실제 손해액을 청구할 수 있습니다.'}};
+const F={ja:'ホームへ戻る',zh:'回首頁',en:'Back to home',ko:'홈으로'};
+function r(l){const d=D[l];document.documentElement.lang=l=='zh'?'zh-Hant':l;
+document.getElementById('m').innerHTML=`<h1>${d.t}</h1><p class="lead">${d.l}</p><table>${d.rows.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>
+<h2 id="cancel">${d.pt}</h2><p class="lead">${d.pl}</p><ul class="pol">${d.pol.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul><p class="note">${d.pn}</p>`;
+const q=l!=='zh'?'?l='+l:'';document.getElementById('home').href='index.html'+q;
+document.getElementById('f').innerHTML=`北狐之宿 ONE’s SAPPORO｜<a href="index.html${q}">${F[l]}</a>`;
+document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>r(b.dataset.l));
+{const ql=new URLSearchParams(location.search).get('l');r(D[ql]?ql:'ja')}
+</script>
+<style>button[data-x] span{display:none}button[data-x][aria-pressed=true] span{display:inline}button[data-x] .flg{width:18px;height:12px;vertical-align:-1px}.lang button span{display:none}.lang button[aria-pressed=true] span{display:inline}.lang button .flg{margin-inline-end:0}.lang button[aria-pressed=true] .flg{margin-inline-end:5px}@media(max-width:700px){.lang button span,button[data-x] span{display:none!important}.lang button .flg{margin:0!important}}.brand{white-space:nowrap}html[lang="zh-Hant"] body,html[lang="zh-Hant"] button,html[lang="zh-Hant"] input,html[lang="zh-Hant"] select,html[lang="zh-Hant"] textarea{font-family:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif}html[lang="zh-Hant"]{--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}html[lang="zh-Hant"] h1,html[lang="zh-Hant"] h2,html[lang="zh-Hant"] h3,html[lang="zh-Hant"] .hf,html[lang="zh-Hant"] .brand{font-weight:200!important}html[lang="zh-Hant"] body{font-weight:300}html[lang="zh-Hant"] b,html[lang="zh-Hant"] strong,html[lang="zh-Hant"] .btn{font-weight:600}.brand{font-family:Georgia,"Times New Roman","Noto Serif TC",serif!important}</style>
+<script>/*x18*/(function(){var F={
+cn:['简体中文','<rect width="30" height="20" fill="#de2910"/><polygon points="5,2.2 5.94,4.9 8.8,4.96 6.52,6.7 7.35,9.44 5,7.8 2.65,9.44 3.48,6.7 1.2,4.96 4.06,4.9" fill="#ffde00"/><circle cx="10" cy="2" r=".8" fill="#ffde00"/><circle cx="12" cy="4" r=".8" fill="#ffde00"/><circle cx="12" cy="7" r=".8" fill="#ffde00"/><circle cx="10" cy="9" r=".8" fill="#ffde00"/>'],
+th:['ไทย','<rect width="30" height="20" fill="#a51931"/><rect y="3.33" width="30" height="13.34" fill="#f4f5f8"/><rect y="6.67" width="30" height="6.66" fill="#2d2a4a"/>'],
+vi:['Tiếng Việt','<rect width="30" height="20" fill="#da251d"/><polygon points="15,4 16.76,9.43 22.47,9.43 17.85,12.79 19.62,18.22 15,14.86 10.38,18.22 12.15,12.79 7.53,9.43 13.24,9.43" fill="#ffff00"/>'],
+tl:['Filipino','<rect width="30" height="10" fill="#0038a8"/><rect y="10" width="30" height="10" fill="#ce1126"/><polygon points="0,0 17.3,10 0,20" fill="#fff"/><circle cx="5.8" cy="10" r="2.4" fill="#fcd116"/>'],
+id:['Indonesia','<rect width="30" height="10" fill="#ce1126"/><rect y="10" width="30" height="10" fill="#fff"/>'],
+hi:['हिन्दी','<rect width="30" height="6.67" fill="#ff9933"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".6"/><circle cx="15" cy="10" r=".5" fill="#000080"/>']};
+var box=document.querySelector('.lang')||((document.querySelector('button[data-l]')||{}).parentNode);if(!box)return;var q=new URLSearchParams(location.search).get('l');
+function go(k){var u=new URL(location.href);if(k==='zh')u.searchParams.delete('l');else u.searchParams.set('l',k);location.href=u.toString()}
+Object.keys(F).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.x=k;b.title=F[k][0];b.setAttribute('aria-pressed','false');
+b.innerHTML='<svg class="flg" viewBox="0 0 30 20" aria-hidden="true">'+F[k][1]+'</svg><span>'+F[k][0]+'</span>';
+b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();go(k)},true);var zb=box.querySelector('button[data-l="zh"]');if(k==='cn'&&zb)zb.after(b);else box.appendChild(b)});
+box.querySelectorAll('button[data-l]').forEach(function(b){if(!b.title)b.title=(b.textContent||'').trim()});
+if(!F[q])return;
+window.W18X=q;var en=box.querySelector('button[data-l="'+(q==='cn'?'zh':'en')+'"]');if(en)en.click();
+document.documentElement.lang=q==='tl'?'fil':q==='cn'?'zh-Hans':q;
+try{var u=new URL(location.href);u.searchParams.set('l',q);history.replaceState(null,'',u.toString())}catch(e){}
+function mark(){box.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.x===q?'true':'false')})}mark();setTimeout(mark,300);
+box.querySelectorAll('button[data-l]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();go(b.dataset.l)},true)});
+var s=document.createElement('script');s.src='x18.js';document.body.appendChild(s);})();</script>
+</body>
+</html>

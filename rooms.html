@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客房・訂房｜北狐之宿 ONE’s SAPPORO 直訂</title>
+<meta name="claude:search" content="An elegant, minimal hotel-style direct-booking website with a full-height photo slideshow, slow animations and serif headings, for seven self-check-in apartments near Nishi-18-chome Station in Sapporo. Guests search by dates and number of guests, compare rooms in a results list with photos and nightly prices, open a room for its full description and gallery, and book with a card-payment step. Includes a guest message board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Serif+TC:wght@200;300;400;500;700&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbfcfc;--card:#ffffff;--ink:#23272c;--mut:#646b73;--em:#2f4a62;--on:#ffffff;--em2:#e9eef2;--pk:#f3f6f8;--line:#e1e6ea;--red:#c23a44;--night:#1d2836;--serif:"Shippori Mincho","Noto Serif TC",serif}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(180deg,#ffffff,#f1f4f7) fixed;background-color:var(--bg);color:var(--ink);font:17.5px/1.6 "Noto Sans TC","Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.2;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:2px;border:0;padding:0 16px;font-weight:700}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.btn{background:var(--em);color:var(--on);letter-spacing:.08em}.ghost{background:var(--em2);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40vw 40vw at var(--gx,20%) var(--gy,30%),rgba(255,255,255,.9),transparent 70%);animation:glow 22s ease-in-out infinite alternate}
+@keyframes glow{0%{--gx:15%;--gy:25%}50%{--gx:45%;--gy:70%}100%{--gx:25%;--gy:40%}}
+@property --gx{syntax:"<percentage>";inherits:false;initial-value:20%}
+@property --gy{syntax:"<percentage>";inherits:false;initial-value:30%}
+.rvl{opacity:0;transform:translateY(30px);transition:opacity 1.1s cubic-bezier(.2,.7,.1,1),transform 1.1s cubic-bezier(.2,.7,.1,1);transition-delay:var(--d,0s)}
+.rvl.rin{opacity:1;transform:none}
+.rvl img{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1),transform .8s ease;transition-delay:var(--d,0s)}
+.rvl.rin img{clip-path:inset(0)}
+.top .brand{letter-spacing:.06em}
+@media(prefers-reduced-motion:reduce){.rvl,.rvl img{opacity:1;transform:none;clip-path:none;transition:none}.hero::before{animation:none}}
+
+.cal{display:flex;flex-direction:column;gap:10px}
+.calh{display:flex;justify-content:space-between;align-items:center}
+.calh b{font:500 16px var(--serif)}
+.calh button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-size:16px}
+.calh button:disabled{opacity:.3;cursor:default}
+.cm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cm .wd{font-size:11px;color:var(--mut);text-align:center;padding:2px 0}
+.cm button{aspect-ratio:1/1.05;border:1px solid transparent;border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;line-height:1.1;padding:2px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:background .2s,border-color .2s}
+.cm button small{font-size:9.5px;color:var(--mut)}
+.cm button:hover:not(:disabled){border-color:var(--em)}
+.cm button.x{background:transparent;color:var(--mut);text-decoration:line-through;cursor:not-allowed}
+.cm button.x small{visibility:hidden}
+.cm button:disabled{opacity:.28;cursor:default}
+.cm button.in{background:rgba(47,74,98,.12)}
+.cm button.s,.cm button.e{background:var(--em);color:var(--on)}
+.cm button.s small,.cm button.e small{color:var(--on)}
+.cm .pad{visibility:hidden}
+.calk{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.calk i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.calhint{font-size:13px;color:var(--mut);margin:0}
+.flg{width:18px;height:12px;border-radius:2px;vertical-align:-1px;margin-inline-end:5px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+@media(max-width:700px){.lang button span{display:none}.lang .flg{margin:0}}.accsec{padding:clamp(48px,7vw,96px) max(5vw,16px)}.accsec .in{max-width:980px;margin:0 auto}.accsec h2{font-size:clamp(26px,3.2vw,40px)}
+</style>
+<script src="w18data.js"></script>
+</head>
+<body data-pg="rooms">
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;color:var(--ink);transition:background .5s,color .5s,box-shadow .5s}
+.top.solid{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;min-height:68px;max-width:none;padding-inline:max(4vw,16px)}
+.brand{font:500 21px var(--serif);letter-spacing:.06em;color:inherit;text-decoration:none}
+.top nav{display:flex;gap:clamp(8px,1.3vw,20px);align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.top nav a{color:inherit;text-decoration:none;font-size:15px;white-space:nowrap;letter-spacing:.08em;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 85%/0 1px no-repeat;transition:background-size .4s}
+.top nav a:hover{background-size:100% 1px}
+.lang{display:flex;gap:2px}
+.lang button{background:transparent;color:inherit;border:0;min-height:40px;padding:0 8px;font-weight:400;font-size:13px;opacity:.6}
+.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:620px){.top nav a.nx{display:none}.brand{font-size:17px}.top .wrap{flex-wrap:nowrap}.lang button{padding:0 3px}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:88svh;background:linear-gradient(180deg,#eef3f7 0%,#f7f9fb 60%,#ffffff 100%);color:var(--ink);position:relative;overflow:hidden}
+.htx{display:flex;flex-direction:column;justify-content:flex-end;padding:120px max(5vw,16px) clamp(40px,7vh,90px)}
+.hk{font-size:15.5px;letter-spacing:.12em;opacity:.75;margin:0 0 22px}
+.hero p.hf,.hf{font-family:var(--serif);font-size:clamp(19px,2vw,26px);color:var(--ink);letter-spacing:.08em;margin:18px 0 0;opacity:.95}
+.hero h1{font-size:clamp(34px,4.1vw,66px);line-height:1.3;font-weight:500;letter-spacing:.04em}
+.hero p{color:var(--mut);margin:22px 0 0;max-width:28em;line-height:1.9;font-size:clamp(16.5px,1.3vw,19px)}
+.rise{animation:rise 1.4s cubic-bezier(.2,.7,.1,1) both}
+.rise.d1{animation-delay:.15s}.rise.d2{animation-delay:.35s}.rise.d3{animation-delay:.6s}
+@keyframes rise{from{transform:translateY(28px);opacity:0}}
+.show{position:relative;overflow:hidden;align-self:center;justify-self:center;width:min(640px,96%);aspect-ratio:3/2;margin:96px 0 48px;border-radius:2px}
+.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease;filter:saturate(.8) contrast(.86) brightness(1.06)}
+.show img.on{opacity:1;animation:kb 9s linear both;image-rendering:auto}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.05)}}
+.show::before{content:none}
+.prog{position:absolute;left:24px;right:24px;bottom:22px;display:flex;gap:8px;z-index:2}
+.prog button{flex:1;min-height:24px;padding:0;background:none;border:0;display:flex;align-items:center}
+.prog i{display:block;height:2px;width:100%;background:#23272c33;position:relative;overflow:hidden}
+.prog .on i::after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:left;animation:pg 7s linear both}
+@keyframes pg{from{transform:scaleX(0)}}
+.scr{position:absolute;left:max(5vw,16px);bottom:0;width:1px;height:50px;background:#23272c33;overflow:hidden}
+.scr::after{content:"";position:absolute;inset:0;background:var(--ink);animation:sc 2.4s ease-in-out infinite}
+@keyframes sc{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+.htx{position:relative}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.show{order:-1;width:auto;aspect-ratio:3/2;justify-self:stretch;margin:76px 16px 0}.htx{padding-top:36px}.scr{display:none}}
+.sbar{background:var(--bg);border-bottom:1px solid var(--line)}
+.search{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:0;align-items:stretch;max-width:1240px;margin:0 auto;padding-inline:16px}
+.search>div{padding:16px 20px;border-inline-end:1px solid var(--line)}
+.search label{font-size:12px;color:var(--mut);display:block;letter-spacing:.08em}
+.search input,.search select{width:100%;min-height:40px;border:0;border-bottom:1px solid transparent;padding:0;background:transparent;color:var(--ink);font-family:var(--serif);font-size:18px}
+.search input:focus,.search select:focus{border-bottom-color:var(--em);outline:0}
+.search .btn{min-height:0;padding:0 clamp(24px,4vw,56px);margin-block:14px;margin-inline-start:20px}
+.demo{font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto;padding:8px 16px 0}
+@media(max-width:700px){.search{grid-template-columns:1fr 1fr}.search>div:nth-child(2){border:0}.search .btn{grid-column:span 2;margin:0 0 14px;min-height:48px}}
+.rv img{animation:zo linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+@keyframes zo{from{transform:scale(1.14)}to{transform:scale(1)}}
+.up{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+@keyframes up{from{transform:translateY(40px)}}
+.intro{padding:clamp(70px,11vw,150px) max(5vw,16px);text-align:center}
+.intro h2{font-size:clamp(26px,3.4vw,42px);line-height:1.6;letter-spacing:.05em;max-width:22em;margin:0 auto}
+.intro p{color:var(--mut);max-width:36em;margin:28px auto 0;line-height:2}
+.kf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;margin:clamp(48px,7vw,90px) auto 0;border-top:1px solid var(--line)}
+.kf div{padding:28px 10px 0}.kf div+div{border-inline-start:1px solid var(--line)}
+.kf b{display:block;font:500 clamp(40px,6vw,72px)/1 var(--serif);color:var(--em)}
+.kf b small{font-size:.32em;margin-inline-start:4px;color:var(--ink)}
+.kf span{display:block;color:var(--mut);font-size:14px;margin-top:12px}
+.strip{overflow:hidden;padding-block:6px 0}
+.track{display:flex;gap:10px;width:max-content;animation:mq 70s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+.track img{height:clamp(150px,18vw,220px);width:auto;display:block}
+@keyframes mq{to{transform:translateX(-50%)}}
+.area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(70px,10vw,140px) max(5vw,16px);max-width:1400px;margin:0 auto}
+.area .ph2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;max-width:460px}
+.area .ph2 div{overflow:hidden}.area .ph2 div:last-child{margin-bottom:-60px}
+.area .ph2 img{width:100%;aspect-ratio:9/14;object-fit:cover;display:block}
+.area h2{font-size:clamp(26px,3vw,38px);line-height:1.5;letter-spacing:.04em}
+.area p{color:var(--mut);line-height:2;margin:22px 0 0}
+.area ul{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--line)}
+.area li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.area li b{font:500 18px var(--serif);color:var(--em);white-space:nowrap}
+@media(max-width:860px){.area{grid-template-columns:1fr}.area .ph2 div:last-child{margin-bottom:0}}
+.sec-h{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,80px) 16px 8px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.sec-h h2{font-size:clamp(28px,3.4vw,44px);letter-spacing:.06em}
+
+.ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ch small{font:400 14px var(--serif);color:var(--em)}
+.fx,.card .fx{width:38px;height:38px;min-height:0;border-radius:50%;object-fit:cover;flex:none}
+.foxd{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:4px;padding:10px;margin:8px 0 14px}
+.foxd img{width:84px;height:84px;object-fit:cover;border-radius:50%}
+.foxd p{margin:0;color:var(--mut)}.foxd b{display:block;font:500 18px var(--serif);color:var(--ink)}
+.foxes{padding:clamp(56px,8vw,110px) max(5vw,16px);background:var(--bg)}
+.foxes .in{max-width:1240px;margin:0 auto}
+.foxes h2{font-size:clamp(28px,3.4vw,44px);letter-spacing:.05em}
+.foxes .lead{color:var(--mut);max-width:40em;line-height:1.9;margin:14px 0 0}
+.fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.fc{display:flex;flex-direction:column;gap:8px;background:none;border:0;padding:0;text-align:start;color:inherit;cursor:pointer}
+.fc .im{overflow:hidden;border-radius:2px;aspect-ratio:4/5;display:grid;gap:4px}
+.fc .im.two{grid-template-rows:1fr 1fr}
+.fc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.fc:hover img{transform:scale(1.04)}
+.fc .no{font-size:12px;letter-spacing:.1em;color:var(--mut)}
+.fc b{font:500 20px var(--serif)}
+.fc span{font-size:14px;color:var(--mut);line-height:1.7}
+.fc.wide{grid-column:span 2}.fc.wide .im{aspect-ratio:8/5;grid-template-columns:1fr 1fr;grid-template-rows:none}
+.fstory{font-family:var(--serif);font-size:clamp(16px,1.5vw,19px);line-height:2;max-width:44em;margin:40px 0 0;padding-inline-start:20px;border-inline-start:2px solid var(--em)}
+.fnote{font-size:13px;color:var(--mut);margin-top:24px}
+.fmore{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:12px 22px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;letter-spacing:.06em;transition:background .3s,color .3s}.fmore:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.fc.wide{grid-column:span 2}}
+</style>
+<header class="top" id="top"><div class="wrap"><a class="brand" href="#">北狐之宿 ONE’s SAPPORO</a>
+<nav aria-label="main"><a class="nx" href="#rooms" id="nav1">客房</a><a class="nx" href="#foxes" id="navX">狐狸</a><a class="nx" href="#area" id="nav2">周邊</a><a class="nx" href="#faq" id="navF">常見問答</a><a href="#contact" id="navC">留言</a><a href="#guest" id="navG">住客專區</a><a class="nx" href="brochure.html" id="navB">摺頁</a><span class="lang" role="group" aria-label="language"><button type="button" data-l="zh" aria-pressed="true"><svg class="flg" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fe0000"/><rect width="15" height="10" fill="#000095"/><polygon points="7.50,0.80 8.17,2.49 9.60,1.36 9.34,3.16 11.14,2.90 10.01,4.33 11.70,5.00 10.01,5.67 11.14,7.10 9.34,6.84 9.60,8.64 8.17,7.51 7.50,9.20 6.83,7.51 5.40,8.64 5.66,6.84 3.86,7.10 4.99,5.67 3.30,5.00 4.99,4.33 3.86,2.90 5.66,3.16 5.40,1.36 6.83,2.49" fill="#fff"/><circle cx="7.5" cy="5" r="2.1" fill="#000095"/><circle cx="7.5" cy="5" r="1.7" fill="#fff"/></svg><span>中文</span></button><button type="button" data-l="ja"><svg class="flg" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg><span>日本語</span></button><button type="button" data-l="en"><svg class="flg" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/><circle cx="1.50" cy="1.30" r=".45" fill="#fff"/><circle cx="1.50" cy="3.35" r=".45" fill="#fff"/><circle cx="1.50" cy="5.40" r=".45" fill="#fff"/><circle cx="1.50" cy="7.45" r=".45" fill="#fff"/><circle cx="1.50" cy="9.50" r=".45" fill="#fff"/><circle cx="3.75" cy="1.30" r=".45" fill="#fff"/><circle cx="3.75" cy="3.35" r=".45" fill="#fff"/><circle cx="3.75" cy="5.40" r=".45" fill="#fff"/><circle cx="3.75" cy="7.45" r=".45" fill="#fff"/><circle cx="3.75" cy="9.50" r=".45" fill="#fff"/><circle cx="6.00" cy="1.30" r=".45" fill="#fff"/><circle cx="6.00" cy="3.35" r=".45" fill="#fff"/><circle cx="6.00" cy="5.40" r=".45" fill="#fff"/><circle cx="6.00" cy="7.45" r=".45" fill="#fff"/><circle cx="6.00" cy="9.50" r=".45" fill="#fff"/><circle cx="8.25" cy="1.30" r=".45" fill="#fff"/><circle cx="8.25" cy="3.35" r=".45" fill="#fff"/><circle cx="8.25" cy="5.40" r=".45" fill="#fff"/><circle cx="8.25" cy="7.45" r=".45" fill="#fff"/><circle cx="8.25" cy="9.50" r=".45" fill="#fff"/><circle cx="10.50" cy="1.30" r=".45" fill="#fff"/><circle cx="10.50" cy="3.35" r=".45" fill="#fff"/><circle cx="10.50" cy="5.40" r=".45" fill="#fff"/><circle cx="10.50" cy="7.45" r=".45" fill="#fff"/><circle cx="10.50" cy="9.50" r=".45" fill="#fff"/></svg><span>EN</span></button><button type="button" data-l="ko"><svg class="flg" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#0047a0"/><path d="M10 10a5 5 0 0 1 10 0a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 0-5 0" fill="#cd2e3a" transform="rotate(33.7 15 10)"/><g transform="translate(6.5,4.6) rotate(-56.3)" fill="#000"><rect x="-2.6" y="-2.1" width="5.2" height="1"/><rect x="-2.6" y="-0.5" width="5.2" height="1"/><rect x="-2.6" y="1.1" width="5.2" height="1"/></g><g transform="translate(23.5,15.4) rotate(-56.3)" fill="#000"><rect x="-2.6" y="-2.1" width="2.2" height="1" /><rect x="0.4" y="-2.1" width="2.2" height="1"/><rect x="-2.6" y="-0.5" width="2.2" height="1" /><rect x="0.4" y="-0.5" width="2.2" height="1"/><rect x="-2.6" y="1.1" width="2.2" height="1" /><rect x="0.4" y="1.1" width="2.2" height="1"/></g><g transform="translate(23.5,4.6) rotate(56.3)" fill="#000"><rect x="-2.6" y="-2.1" width="2.2" height="1" /><rect x="0.4" y="-2.1" width="2.2" height="1"/><rect x="-2.6" y="-0.5" width="5.2" height="1"/><rect x="-2.6" y="1.1" width="2.2" height="1" /><rect x="0.4" y="1.1" width="2.2" height="1"/></g><g transform="translate(6.5,15.4) rotate(56.3)" fill="#000"><rect x="-2.6" y="-2.1" width="5.2" height="1"/><rect x="-2.6" y="-0.5" width="2.2" height="1" /><rect x="0.4" y="-0.5" width="2.2" height="1"/><rect x="-2.6" y="1.1" width="5.2" height="1"/></g></svg><span>한국어</span></button></span></nav></div></header>
+<section class="hero"><svg class="snowland" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3eaf1"/><stop offset="1" stop-color="#eef3f7"/></linearGradient><linearGradient id="sg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fa"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs><path d="M0 170 L120 120 L210 150 L330 92 L430 140 L560 104 L690 150 L820 96 L930 132 L1060 86 L1180 140 L1300 108 L1440 150 L1440 340 L0 340Z" fill="url(#sg1)"/><path d="M330 92 L300 106 L318 104 L336 112 L350 102Z M820 96 L792 110 L812 108 L830 116 L842 106Z M1060 86 L1030 101 L1050 99 L1068 108 L1082 97Z" fill="#fff" opacity=".9"/><path d="M0 200 Q240 178 480 196 T960 190 T1440 196 L1440 340 L0 340Z" fill="#e9eff4"/><g fill="#d3dee8"><path d="M567.5 169.5 L565.5 177.0 L569.6 177.0Z"/><path d="M567.5 173.9 L564.5 181.9 L570.5 181.9Z"/><path d="M567.5 178.4 L563.8 187.3 L571.3 187.3Z"/></g><g fill="#fff" opacity=".85"><path d="M567.5 169.5 L566.6 172.8 Q567.5 172.2 568.5 172.8Z"/><path d="M567.5 173.9 L566.2 177.5 Q567.5 176.8 568.9 177.5Z"/><path d="M567.5 178.4 L565.9 182.4 Q567.5 181.6 569.2 182.4Z"/></g><g fill="#d3dee8"><path d="M576.6 172.4 L575.0 178.4 L578.3 178.4Z"/><path d="M576.6 175.9 L574.2 182.4 L579.0 182.4Z"/><path d="M576.6 179.5 L573.6 186.6 L579.6 186.6Z"/></g><g fill="#fff" opacity=".85"><path d="M576.6 172.4 L575.9 175.1 Q576.6 174.5 577.4 175.1Z"/><path d="M576.6 175.9 L575.6 178.8 Q576.6 178.2 577.7 178.8Z"/><path d="M576.6 179.5 L575.3 182.7 Q576.6 182.1 578.0 182.7Z"/></g><g fill="#d3dee8"><path d="M1417.9 181.1 L1415.9 188.4 L1419.9 188.4Z"/><path d="M1417.9 185.4 L1415.0 193.2 L1420.8 193.2Z"/><path d="M1417.9 189.8 L1414.3 198.4 L1421.6 198.4Z"/></g><g fill="#fff" opacity=".85"><path d="M1417.9 181.1 L1417.0 184.4 Q1417.9 183.7 1418.8 184.4Z"/><path d="M1417.9 185.4 L1416.6 188.9 Q1417.9 188.2 1419.2 188.9Z"/><path d="M1417.9 189.8 L1416.3 193.6 Q1417.9 192.9 1419.6 193.6Z"/></g><g fill="#d3dee8"><path d="M158.3 182.8 L156.1 190.9 L160.5 190.9Z"/><path d="M158.3 187.6 L155.1 196.3 L161.5 196.3Z"/><path d="M158.3 192.4 L154.3 202.0 L162.3 202.0Z"/></g><g fill="#fff" opacity=".85"><path d="M158.3 182.8 L157.3 186.4 Q158.3 185.7 159.3 186.4Z"/><path d="M158.3 187.6 L156.8 191.5 Q158.3 190.7 159.7 191.5Z"/><path d="M158.3 192.4 L156.5 196.7 Q158.3 195.9 160.1 196.7Z"/></g><g fill="#d3dee8"><path d="M147.4 182.8 L145.3 190.7 L149.6 190.7Z"/><path d="M147.4 187.5 L144.3 195.9 L150.6 195.9Z"/><path d="M147.4 192.2 L143.5 201.6 L151.4 201.6Z"/></g><g fill="#fff" opacity=".85"><path d="M147.4 182.8 L146.4 186.3 Q147.4 185.6 148.4 186.3Z"/><path d="M147.4 187.5 L146.0 191.3 Q147.4 190.5 148.8 191.3Z"/><path d="M147.4 192.2 L145.6 196.4 Q147.4 195.5 149.2 196.4Z"/></g><g fill="#d3dee8"><path d="M772.7 156.7 L770.0 166.5 L775.4 166.5Z"/><path d="M772.7 162.5 L768.8 173.1 L776.7 173.1Z"/><path d="M772.7 168.4 L767.8 180.1 L777.6 180.1Z"/></g><g fill="#fff" opacity=".85"><path d="M772.7 156.7 L771.5 161.1 Q772.7 160.2 773.9 161.1Z"/><path d="M772.7 162.5 L771.0 167.3 Q772.7 166.3 774.5 167.3Z"/><path d="M772.7 168.4 L770.5 173.7 Q772.7 172.6 774.9 173.7Z"/></g><g fill="#d3dee8"><path d="M883.8 170.9 L882.3 176.3 L885.3 176.3Z"/><path d="M883.8 174.1 L881.6 179.9 L885.9 179.9Z"/><path d="M883.8 177.3 L881.1 183.7 L886.5 183.7Z"/></g><g fill="#fff" opacity=".85"><path d="M883.8 170.9 L883.1 173.3 Q883.8 172.8 884.4 173.3Z"/><path d="M883.8 174.1 L882.8 176.7 Q883.8 176.2 884.8 176.7Z"/><path d="M883.8 177.3 L882.6 180.2 Q883.8 179.6 885.0 180.2Z"/></g><g fill="#d3dee8"><path d="M299.5 186.9 L297.5 193.9 L301.4 193.9Z"/><path d="M299.5 191.1 L296.7 198.5 L302.2 198.5Z"/><path d="M299.5 195.2 L296.0 203.5 L302.9 203.5Z"/></g><g fill="#fff" opacity=".85"><path d="M299.5 186.9 L298.6 190.1 Q299.5 189.4 300.3 190.1Z"/><path d="M299.5 191.1 L298.2 194.4 Q299.5 193.8 300.7 194.4Z"/><path d="M299.5 195.2 L297.9 198.9 Q299.5 198.2 301.0 198.9Z"/></g><g fill="#d3dee8"><path d="M913.5 162.0 L910.8 171.9 L916.3 171.9Z"/><path d="M913.5 167.9 L909.6 178.4 L917.5 178.4Z"/><path d="M913.5 173.8 L908.6 185.5 L918.5 185.5Z"/></g><g fill="#fff" opacity=".85"><path d="M913.5 162.0 L912.3 166.5 Q913.5 165.6 914.8 166.5Z"/><path d="M913.5 167.9 L911.8 172.6 Q913.5 171.7 915.3 172.6Z"/><path d="M913.5 173.8 L911.3 179.0 Q913.5 178.0 915.8 179.0Z"/></g><g fill="#d3dee8"><path d="M867.3 165.2 L865.2 172.6 L869.3 172.6Z"/><path d="M867.3 169.6 L864.3 177.6 L870.3 177.6Z"/><path d="M867.3 174.0 L863.6 182.9 L871.0 182.9Z"/></g><g fill="#fff" opacity=".85"><path d="M867.3 165.2 L866.4 168.5 Q867.3 167.9 868.2 168.5Z"/><path d="M867.3 169.6 L865.9 173.2 Q867.3 172.5 868.6 173.2Z"/><path d="M867.3 174.0 L865.6 178.0 Q867.3 177.2 869.0 178.0Z"/></g><g fill="#d3dee8"><path d="M166.1 184.5 L164.0 192.0 L168.2 192.0Z"/><path d="M166.1 188.9 L163.1 197.0 L169.1 197.0Z"/><path d="M166.1 193.4 L162.4 202.3 L169.9 202.3Z"/></g><g fill="#fff" opacity=".85"><path d="M166.1 184.5 L165.2 187.9 Q166.1 187.2 167.0 187.9Z"/><path d="M166.1 188.9 L164.8 192.6 Q166.1 191.8 167.5 192.6Z"/><path d="M166.1 193.4 L164.4 197.4 Q166.1 196.6 167.8 197.4Z"/></g><g fill="#d3dee8"><path d="M1408.1 181.3 L1406.0 188.7 L1410.1 188.7Z"/><path d="M1408.1 185.7 L1405.1 193.7 L1411.0 193.7Z"/><path d="M1408.1 190.1 L1404.3 199.0 L1411.8 199.0Z"/></g><g fill="#fff" opacity=".85"><path d="M1408.1 181.3 L1407.1 184.6 Q1408.1 183.9 1409.0 184.6Z"/><path d="M1408.1 185.7 L1406.7 189.3 Q1408.1 188.6 1409.4 189.3Z"/><path d="M1408.1 190.1 L1406.4 194.1 Q1408.1 193.3 1409.7 194.1Z"/></g><g fill="#d3dee8"><path d="M449.1 182.2 L447.5 188.0 L450.7 188.0Z"/><path d="M449.1 185.6 L446.8 191.8 L451.4 191.8Z"/><path d="M449.1 189.1 L446.2 195.9 L452.0 195.9Z"/></g><g fill="#fff" opacity=".85"><path d="M449.1 182.2 L448.4 184.8 Q449.1 184.3 449.8 184.8Z"/><path d="M449.1 185.6 L448.0 188.4 Q449.1 187.9 450.1 188.4Z"/><path d="M449.1 189.1 L447.8 192.2 Q449.1 191.6 450.4 192.2Z"/></g><g fill="#d3dee8"><path d="M1079.5 176.5 L1077.1 185.3 L1081.9 185.3Z"/><path d="M1079.5 181.7 L1076.0 191.1 L1083.0 191.1Z"/><path d="M1079.5 186.9 L1075.1 197.4 L1083.9 197.4Z"/></g><g fill="#fff" opacity=".85"><path d="M1079.5 176.5 L1078.4 180.4 Q1079.5 179.6 1080.6 180.4Z"/><path d="M1079.5 181.7 L1078.0 185.9 Q1079.5 185.1 1081.1 185.9Z"/><path d="M1079.5 186.9 L1077.6 191.6 Q1079.5 190.7 1081.5 191.6Z"/></g><g fill="#d3dee8"><path d="M689.2 160.7 L686.9 169.2 L691.6 169.2Z"/><path d="M689.2 165.7 L685.8 174.9 L692.6 174.9Z"/><path d="M689.2 170.8 L685.0 181.0 L693.5 181.0Z"/></g><g fill="#fff" opacity=".85"><path d="M689.2 160.7 L688.2 164.5 Q689.2 163.7 690.3 164.5Z"/><path d="M689.2 165.7 L687.7 169.9 Q689.2 169.0 690.8 169.9Z"/><path d="M689.2 170.8 L687.3 175.4 Q689.2 174.5 691.1 175.4Z"/></g><g fill="#d3dee8"><path d="M743.5 165.6 L741.9 171.6 L745.2 171.6Z"/><path d="M743.5 169.2 L741.1 175.7 L746.0 175.7Z"/><path d="M743.5 172.8 L740.5 180.0 L746.6 180.0Z"/></g><g fill="#fff" opacity=".85"><path d="M743.5 165.6 L742.8 168.3 Q743.5 167.7 744.3 168.3Z"/><path d="M743.5 169.2 L742.4 172.1 Q743.5 171.5 744.6 172.1Z"/><path d="M743.5 172.8 L742.2 176.0 Q743.5 175.4 744.9 176.0Z"/></g><g fill="#d3dee8"><path d="M1370.9 184.7 L1369.0 191.6 L1372.8 191.6Z"/><path d="M1370.9 188.8 L1368.2 196.2 L1373.7 196.2Z"/><path d="M1370.9 192.9 L1367.5 201.1 L1374.3 201.1Z"/></g><g fill="#fff" opacity=".85"><path d="M1370.9 184.7 L1370.1 187.8 Q1370.9 187.2 1371.8 187.8Z"/><path d="M1370.9 188.8 L1369.7 192.1 Q1370.9 191.5 1372.1 192.1Z"/><path d="M1370.9 192.9 L1369.4 196.6 Q1370.9 195.8 1372.5 196.6Z"/></g><g fill="#d3dee8"><path d="M993.7 168.2 L991.0 177.8 L996.4 177.8Z"/><path d="M993.7 173.9 L989.8 184.2 L997.6 184.2Z"/><path d="M993.7 179.6 L988.9 191.1 L998.5 191.1Z"/></g><g fill="#fff" opacity=".85"><path d="M993.7 168.2 L992.5 172.5 Q993.7 171.6 994.9 172.5Z"/><path d="M993.7 173.9 L992.0 178.6 Q993.7 177.6 995.4 178.6Z"/><path d="M993.7 179.6 L991.5 184.8 Q993.7 183.8 995.9 184.8Z"/></g><g fill="#d3dee8"><path d="M1091.7 182.6 L1089.9 189.1 L1093.5 189.1Z"/><path d="M1091.7 186.5 L1089.1 193.5 L1094.3 193.5Z"/><path d="M1091.7 190.4 L1088.5 198.2 L1095.0 198.2Z"/></g><g fill="#fff" opacity=".85"><path d="M1091.7 182.6 L1090.9 185.5 Q1091.7 184.9 1092.5 185.5Z"/><path d="M1091.7 186.5 L1090.5 189.6 Q1091.7 189.0 1092.9 189.6Z"/><path d="M1091.7 190.4 L1090.3 193.9 Q1091.7 193.2 1093.2 193.9Z"/></g><g fill="#d3dee8"><path d="M925.8 173.2 L924.3 178.7 L927.3 178.7Z"/><path d="M925.8 176.5 L923.6 182.4 L928.0 182.4Z"/><path d="M925.8 179.7 L923.1 186.3 L928.5 186.3Z"/></g><g fill="#fff" opacity=".85"><path d="M925.8 173.2 L925.1 175.7 Q925.8 175.2 926.5 175.7Z"/><path d="M925.8 176.5 L924.8 179.1 Q925.8 178.6 926.8 179.1Z"/><path d="M925.8 179.7 L924.6 182.7 Q925.8 182.1 927.0 182.7Z"/></g><g fill="#d3dee8"><path d="M1217.4 185.4 L1215.3 193.1 L1219.5 193.1Z"/><path d="M1217.4 190.0 L1214.4 198.2 L1220.5 198.2Z"/><path d="M1217.4 194.5 L1213.6 203.6 L1221.3 203.6Z"/></g><g fill="#fff" opacity=".85"><path d="M1217.4 185.4 L1216.5 188.9 Q1217.4 188.2 1218.4 188.9Z"/><path d="M1217.4 190.0 L1216.1 193.7 Q1217.4 192.9 1218.8 193.7Z"/><path d="M1217.4 194.5 L1215.7 198.6 Q1217.4 197.8 1219.2 198.6Z"/></g><g fill="#d3dee8"><path d="M1307.9 187.1 L1306.0 194.0 L1309.8 194.0Z"/><path d="M1307.9 191.2 L1305.2 198.5 L1310.6 198.5Z"/><path d="M1307.9 195.3 L1304.5 203.4 L1311.3 203.4Z"/></g><g fill="#fff" opacity=".85"><path d="M1307.9 187.1 L1307.0 190.2 Q1307.9 189.6 1308.7 190.2Z"/><path d="M1307.9 191.2 L1306.7 194.5 Q1307.9 193.8 1309.1 194.5Z"/><path d="M1307.9 195.3 L1306.4 198.9 Q1307.9 198.2 1309.4 198.9Z"/></g><g fill="#d3dee8"><path d="M320.8 184.4 L318.7 192.2 L323.0 192.2Z"/><path d="M320.8 189.0 L317.7 197.3 L323.9 197.3Z"/><path d="M320.8 193.6 L316.9 202.9 L324.7 202.9Z"/></g><g fill="#fff" opacity=".85"><path d="M320.8 184.4 L319.9 187.9 Q320.8 187.2 321.8 187.9Z"/><path d="M320.8 189.0 L319.4 192.8 Q320.8 192.0 322.2 192.8Z"/><path d="M320.8 193.6 L319.1 197.8 Q320.8 197.0 322.6 197.8Z"/></g><g fill="#d3dee8"><path d="M723.9 160.6 L721.6 168.8 L726.2 168.8Z"/><path d="M723.9 165.5 L720.6 174.3 L727.2 174.3Z"/><path d="M723.9 170.4 L719.8 180.2 L728.0 180.2Z"/></g><g fill="#fff" opacity=".85"><path d="M723.9 160.6 L722.9 164.3 Q723.9 163.5 724.9 164.3Z"/><path d="M723.9 165.5 L722.4 169.5 Q723.9 168.7 725.4 169.5Z"/><path d="M723.9 170.4 L722.0 174.8 Q723.9 173.9 725.7 174.8Z"/></g><g fill="#d3dee8"><path d="M883.0 162.2 L880.6 171.2 L885.5 171.2Z"/><path d="M883.0 167.6 L879.4 177.3 L886.7 177.3Z"/><path d="M883.0 173.0 L878.5 183.7 L887.6 183.7Z"/></g><g fill="#fff" opacity=".85"><path d="M883.0 162.2 L881.9 166.3 Q883.0 165.5 884.2 166.3Z"/><path d="M883.0 167.6 L881.4 171.9 Q883.0 171.1 884.7 171.9Z"/><path d="M883.0 173.0 L881.0 177.8 Q883.0 176.8 885.1 177.8Z"/></g><g fill="#d3dee8"><path d="M1092.0 183.8 L1090.3 189.9 L1093.6 189.9Z"/><path d="M1092.0 187.4 L1089.6 193.9 L1094.4 193.9Z"/><path d="M1092.0 191.0 L1089.0 198.2 L1095.0 198.2Z"/></g><g fill="#fff" opacity=".85"><path d="M1092.0 183.8 L1091.2 186.6 Q1092.0 186.0 1092.7 186.6Z"/><path d="M1092.0 187.4 L1090.9 190.3 Q1092.0 189.8 1093.1 190.3Z"/><path d="M1092.0 191.0 L1090.6 194.2 Q1092.0 193.6 1093.3 194.2Z"/></g><g fill="#d3dee8"><path d="M344.7 185.2 L342.8 192.3 L346.7 192.3Z"/><path d="M344.7 189.4 L341.9 197.0 L347.5 197.0Z"/><path d="M344.7 193.6 L341.2 202.0 L348.2 202.0Z"/></g><g fill="#fff" opacity=".85"><path d="M344.7 185.2 L343.8 188.4 Q344.7 187.7 345.6 188.4Z"/><path d="M344.7 189.4 L343.4 192.8 Q344.7 192.1 346.0 192.8Z"/><path d="M344.7 193.6 L343.1 197.4 Q344.7 196.6 346.3 197.4Z"/></g><g fill="#d3dee8"><path d="M1156.8 187.3 L1155.1 193.4 L1158.5 193.4Z"/><path d="M1156.8 190.9 L1154.4 197.4 L1159.2 197.4Z"/><path d="M1156.8 194.5 L1153.8 201.7 L1159.8 201.7Z"/></g><g fill="#fff" opacity=".85"><path d="M1156.8 187.3 L1156.0 190.1 Q1156.8 189.5 1157.5 190.1Z"/><path d="M1156.8 190.9 L1155.7 193.9 Q1156.8 193.3 1157.9 193.9Z"/><path d="M1156.8 194.5 L1155.4 197.8 Q1156.8 197.1 1158.2 197.8Z"/></g><g fill="#d3dee8"><path d="M709.6 159.7 L707.2 168.4 L712.0 168.4Z"/><path d="M709.6 164.9 L706.1 174.2 L713.1 174.2Z"/><path d="M709.6 170.1 L705.2 180.5 L714.0 180.5Z"/></g><g fill="#fff" opacity=".85"><path d="M709.6 159.7 L708.5 163.6 Q709.6 162.8 710.7 163.6Z"/><path d="M709.6 164.9 L708.0 169.1 Q709.6 168.2 711.2 169.1Z"/><path d="M709.6 170.1 L707.6 174.7 Q709.6 173.8 711.6 174.7Z"/></g><g fill="#d3dee8"><path d="M1425.0 176.5 L1422.5 185.5 L1427.5 185.5Z"/><path d="M1425.0 181.8 L1421.4 191.5 L1428.6 191.5Z"/><path d="M1425.0 187.2 L1420.5 197.9 L1429.5 197.9Z"/></g><g fill="#fff" opacity=".85"><path d="M1425.0 176.5 L1423.9 180.5 Q1425.0 179.7 1426.1 180.5Z"/><path d="M1425.0 181.8 L1423.4 186.2 Q1425.0 185.3 1426.7 186.2Z"/><path d="M1425.0 187.2 L1423.0 192.0 Q1425.0 191.1 1427.1 192.0Z"/></g><g fill="#d3dee8"><path d="M680.0 166.9 L678.4 173.0 L681.7 173.0Z"/><path d="M680.0 170.5 L677.6 177.0 L682.4 177.0Z"/><path d="M680.0 174.1 L677.0 181.3 L683.0 181.3Z"/></g><g fill="#fff" opacity=".85"><path d="M680.0 166.9 L679.3 169.6 Q680.0 169.1 680.8 169.6Z"/><path d="M680.0 170.5 L678.9 173.4 Q680.0 172.8 681.1 173.4Z"/><path d="M680.0 174.1 L678.7 177.3 Q680.0 176.7 681.4 177.3Z"/></g><g fill="#d3dee8"><path d="M871.4 167.0 L869.5 173.7 L873.3 173.7Z"/><path d="M871.4 171.0 L868.7 178.2 L874.1 178.2Z"/><path d="M871.4 175.0 L868.0 183.1 L874.8 183.1Z"/></g><g fill="#fff" opacity=".85"><path d="M871.4 167.0 L870.6 170.0 Q871.4 169.4 872.2 170.0Z"/><path d="M871.4 171.0 L870.2 174.3 Q871.4 173.6 872.6 174.3Z"/><path d="M871.4 175.0 L869.9 178.7 Q871.4 177.9 872.9 178.7Z"/></g><g fill="#d3dee8"><path d="M1164.3 181.4 L1161.9 190.1 L1166.7 190.1Z"/><path d="M1164.3 186.5 L1160.9 195.9 L1167.8 195.9Z"/><path d="M1164.3 191.7 L1160.0 202.1 L1168.7 202.1Z"/></g><g fill="#fff" opacity=".85"><path d="M1164.3 181.4 L1163.3 185.3 Q1164.3 184.5 1165.4 185.3Z"/><path d="M1164.3 186.5 L1162.8 190.7 Q1164.3 189.9 1165.9 190.7Z"/><path d="M1164.3 191.7 L1162.4 196.4 Q1164.3 195.4 1166.3 196.4Z"/></g><g fill="#d3dee8"><path d="M503.3 168.3 L500.6 178.2 L506.0 178.2Z"/><path d="M503.3 174.2 L499.3 184.8 L507.3 184.8Z"/><path d="M503.3 180.1 L498.3 192.0 L508.3 192.0Z"/></g><g fill="#fff" opacity=".85"><path d="M503.3 168.3 L502.1 172.7 Q503.3 171.8 504.5 172.7Z"/><path d="M503.3 174.2 L501.5 179.0 Q503.3 178.0 505.1 179.0Z"/><path d="M503.3 180.1 L501.1 185.4 Q503.3 184.4 505.5 185.4Z"/></g><g fill="#d3dee8"><path d="M116.0 186.7 L114.4 192.3 L117.5 192.3Z"/><path d="M116.0 190.0 L113.8 196.0 L118.2 196.0Z"/><path d="M116.0 193.3 L113.2 200.0 L118.8 200.0Z"/></g><g fill="#fff" opacity=".85"><path d="M116.0 186.7 L115.3 189.2 Q116.0 188.7 116.7 189.2Z"/><path d="M116.0 190.0 L115.0 192.7 Q116.0 192.2 117.0 192.7Z"/><path d="M116.0 193.3 L114.7 196.3 Q116.0 195.7 117.2 196.3Z"/></g><g fill="#d3dee8"><path d="M676.9 165.3 L675.1 172.1 L678.8 172.1Z"/><path d="M676.9 169.3 L674.2 176.5 L679.6 176.5Z"/><path d="M676.9 173.3 L673.5 181.4 L680.3 181.4Z"/></g><g fill="#fff" opacity=".85"><path d="M676.9 165.3 L676.1 168.3 Q676.9 167.7 677.7 168.3Z"/><path d="M676.9 169.3 L675.7 172.6 Q676.9 171.9 678.1 172.6Z"/><path d="M676.9 173.3 L675.4 177.0 Q676.9 176.2 678.4 177.0Z"/></g><g fill="#d3dee8"><path d="M695.0 157.0 L692.3 167.0 L697.8 167.0Z"/><path d="M695.0 162.9 L691.0 173.7 L699.0 173.7Z"/><path d="M695.0 168.9 L690.0 180.8 L700.0 180.8Z"/></g><g fill="#fff" opacity=".85"><path d="M695.0 157.0 L693.8 161.5 Q695.0 160.6 696.3 161.5Z"/><path d="M695.0 162.9 L693.2 167.8 Q695.0 166.8 696.8 167.8Z"/><path d="M695.0 168.9 L692.8 174.3 Q695.0 173.2 697.3 174.3Z"/></g><g fill="#d3dee8"><path d="M878.8 171.4 L877.4 176.5 L880.2 176.5Z"/><path d="M878.8 174.5 L876.8 179.9 L880.8 179.9Z"/><path d="M878.8 177.5 L876.3 183.5 L881.3 183.5Z"/></g><g fill="#fff" opacity=".85"><path d="M878.8 171.4 L878.2 173.7 Q878.8 173.3 879.4 173.7Z"/><path d="M878.8 174.5 L877.9 176.9 Q878.8 176.4 879.7 176.9Z"/><path d="M878.8 177.5 L877.6 180.2 Q878.8 179.6 879.9 180.2Z"/></g><g fill="#d3dee8"><path d="M1309.2 187.2 L1307.4 194.0 L1311.1 194.0Z"/><path d="M1309.2 191.3 L1306.5 198.5 L1312.0 198.5Z"/><path d="M1309.2 195.3 L1305.9 203.4 L1312.6 203.4Z"/></g><g fill="#fff" opacity=".85"><path d="M1309.2 187.2 L1308.4 190.3 Q1309.2 189.7 1310.1 190.3Z"/><path d="M1309.2 191.3 L1308.0 194.5 Q1309.2 193.9 1310.5 194.5Z"/><path d="M1309.2 195.3 L1307.7 198.9 Q1309.2 198.2 1310.8 198.9Z"/></g><g fill="#d3dee8"><path d="M926.1 164.3 L923.6 173.5 L928.7 173.5Z"/><path d="M926.1 169.8 L922.4 179.7 L929.8 179.7Z"/><path d="M926.1 175.3 L921.5 186.3 L930.7 186.3Z"/></g><g fill="#fff" opacity=".85"><path d="M926.1 164.3 L925.0 168.4 Q926.1 167.6 927.3 168.4Z"/><path d="M926.1 169.8 L924.4 174.2 Q926.1 173.4 927.8 174.2Z"/><path d="M926.1 175.3 L924.0 180.2 Q926.1 179.3 928.2 180.2Z"/></g><g fill="#d3dee8"><path d="M172.7 185.9 L170.7 192.9 L174.6 192.9Z"/><path d="M172.7 190.1 L169.9 197.6 L175.5 197.6Z"/><path d="M172.7 194.2 L169.2 202.6 L176.2 202.6Z"/></g><g fill="#fff" opacity=".85"><path d="M172.7 185.9 L171.8 189.1 Q172.7 188.4 173.5 189.1Z"/><path d="M172.7 190.1 L171.4 193.5 Q172.7 192.8 173.9 193.5Z"/><path d="M172.7 194.2 L171.1 198.0 Q172.7 197.2 174.2 198.0Z"/></g><g fill="#d3dee8"><path d="M1024.5 179.0 L1022.9 185.1 L1026.2 185.1Z"/><path d="M1024.5 182.6 L1022.1 189.1 L1027.0 189.1Z"/><path d="M1024.5 186.2 L1021.5 193.4 L1027.6 193.4Z"/></g><g fill="#fff" opacity=".85"><path d="M1024.5 179.0 L1023.8 181.8 Q1024.5 181.2 1025.3 181.8Z"/><path d="M1024.5 182.6 L1023.5 185.6 Q1024.5 185.0 1025.6 185.6Z"/><path d="M1024.5 186.2 L1023.2 189.5 Q1024.5 188.8 1025.9 189.5Z"/></g><g fill="#d3dee8"><path d="M1280.2 186.7 L1278.2 193.9 L1282.2 193.9Z"/><path d="M1280.2 191.0 L1277.3 198.7 L1283.1 198.7Z"/><path d="M1280.2 195.3 L1276.6 203.9 L1283.8 203.9Z"/></g><g fill="#fff" opacity=".85"><path d="M1280.2 186.7 L1279.3 189.9 Q1280.2 189.3 1281.1 189.9Z"/><path d="M1280.2 191.0 L1278.9 194.4 Q1280.2 193.8 1281.5 194.4Z"/><path d="M1280.2 195.3 L1278.5 199.1 Q1280.2 198.4 1281.8 199.1Z"/></g><g fill="#d3dee8"><path d="M915.6 172.6 L914.1 178.1 L917.1 178.1Z"/><path d="M915.6 175.8 L913.4 181.7 L917.8 181.7Z"/><path d="M915.6 179.1 L912.9 185.6 L918.4 185.6Z"/></g><g fill="#fff" opacity=".85"><path d="M915.6 172.6 L914.9 175.0 Q915.6 174.6 916.3 175.0Z"/><path d="M915.6 175.8 L914.6 178.5 Q915.6 178.0 916.6 178.5Z"/><path d="M915.6 179.1 L914.4 182.0 Q915.6 181.4 916.8 182.0Z"/></g><g fill="#d3dee8"><path d="M1362.5 180.8 L1360.1 189.5 L1364.9 189.5Z"/><path d="M1362.5 186.0 L1359.0 195.3 L1365.9 195.3Z"/><path d="M1362.5 191.1 L1358.1 201.5 L1366.8 201.5Z"/></g><g fill="#fff" opacity=".85"><path d="M1362.5 180.8 L1361.4 184.7 Q1362.5 183.9 1363.6 184.7Z"/><path d="M1362.5 186.0 L1360.9 190.2 Q1362.5 189.3 1364.0 190.2Z"/><path d="M1362.5 191.1 L1360.5 195.8 Q1362.5 194.9 1364.4 195.8Z"/></g><g fill="#d3dee8"><path d="M667.0 160.8 L664.5 169.6 L669.4 169.6Z"/><path d="M667.0 166.0 L663.4 175.5 L670.5 175.5Z"/><path d="M667.0 171.3 L662.6 181.7 L671.3 181.7Z"/></g><g fill="#fff" opacity=".85"><path d="M667.0 160.8 L665.9 164.8 Q667.0 164.0 668.0 164.8Z"/><path d="M667.0 166.0 L665.4 170.3 Q667.0 169.4 668.5 170.3Z"/><path d="M667.0 171.3 L665.0 176.0 Q667.0 175.0 668.9 176.0Z"/></g><g fill="#d3dee8"><path d="M122.3 186.4 L120.7 192.2 L123.9 192.2Z"/><path d="M122.3 189.9 L119.9 196.1 L124.6 196.1Z"/><path d="M122.3 193.4 L119.4 200.3 L125.2 200.3Z"/></g><g fill="#fff" opacity=".85"><path d="M122.3 186.4 L121.6 189.0 Q122.3 188.5 123.0 189.0Z"/><path d="M122.3 189.9 L121.2 192.7 Q122.3 192.1 123.3 192.7Z"/><path d="M122.3 193.4 L121.0 196.5 Q122.3 195.9 123.6 196.5Z"/></g><g fill="#d3dee8"><path d="M1430.1 185.3 L1428.7 190.5 L1431.5 190.5Z"/><path d="M1430.1 188.4 L1428.0 193.9 L1432.2 193.9Z"/><path d="M1430.1 191.4 L1427.5 197.6 L1432.7 197.6Z"/></g><g fill="#fff" opacity=".85"><path d="M1430.1 185.3 L1429.4 187.6 Q1430.1 187.1 1430.7 187.6Z"/><path d="M1430.1 188.4 L1429.1 190.9 Q1430.1 190.4 1431.0 190.9Z"/><path d="M1430.1 191.4 L1428.9 194.2 Q1430.1 193.7 1431.2 194.2Z"/></g><g fill="#d3dee8"><path d="M850.8 164.5 L848.7 171.9 L852.8 171.9Z"/><path d="M850.8 168.9 L847.8 176.9 L853.7 176.9Z"/><path d="M850.8 173.3 L847.1 182.1 L854.5 182.1Z"/></g><g fill="#fff" opacity=".85"><path d="M850.8 164.5 L849.9 167.9 Q850.8 167.2 851.7 167.9Z"/><path d="M850.8 168.9 L849.4 172.5 Q850.8 171.8 852.1 172.5Z"/><path d="M850.8 173.3 L849.1 177.3 Q850.8 176.5 852.4 177.3Z"/></g><g fill="#d3dee8"><path d="M944.4 168.2 L942.2 176.3 L946.7 176.3Z"/><path d="M944.4 173.0 L941.2 181.7 L947.7 181.7Z"/><path d="M944.4 177.9 L940.4 187.5 L948.5 187.5Z"/></g><g fill="#fff" opacity=".85"><path d="M944.4 168.2 L943.4 171.9 Q944.4 171.1 945.4 171.9Z"/><path d="M944.4 173.0 L943.0 177.0 Q944.4 176.2 945.9 177.0Z"/><path d="M944.4 177.9 L942.6 182.2 Q944.4 181.4 946.3 182.2Z"/></g><g fill="#d3dee8"><path d="M858.1 164.8 L856.0 172.2 L860.1 172.2Z"/><path d="M858.1 169.2 L855.1 177.1 L861.0 177.1Z"/><path d="M858.1 173.6 L854.3 182.5 L861.8 182.5Z"/></g><g fill="#fff" opacity=".85"><path d="M858.1 164.8 L857.1 168.1 Q858.1 167.4 859.0 168.1Z"/><path d="M858.1 169.2 L856.7 172.8 Q858.1 172.0 859.4 172.8Z"/><path d="M858.1 173.6 L856.4 177.6 Q858.1 176.8 859.7 177.6Z"/></g><g fill="#d3dee8"><path d="M1350.0 188.1 L1348.4 194.0 L1351.6 194.0Z"/><path d="M1350.0 191.6 L1347.6 197.9 L1352.3 197.9Z"/><path d="M1350.0 195.1 L1347.0 202.0 L1352.9 202.0Z"/></g><g fill="#fff" opacity=".85"><path d="M1350.0 188.1 L1349.2 190.8 Q1350.0 190.2 1350.7 190.8Z"/><path d="M1350.0 191.6 L1348.9 194.4 Q1350.0 193.9 1351.0 194.4Z"/><path d="M1350.0 195.1 L1348.6 198.2 Q1350.0 197.6 1351.3 198.2Z"/></g><g fill="#d3dee8"><path d="M789.5 168.0 L788.1 173.2 L790.9 173.2Z"/><path d="M789.5 171.1 L787.5 176.6 L791.6 176.6Z"/><path d="M789.5 174.2 L787.0 180.3 L792.1 180.3Z"/></g><g fill="#fff" opacity=".85"><path d="M789.5 168.0 L788.9 170.4 Q789.5 169.9 790.2 170.4Z"/><path d="M789.5 171.1 L788.6 173.6 Q789.5 173.1 790.5 173.6Z"/><path d="M789.5 174.2 L788.4 176.9 Q789.5 176.4 790.7 176.9Z"/></g><g fill="#d3dee8"><path d="M1151.1 180.8 L1148.7 189.5 L1153.5 189.5Z"/><path d="M1151.1 185.9 L1147.6 195.3 L1154.6 195.3Z"/><path d="M1151.1 191.1 L1146.7 201.5 L1155.4 201.5Z"/></g><g fill="#fff" opacity=".85"><path d="M1151.1 180.8 L1150.0 184.7 Q1151.1 183.9 1152.2 184.7Z"/><path d="M1151.1 185.9 L1149.5 190.1 Q1151.1 189.3 1152.6 190.1Z"/><path d="M1151.1 191.1 L1149.1 195.8 Q1151.1 194.9 1153.0 195.8Z"/></g><g fill="#d3dee8"><path d="M148.0 180.6 L145.6 189.4 L150.4 189.4Z"/><path d="M148.0 185.8 L144.5 195.3 L151.5 195.3Z"/><path d="M148.0 191.1 L143.6 201.6 L152.4 201.6Z"/></g><g fill="#fff" opacity=".85"><path d="M148.0 180.6 L146.9 184.6 Q148.0 183.8 149.1 184.6Z"/><path d="M148.0 185.8 L146.4 190.1 Q148.0 189.2 149.6 190.1Z"/><path d="M148.0 191.1 L146.0 195.8 Q148.0 194.9 150.0 195.8Z"/></g><g fill="#d3dee8"><path d="M200.5 179.6 L197.8 189.6 L203.3 189.6Z"/><path d="M200.5 185.5 L196.5 196.2 L204.5 196.2Z"/><path d="M200.5 191.5 L195.5 203.4 L205.5 203.4Z"/></g><g fill="#fff" opacity=".85"><path d="M200.5 179.6 L199.3 184.1 Q200.5 183.2 201.8 184.1Z"/><path d="M200.5 185.5 L198.7 190.3 Q200.5 189.4 202.3 190.3Z"/><path d="M200.5 191.5 L198.3 196.8 Q200.5 195.8 202.8 196.8Z"/></g><g fill="#d3dee8"><path d="M280.5 181.3 L277.9 190.8 L283.1 190.8Z"/><path d="M280.5 186.9 L276.7 197.1 L284.3 197.1Z"/><path d="M280.5 192.6 L275.8 203.8 L285.2 203.8Z"/></g><g fill="#fff" opacity=".85"><path d="M280.5 181.3 L279.4 185.6 Q280.5 184.7 281.7 185.6Z"/><path d="M280.5 186.9 L278.8 191.5 Q280.5 190.6 282.2 191.5Z"/><path d="M280.5 192.6 L278.4 197.6 Q280.5 196.6 282.6 197.6Z"/></g><g fill="#d3dee8"><path d="M40.3 180.4 L38.6 186.6 L42.0 186.6Z"/><path d="M40.3 184.1 L37.9 190.6 L42.8 190.6Z"/><path d="M40.3 187.7 L37.3 195.0 L43.4 195.0Z"/></g><g fill="#fff" opacity=".85"><path d="M40.3 180.4 L39.6 183.2 Q40.3 182.6 41.1 183.2Z"/><path d="M40.3 184.1 L39.2 187.0 Q40.3 186.4 41.4 187.0Z"/><path d="M40.3 187.7 L38.9 191.0 Q40.3 190.3 41.7 191.0Z"/></g><g fill="#d3dee8"><path d="M721.7 159.1 L719.2 168.0 L724.1 168.0Z"/><path d="M721.7 164.4 L718.1 173.9 L725.2 173.9Z"/><path d="M721.7 169.7 L717.2 180.2 L726.1 180.2Z"/></g><g fill="#fff" opacity=".85"><path d="M721.7 159.1 L720.6 163.1 Q721.7 162.3 722.8 163.1Z"/><path d="M721.7 164.4 L720.1 168.7 Q721.7 167.8 723.3 168.7Z"/><path d="M721.7 169.7 L719.7 174.4 Q721.7 173.5 723.7 174.4Z"/></g><g fill="#d3dee8"><path d="M469.4 175.9 L467.3 183.7 L471.6 183.7Z"/><path d="M469.4 180.6 L466.3 188.9 L472.5 188.9Z"/><path d="M469.4 185.2 L465.5 194.5 L473.3 194.5Z"/></g><g fill="#fff" opacity=".85"><path d="M469.4 175.9 L468.5 179.4 Q469.4 178.7 470.4 179.4Z"/><path d="M469.4 180.6 L468.0 184.3 Q469.4 183.6 470.8 184.3Z"/><path d="M469.4 185.2 L467.7 189.4 Q469.4 188.5 471.2 189.4Z"/></g><path d="M0 233.4 L0 233.4 L20 236.1 L40 238.3 L60 240.0 L80 241.2 L100 241.8 L120 242.0 L140 241.7 L160 241.0 L180 240.0 L200 238.9 L220 237.6 L240 236.4 L260 235.2 L280 234.2 L300 233.5 L320 233.1 L340 233.0 L360 233.2 L380 233.8 L400 234.6 L420 235.6 L440 236.7 L460 237.9 L480 239.1 L500 240.1 L520 240.9 L540 241.3 L560 241.3 L580 240.8 L600 239.9 L620 238.4 L640 236.4 L660 233.9 L680 230.9 L700 227.6 L720 224.0 L740 220.3 L760 216.5 L780 212.9 L800 209.4 L820 206.2 L840 203.5 L860 201.3 L880 199.6 L900 198.6 L920 198.2 L940 198.5 L960 199.3 L980 200.8 L1000 202.6 L1020 204.9 L1040 207.4 L1060 210.1 L1080 212.8 L1100 215.5 L1120 218.1 L1140 220.3 L1160 222.3 L1180 223.9 L1200 225.1 L1220 225.9 L1240 226.4 L1260 226.5 L1280 226.3 L1300 225.9 L1320 225.5 L1340 225.0 L1360 224.5 L1380 224.3 L1400 224.2 L1420 224.5 L1440 225.2 L1440 340 L0 340Z" fill="#f1f5f8"/><g fill="#aebfcf"><path d="M937.3 173.8 L934.0 185.8 L940.6 185.8Z"/><path d="M937.3 181.0 L932.5 193.8 L942.2 193.8Z"/><path d="M937.3 188.1 L931.3 202.4 L943.4 202.4Z"/></g><g fill="#fff" opacity=".85"><path d="M937.3 173.8 L935.9 179.2 Q937.3 178.1 938.8 179.2Z"/><path d="M937.3 181.0 L935.2 186.8 Q937.3 185.6 939.5 186.8Z"/><path d="M937.3 188.1 L934.6 194.6 Q937.3 193.3 940.0 194.6Z"/></g><g fill="#aebfcf"><path d="M135.5 198.8 L130.1 218.5 L141.0 218.5Z"/><path d="M135.5 210.5 L127.7 231.7 L143.4 231.7Z"/><path d="M135.5 222.3 L125.7 245.8 L145.4 245.8Z"/></g><g fill="#fff" opacity=".85"><path d="M135.5 198.8 L133.1 207.7 Q135.5 205.9 138.0 207.7Z"/><path d="M135.5 210.5 L132.0 220.0 Q135.5 218.1 139.1 220.0Z"/><path d="M135.5 222.3 L131.1 232.8 Q135.5 230.7 140.0 232.8Z"/></g><g fill="#c4d2de"><path d="M309.2 208.2 L305.8 220.4 L312.5 220.4Z"/><path d="M309.2 215.5 L304.3 228.6 L314.1 228.6Z"/><path d="M309.2 222.7 L303.1 237.3 L315.3 237.3Z"/></g><g fill="#fff" opacity=".85"><path d="M309.2 208.2 L307.7 213.7 Q309.2 212.6 310.7 213.7Z"/><path d="M309.2 215.5 L307.0 221.4 Q309.2 220.2 311.4 221.4Z"/><path d="M309.2 222.7 L306.4 229.3 Q309.2 228.0 311.9 229.3Z"/></g><g fill="#c4d2de"><path d="M100.6 216.6 L97.2 228.9 L104.0 228.9Z"/><path d="M100.6 223.9 L95.7 237.1 L105.5 237.1Z"/><path d="M100.6 231.2 L94.4 245.8 L106.7 245.8Z"/></g><g fill="#fff" opacity=".85"><path d="M100.6 216.6 L99.1 222.1 Q100.6 221.0 102.1 222.1Z"/><path d="M100.6 223.9 L98.4 229.8 Q100.6 228.6 102.8 229.8Z"/><path d="M100.6 231.2 L97.8 237.8 Q100.6 236.5 103.4 237.8Z"/></g><g fill="#b9c9d7"><path d="M85.1 199.0 L79.8 218.5 L90.5 218.5Z"/><path d="M85.1 210.6 L77.3 231.5 L92.9 231.5Z"/><path d="M85.1 222.2 L75.4 245.4 L94.9 245.4Z"/></g><g fill="#fff" opacity=".85"><path d="M85.1 199.0 L82.7 207.8 Q85.1 206.1 87.5 207.8Z"/><path d="M85.1 210.6 L81.6 220.0 Q85.1 218.1 88.6 220.0Z"/><path d="M85.1 222.2 L80.7 232.7 Q85.1 230.6 89.5 232.7Z"/></g><g fill="#b9c9d7"><path d="M908.1 155.4 L902.7 175.1 L913.5 175.1Z"/><path d="M908.1 167.1 L900.2 188.3 L916.0 188.3Z"/><path d="M908.1 178.9 L898.2 202.4 L918.0 202.4Z"/></g><g fill="#fff" opacity=".85"><path d="M908.1 155.4 L905.7 164.3 Q908.1 162.5 910.5 164.3Z"/><path d="M908.1 167.1 L904.5 176.7 Q908.1 174.8 911.7 176.7Z"/><path d="M908.1 178.9 L903.7 189.5 Q908.1 187.3 912.5 189.5Z"/></g><g fill="#b9c9d7"><path d="M831.0 168.4 L826.4 185.3 L835.7 185.3Z"/><path d="M831.0 178.4 L824.3 196.6 L837.8 196.6Z"/><path d="M831.0 188.5 L822.6 208.7 L839.5 208.7Z"/></g><g fill="#fff" opacity=".85"><path d="M831.0 168.4 L828.9 176.0 Q831.0 174.5 833.1 176.0Z"/><path d="M831.0 178.4 L828.0 186.6 Q831.0 185.0 834.1 186.6Z"/><path d="M831.0 188.5 L827.2 197.6 Q831.0 195.8 834.8 197.6Z"/></g><g fill="#c4d2de"><path d="M67.1 187.6 L60.5 211.5 L73.7 211.5Z"/><path d="M67.1 201.8 L57.5 227.4 L76.6 227.4Z"/><path d="M67.1 216.0 L55.1 244.5 L79.0 244.5Z"/></g><g fill="#fff" opacity=".85"><path d="M67.1 187.6 L64.1 198.4 Q67.1 196.2 70.0 198.4Z"/><path d="M67.1 201.8 L62.8 213.3 Q67.1 211.0 71.4 213.3Z"/><path d="M67.1 216.0 L61.7 228.9 Q67.1 226.3 72.5 228.9Z"/></g><g fill="#aebfcf"><path d="M822.1 163.7 L816.8 183.1 L827.4 183.1Z"/><path d="M822.1 175.3 L814.4 196.1 L829.9 196.1Z"/><path d="M822.1 186.8 L812.4 209.9 L831.8 209.9Z"/></g><g fill="#fff" opacity=".85"><path d="M822.1 163.7 L819.7 172.5 Q822.1 170.7 824.5 172.5Z"/><path d="M822.1 175.3 L818.6 184.6 Q822.1 182.8 825.6 184.6Z"/><path d="M822.1 186.8 L817.8 197.2 Q822.1 195.1 826.5 197.2Z"/></g><g fill="#aebfcf"><path d="M260.2 192.3 L254.8 212.0 L265.7 212.0Z"/><path d="M260.2 204.0 L252.4 225.1 L268.1 225.1Z"/><path d="M260.2 215.7 L250.4 239.2 L270.1 239.2Z"/></g><g fill="#fff" opacity=".85"><path d="M260.2 192.3 L257.8 201.1 Q260.2 199.4 262.7 201.1Z"/><path d="M260.2 204.0 L256.7 213.5 Q260.2 211.6 263.8 213.5Z"/><path d="M260.2 215.7 L255.8 226.3 Q260.2 224.2 264.7 226.3Z"/></g><g fill="#aebfcf"><path d="M270.5 209.2 L267.1 221.6 L273.9 221.6Z"/><path d="M270.5 216.5 L265.6 229.8 L275.5 229.8Z"/><path d="M270.5 223.9 L264.3 238.7 L276.7 238.7Z"/></g><g fill="#fff" opacity=".85"><path d="M270.5 209.2 L269.0 214.7 Q270.5 213.6 272.1 214.7Z"/><path d="M270.5 216.5 L268.3 222.5 Q270.5 221.3 272.8 222.5Z"/><path d="M270.5 223.9 L267.7 230.6 Q270.5 229.2 273.3 230.6Z"/></g><g fill="#b9c9d7"><path d="M90.4 217.4 L87.2 229.3 L93.7 229.3Z"/><path d="M90.4 224.5 L85.7 237.1 L95.1 237.1Z"/><path d="M90.4 231.5 L84.5 245.6 L96.3 245.6Z"/></g><g fill="#fff" opacity=".85"><path d="M90.4 217.4 L89.0 222.8 Q90.4 221.7 91.9 222.8Z"/><path d="M90.4 224.5 L88.3 230.2 Q90.4 229.0 92.5 230.2Z"/><path d="M90.4 231.5 L87.8 237.8 Q90.4 236.6 93.1 237.8Z"/></g><g fill="#c4d2de"><path d="M1119.2 179.2 L1114.3 197.2 L1124.1 197.2Z"/><path d="M1119.2 189.9 L1112.0 209.1 L1126.4 209.1Z"/><path d="M1119.2 200.6 L1110.2 222.0 L1128.2 222.0Z"/></g><g fill="#fff" opacity=".85"><path d="M1119.2 179.2 L1117.0 187.3 Q1119.2 185.7 1121.4 187.3Z"/><path d="M1119.2 189.9 L1116.0 198.5 Q1119.2 196.8 1122.4 198.5Z"/><path d="M1119.2 200.6 L1115.2 210.2 Q1119.2 208.3 1123.3 210.2Z"/></g><g fill="#b9c9d7"><path d="M258.9 185.2 L252.6 207.9 L265.1 207.9Z"/><path d="M258.9 198.7 L249.8 223.1 L267.9 223.1Z"/><path d="M258.9 212.2 L247.5 239.3 L270.2 239.3Z"/></g><g fill="#fff" opacity=".85"><path d="M258.9 185.2 L256.1 195.4 Q258.9 193.4 261.7 195.4Z"/><path d="M258.9 198.7 L254.8 209.7 Q258.9 207.5 263.0 209.7Z"/><path d="M258.9 212.2 L253.8 224.4 Q258.9 222.0 264.0 224.4Z"/></g><g fill="#c4d2de"><path d="M827.2 164.3 L822.0 183.1 L832.4 183.1Z"/><path d="M827.2 175.5 L819.6 195.7 L834.7 195.7Z"/><path d="M827.2 186.7 L817.7 209.2 L836.6 209.2Z"/></g><g fill="#fff" opacity=".85"><path d="M827.2 164.3 L824.8 172.8 Q827.2 171.1 829.5 172.8Z"/><path d="M827.2 175.5 L823.8 184.6 Q827.2 182.8 830.6 184.6Z"/><path d="M827.2 186.7 L822.9 196.8 Q827.2 194.8 831.4 196.8Z"/></g><g fill="#b9c9d7"><path d="M1050.4 176.4 L1046.2 191.7 L1054.6 191.7Z"/><path d="M1050.4 185.5 L1044.3 201.9 L1056.5 201.9Z"/><path d="M1050.4 194.6 L1042.8 212.8 L1058.0 212.8Z"/></g><g fill="#fff" opacity=".85"><path d="M1050.4 176.4 L1048.5 183.3 Q1050.4 181.9 1052.3 183.3Z"/><path d="M1050.4 185.5 L1047.7 192.9 Q1050.4 191.4 1053.2 192.9Z"/><path d="M1050.4 194.6 L1047.0 202.8 Q1050.4 201.2 1053.8 202.8Z"/></g><g fill="#c4d2de"><path d="M170.0 203.5 L165.3 220.7 L174.8 220.7Z"/><path d="M170.0 213.7 L163.1 232.2 L176.9 232.2Z"/><path d="M170.0 224.0 L161.4 244.5 L178.6 244.5Z"/></g><g fill="#fff" opacity=".85"><path d="M170.0 203.5 L167.9 211.2 Q170.0 209.7 172.1 211.2Z"/><path d="M170.0 213.7 L166.9 222.1 Q170.0 220.4 173.1 222.1Z"/><path d="M170.0 224.0 L166.1 233.2 Q170.0 231.4 173.9 233.2Z"/></g><g fill="#b9c9d7"><path d="M218.9 198.1 L213.8 216.4 L223.9 216.4Z"/><path d="M218.9 209.0 L211.5 228.6 L226.2 228.6Z"/><path d="M218.9 219.9 L209.7 241.7 L228.0 241.7Z"/></g><g fill="#fff" opacity=".85"><path d="M218.9 198.1 L216.6 206.3 Q218.9 204.7 221.1 206.3Z"/><path d="M218.9 209.0 L215.6 217.8 Q218.9 216.0 222.2 217.8Z"/><path d="M218.9 219.9 L214.7 229.7 Q218.9 227.7 223.0 229.7Z"/></g><g fill="#aebfcf"><path d="M1385.3 199.4 L1382.0 211.5 L1388.6 211.5Z"/><path d="M1385.3 206.6 L1380.5 219.6 L1390.1 219.6Z"/><path d="M1385.3 213.8 L1379.3 228.2 L1391.4 228.2Z"/></g><g fill="#fff" opacity=".85"><path d="M1385.3 199.4 L1383.8 204.9 Q1385.3 203.8 1386.8 204.9Z"/><path d="M1385.3 206.6 L1383.1 212.5 Q1385.3 211.3 1387.5 212.5Z"/><path d="M1385.3 213.8 L1382.6 220.3 Q1385.3 219.0 1388.0 220.3Z"/></g><g fill="#c4d2de"><path d="M825.2 152.0 L818.5 176.1 L831.8 176.1Z"/><path d="M825.2 166.3 L815.5 192.2 L834.8 192.2Z"/><path d="M825.2 180.7 L813.1 209.5 L837.2 209.5Z"/></g><g fill="#fff" opacity=".85"><path d="M825.2 152.0 L822.2 162.8 Q825.2 160.7 828.1 162.8Z"/><path d="M825.2 166.3 L820.8 178.0 Q825.2 175.7 829.5 178.0Z"/><path d="M825.2 180.7 L819.7 193.7 Q825.2 191.1 830.6 193.7Z"/></g><g fill="#b9c9d7"><path d="M715.2 200.4 L711.9 212.4 L718.5 212.4Z"/><path d="M715.2 207.5 L710.4 220.4 L720.0 220.4Z"/><path d="M715.2 214.7 L709.2 228.9 L721.2 228.9Z"/></g><g fill="#fff" opacity=".85"><path d="M715.2 200.4 L713.7 205.8 Q715.2 204.7 716.7 205.8Z"/><path d="M715.2 207.5 L713.1 213.3 Q715.2 212.2 717.4 213.3Z"/><path d="M715.2 214.7 L712.5 221.1 Q715.2 219.8 717.9 221.1Z"/></g><g fill="#aebfcf"><path d="M1360.3 185.5 L1355.4 203.5 L1365.3 203.5Z"/><path d="M1360.3 196.2 L1353.1 215.6 L1367.6 215.6Z"/><path d="M1360.3 207.0 L1351.3 228.5 L1369.4 228.5Z"/></g><g fill="#fff" opacity=".85"><path d="M1360.3 185.5 L1358.1 193.6 Q1360.3 192.0 1362.6 193.6Z"/><path d="M1360.3 196.2 L1357.1 204.9 Q1360.3 203.2 1363.6 204.9Z"/><path d="M1360.3 207.0 L1356.3 216.7 Q1360.3 214.7 1364.4 216.7Z"/></g><g fill="#c4d2de"><path d="M93.6 193.4 L87.6 215.3 L99.6 215.3Z"/><path d="M93.6 206.4 L84.8 230.0 L102.4 230.0Z"/><path d="M93.6 219.5 L82.6 245.7 L104.6 245.7Z"/></g><g fill="#fff" opacity=".85"><path d="M93.6 193.4 L90.9 203.2 Q93.6 201.3 96.3 203.2Z"/><path d="M93.6 206.4 L89.6 217.0 Q93.6 214.9 97.6 217.0Z"/><path d="M93.6 219.5 L88.7 231.3 Q93.6 228.9 98.5 231.3Z"/></g><g fill="#c4d2de"><path d="M931.9 140.6 L924.7 166.5 L939.0 166.5Z"/><path d="M931.9 156.0 L921.5 183.8 L942.2 183.8Z"/><path d="M931.9 171.4 L918.9 202.3 L944.8 202.3Z"/></g><g fill="#fff" opacity=".85"><path d="M931.9 140.6 L928.7 152.2 Q931.9 149.9 935.1 152.2Z"/><path d="M931.9 156.0 L927.2 168.5 Q931.9 166.0 936.5 168.5Z"/><path d="M931.9 171.4 L926.0 185.3 Q931.9 182.6 937.7 185.3Z"/></g><g fill="#aebfcf"><path d="M409.8 199.2 L405.2 215.9 L414.4 215.9Z"/><path d="M409.8 209.1 L403.1 227.1 L416.5 227.1Z"/><path d="M409.8 219.1 L401.4 239.0 L418.2 239.0Z"/></g><g fill="#fff" opacity=".85"><path d="M409.8 199.2 L407.7 206.7 Q409.8 205.2 411.9 206.7Z"/><path d="M409.8 209.1 L406.8 217.2 Q409.8 215.6 412.8 217.2Z"/><path d="M409.8 219.1 L406.0 228.1 Q409.8 226.3 413.6 228.1Z"/></g><g fill="#aebfcf"><path d="M499.7 205.3 L495.2 221.6 L504.2 221.6Z"/><path d="M499.7 215.0 L493.2 232.4 L506.2 232.4Z"/><path d="M499.7 224.7 L491.5 244.1 L507.8 244.1Z"/></g><g fill="#fff" opacity=".85"><path d="M499.7 205.3 L497.7 212.6 Q499.7 211.2 501.7 212.6Z"/><path d="M499.7 215.0 L496.8 222.8 Q499.7 221.3 502.6 222.8Z"/><path d="M499.7 224.7 L496.0 233.4 Q499.7 231.7 503.4 233.4Z"/></g><g fill="#c4d2de"><path d="M168.6 216.5 L165.4 228.3 L171.9 228.3Z"/><path d="M168.6 223.5 L163.9 236.2 L173.3 236.2Z"/><path d="M168.6 230.5 L162.7 244.6 L174.5 244.6Z"/></g><g fill="#fff" opacity=".85"><path d="M168.6 216.5 L167.2 221.8 Q168.6 220.7 170.1 221.8Z"/><path d="M168.6 223.5 L166.5 229.2 Q168.6 228.1 170.7 229.2Z"/><path d="M168.6 230.5 L166.0 236.9 Q168.6 235.6 171.3 236.9Z"/></g><g fill="#c4d2de"><path d="M186.2 208.8 L182.2 223.4 L190.3 223.4Z"/><path d="M186.2 217.5 L180.4 233.2 L192.1 233.2Z"/><path d="M186.2 226.2 L178.9 243.7 L193.6 243.7Z"/></g><g fill="#fff" opacity=".85"><path d="M186.2 208.8 L184.4 215.4 Q186.2 214.0 188.1 215.4Z"/><path d="M186.2 217.5 L183.6 224.6 Q186.2 223.1 188.9 224.6Z"/><path d="M186.2 226.2 L183.0 234.1 Q186.2 232.5 189.5 234.1Z"/></g><g fill="#b9c9d7"><path d="M1320.2 185.6 L1315.1 204.0 L1325.3 204.0Z"/><path d="M1320.2 196.5 L1312.8 216.3 L1327.6 216.3Z"/><path d="M1320.2 207.5 L1311.0 229.5 L1329.4 229.5Z"/></g><g fill="#fff" opacity=".85"><path d="M1320.2 185.6 L1317.9 193.9 Q1320.2 192.2 1322.5 193.9Z"/><path d="M1320.2 196.5 L1316.9 205.4 Q1320.2 203.7 1323.5 205.4Z"/><path d="M1320.2 207.5 L1316.1 217.4 Q1320.2 215.4 1324.4 217.4Z"/></g><g fill="#aebfcf"><path d="M1272.1 174.9 L1265.7 198.2 L1278.5 198.2Z"/><path d="M1272.1 188.8 L1262.7 213.8 L1281.4 213.8Z"/><path d="M1272.1 202.7 L1260.4 230.4 L1283.7 230.4Z"/></g><g fill="#fff" opacity=".85"><path d="M1272.1 174.9 L1269.2 185.4 Q1272.1 183.3 1275.0 185.4Z"/><path d="M1272.1 188.8 L1267.9 200.0 Q1272.1 197.8 1276.3 200.0Z"/><path d="M1272.1 202.7 L1266.8 215.1 Q1272.1 212.6 1277.3 215.1Z"/></g><g fill="#c4d2de"><path d="M400.9 197.7 L396.2 214.9 L405.7 214.9Z"/><path d="M400.9 207.9 L394.0 226.3 L407.8 226.3Z"/><path d="M400.9 218.1 L392.3 238.6 L409.5 238.6Z"/></g><g fill="#fff" opacity=".85"><path d="M400.9 197.7 L398.8 205.4 Q400.9 203.9 403.1 205.4Z"/><path d="M400.9 207.9 L397.8 216.2 Q400.9 214.5 404.0 216.2Z"/><path d="M400.9 218.1 L397.1 227.3 Q400.9 225.5 404.8 227.3Z"/></g><g fill="#b9c9d7"><path d="M983.1 165.3 L978.5 182.0 L987.7 182.0Z"/><path d="M983.1 175.2 L976.5 193.1 L989.8 193.1Z"/><path d="M983.1 185.2 L974.8 205.0 L991.5 205.0Z"/></g><g fill="#fff" opacity=".85"><path d="M983.1 165.3 L981.1 172.8 Q983.1 171.3 985.2 172.8Z"/><path d="M983.1 175.2 L980.1 183.3 Q983.1 181.7 986.1 183.3Z"/><path d="M983.1 185.2 L979.4 194.1 Q983.1 192.3 986.9 194.1Z"/></g><g fill="#b9c9d7"><path d="M217.3 209.4 L213.6 223.0 L221.1 223.0Z"/><path d="M217.3 217.5 L211.9 232.1 L222.8 232.1Z"/><path d="M217.3 225.6 L210.5 241.8 L224.1 241.8Z"/></g><g fill="#fff" opacity=".85"><path d="M217.3 209.4 L215.6 215.5 Q217.3 214.3 219.0 215.5Z"/><path d="M217.3 217.5 L214.9 224.1 Q217.3 222.8 219.8 224.1Z"/><path d="M217.3 225.6 L214.3 232.9 Q217.3 231.4 220.4 232.9Z"/></g><g fill="#aebfcf"><path d="M948.3 176.3 L945.2 187.4 L951.3 187.4Z"/><path d="M948.3 182.9 L943.8 194.8 L952.7 194.8Z"/><path d="M948.3 189.6 L942.7 202.8 L953.8 202.8Z"/></g><g fill="#fff" opacity=".85"><path d="M948.3 176.3 L946.9 181.3 Q948.3 180.3 949.6 181.3Z"/><path d="M948.3 182.9 L946.3 188.3 Q948.3 187.2 950.3 188.3Z"/><path d="M948.3 189.6 L945.8 195.5 Q948.3 194.3 950.8 195.5Z"/></g><g fill="#b9c9d7"><path d="M262.6 202.9 L258.4 218.1 L266.7 218.1Z"/><path d="M262.6 212.0 L256.5 228.2 L268.6 228.2Z"/><path d="M262.6 221.0 L255.0 239.1 L270.2 239.1Z"/></g><g fill="#fff" opacity=".85"><path d="M262.6 202.9 L260.7 209.8 Q262.6 208.4 264.5 209.8Z"/><path d="M262.6 212.0 L259.8 219.3 Q262.6 217.8 265.3 219.3Z"/><path d="M262.6 221.0 L259.2 229.1 Q262.6 227.5 266.0 229.1Z"/></g><g fill="#aebfcf"><path d="M815.5 150.6 L808.6 175.9 L822.5 175.9Z"/><path d="M815.5 165.7 L805.4 192.8 L825.7 192.8Z"/><path d="M815.5 180.7 L802.9 210.9 L828.2 210.9Z"/></g><g fill="#fff" opacity=".85"><path d="M815.5 150.6 L812.4 162.0 Q815.5 159.7 818.7 162.0Z"/><path d="M815.5 165.7 L811.0 177.9 Q815.5 175.4 820.1 177.9Z"/><path d="M815.5 180.7 L809.8 194.3 Q815.5 191.6 821.2 194.3Z"/></g><g fill="#aebfcf"><path d="M1237.3 170.1 L1230.3 195.4 L1244.2 195.4Z"/><path d="M1237.3 185.2 L1227.1 212.3 L1247.4 212.3Z"/><path d="M1237.3 200.2 L1224.6 230.3 L1249.9 230.3Z"/></g><g fill="#fff" opacity=".85"><path d="M1237.3 170.1 L1234.1 181.5 Q1237.3 179.2 1240.4 181.5Z"/><path d="M1237.3 185.2 L1232.7 197.4 Q1237.3 194.9 1241.8 197.4Z"/><path d="M1237.3 200.2 L1231.6 213.8 Q1237.3 211.1 1242.9 213.8Z"/></g><g fill="#aebfcf"><path d="M973.7 176.3 L970.5 188.0 L977.0 188.0Z"/><path d="M973.7 183.3 L969.0 195.9 L978.4 195.9Z"/><path d="M973.7 190.3 L967.9 204.3 L979.6 204.3Z"/></g><g fill="#fff" opacity=".85"><path d="M973.7 176.3 L972.3 181.6 Q973.7 180.5 975.2 181.6Z"/><path d="M973.7 183.3 L971.6 189.0 Q973.7 187.8 975.8 189.0Z"/><path d="M973.7 190.3 L971.1 196.6 Q973.7 195.3 976.4 196.6Z"/></g><g fill="#c4d2de"><path d="M1148.9 185.1 L1144.3 202.0 L1153.6 202.0Z"/><path d="M1148.9 195.2 L1142.2 213.2 L1155.7 213.2Z"/><path d="M1148.9 205.2 L1140.5 225.3 L1157.4 225.3Z"/></g><g fill="#fff" opacity=".85"><path d="M1148.9 185.1 L1146.9 192.7 Q1148.9 191.2 1151.0 192.7Z"/><path d="M1148.9 195.2 L1145.9 203.3 Q1148.9 201.7 1152.0 203.3Z"/><path d="M1148.9 205.2 L1145.1 214.2 Q1148.9 212.4 1152.7 214.2Z"/></g><path d="M0 290 Q300 258 640 282 T1440 270 L1440 340 L0 340Z" fill="url(#sg2)"/><path d="M0 290 Q300 258 640 282 T1440 270" fill="none" stroke="#e1e9f0" stroke-width="3"/><ellipse cx="180" cy="294.7" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="218" cy="307.6" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="256" cy="296.0" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="294" cy="307.9" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="332" cy="295.3" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="370" cy="306.2" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="408" cy="292.8" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="446" cy="303.0" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="484" cy="288.9" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="522" cy="298.7" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="560" cy="284.5" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="598" cy="294.3" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="636" cy="280.4" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="674" cy="290.7" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="712" cy="277.3" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="750" cy="288.4" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="788" cy="276.0" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="826" cy="288.1" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="864" cy="276.7" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="902" cy="289.7" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="940" cy="279.2" rx="3.2" ry="2.2" fill="#c9d6e2"/><ellipse cx="978" cy="292.9" rx="3.2" ry="2.2" fill="#c9d6e2"/></svg><canvas id="snow" aria-hidden="true"></canvas>
+<div class="htx">
+<p class="hk rise" id="hK">札幌・西18丁目</p>
+<h1 class="rise d1" id="hT"></h1>
+<p class="hf rise d2" id="hF"></p>
+<p class="rise d2" id="hS"></p><p class="lic rise d2" id="hLic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 12.2l2.4 2.4 4.8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="hLicT"></span></p>
+<span class="scr" aria-hidden="true"></span>
+</div>
+<div class="show" id="show">
+<img class="on" src="photos/hero_1.jpg" alt="Ezo red fox Kohaku"><img src="photos/hero_2.jpg" alt="Ezo red fox"><img src="photos/hero_3.jpg" alt="Ezo red fox"><img src="photos/hero_4.jpg" alt="Ezo red fox Hayate">
+<div class="prog" id="prog"></div>
+</div>
+</section>
+<div class="sbar">
+<form class="search" id="sf">
+<div><label for="ci" id="lci">入住</label><input type="date" id="ci" min="2026-12-25" max="2027-08-30" value="2027-01-12"></div>
+<div><label for="co" id="lco">退房</label><input type="date" id="co" min="2026-12-26" max="2027-08-31" value="2027-01-15"></div>
+<div><label for="gs" id="lgs">人數</label><select id="gs"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
+<button class="btn" id="sb">搜尋</button>
+</form>
+</div>
+<p class="demo" id="demo">示範版：空房為 2026/12/27 Agoda 訂單快照，付款步驟不會扣款。照片目前用 201 號房與大樓的照片，其他房間照片待補。</p>
+<section class="intro">
+<h2 class="up" id="iT"></h2>
+<p class="up" id="iP"></p>
+<div class="kf up"><div><b>4<small id="u1">分</small></b><span id="k1"></span></div><div><b>2<small id="u2">站</small></b><span id="k2"></span></div><div><b>7<small id="u3">間</small></b><span id="k3"></span></div></div>
+</section>
+<section class="foxes" id="foxes"><div class="in">
+<h2 id="fxT"></h2><p class="lead" id="fxL"></p>
+<div class="fg" id="fg"></div>
+<p class="fstory" id="fxS"></p>
+<p class="fnote" id="fxN"></p>
+<a class="fmore" id="fxM" href="foxes.html"></a>
+</div></section>
+<div class="strip" aria-hidden="true"><div class="track" id="track"></div></div>
+<section class="area" id="area">
+<div class="ph2"><div class="rv"><img src="photos/601_004.jpg" alt="Street view toward the mountains" loading="lazy"></div><div class="rv"><img src="photos/503_006.jpg" alt="Tree-lined street nearby" loading="lazy"></div></div>
+<div class="up"><h2 id="aT"></h2><p id="aP"></p><ul id="aL"></ul></div>
+</section>
+<section class="accsec" id="access"><div class="in" id="accBox"></div></section>
+<div class="sec-h" id="rooms"><h2 id="rmT">客房</h2></div>
+
+<style>
+.res{padding:24px 0 40px}
+.res .wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.res .wrap{grid-template-columns:1fr}}
+.side{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.side h3{font-size:17px}
+.side label{display:flex;gap:8px;align-items:center;min-height:32px}
+.side input{width:20px;height:20px;accent-color:var(--em)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.bar h2{font-size:clamp(22px,2.6vw,28px)}
+.bar select{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 8px}
+.card{display:grid;grid-template-columns:200px minmax(0,1fr) 190px;background:var(--bg);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:12px}
+.card img{width:100%;height:100%;min-height:150px;object-fit:cover;display:block}
+.card .mid{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;background:var(--em2);border-radius:999px;padding:2px 10px}
+.card .pr{padding:14px 16px;border-inline-start:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;text-align:end}
+.strike{color:var(--mut);text-decoration:line-through;font-size:14px}
+.big{font:500 26px var(--serif)}
+.small{font-size:13px;color:var(--mut)}
+.off{background:var(--red);color:#fff;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700}
+.full{color:var(--red);font-weight:700}
+@media(max-width:760px){.card{grid-template-columns:1fr}.card img{max-height:220px}.card .pr{border:0;border-top:1px solid var(--line);align-items:stretch;text-align:start}}
+</style>
+<section class="res"><div class="wrap">
+<aside class="side">
+<h3 id="fT">篩選</h3>
+<label><input type="checkbox" id="fAvail" checked><span id="fA">只看有空房</span></label>
+<label><input type="checkbox" id="fFam"><span id="fF">可住 3 人以上</span></label>
+<p class="small" id="fNote">每晚價格已含清潔費。入住前 14 天可免費取消。</p>
+</aside>
+<div>
+<div class="bar"><h2 id="rT"></h2><select id="sort" aria-label="sort"><option value="p" id="o1">價格低到高</option><option value="r" id="o2">房號</option></select></div>
+<div id="list"></div>
+</div>
+</div></section>
+
+<style>
+.det{background:var(--card);border-top:1px solid var(--line);padding:32px 0 44px}
+.det .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px;align-items:start}
+@media(max-width:900px){.det .wrap{grid-template-columns:1fr}}
+.det h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:12px}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.gal img{flex:none;width:min(60%,280px);height:190px;object-fit:cover;border-radius:4px;scroll-snap-align:start}
+.desc p{margin:8px 0}
+.desc ul{padding-inline-start:20px;margin:8px 0}
+.box{position:sticky;top:84px;border:1px solid var(--line);border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.line{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.tot{font-size:22px;font-weight:800;border-top:1px solid var(--line);padding-top:10px}
+.box label{font-size:14px;color:var(--mut)}
+.box input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card);color:var(--ink)}
+.nights{max-height:140px;overflow:auto;font-size:13px;color:var(--mut)}
+.pay{display:flex;flex-wrap:wrap;gap:6px}.pay span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:13px}
+.ag{font-size:14px;color:var(--mut)}.ag a{color:var(--em)}
+</style>
+<section class="det" id="det" hidden><div class="wrap">
+<div>
+<h2 id="dT"></h2>
+<div class="gal" id="gal"></div><div style="display:flex;gap:8px;align-items:center;margin:6px 0 10px"><button class="ghost" id="gp" aria-label="previous photo">‹</button><button class="ghost" id="gn" aria-label="next photo">›</button><span class="small" id="gc"></span></div>
+<div class="desc" id="desc"></div>
+</div>
+<aside class="box" aria-live="polite">
+<h3 id="bT" style="font-size:22px">訂房</h3>
+<div id="cal"></div>
+<div id="bSum"></div>
+<form id="bf">
+<label for="nm" id="lnm">姓名（護照拼音）</label><input id="nm" autocomplete="name" required>
+<label for="em" id="lem">Email</label><input id="em" type="email" autocomplete="email" required>
+<label for="tel" id="ltel">電話</label><input id="tel" type="tel" autocomplete="tel">
+<label for="app" id="lapp" style="display:block;font-size:13px;line-height:1.7;color:var(--mut);background:var(--em2);border-radius:6px;padding:10px 12px;margin:6px 0">入住前後的聯絡一律在本網站的「住客專區」進行，管理團隊多人共同回覆。付款後會把登入密碼寄到您的 Email。</label><select id="app" hidden style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card);color:var(--ink)"><option>Web</option></select>
+<label for="appid" id="lappid" hidden>LINE／WhatsApp／WeChat ID</label><input id="appid" hidden>
+<button class="btn" id="go" type="submit" style="width:100%">前往付款</button>
+</form>
+<div class="pay" id="payM"></div>
+<p class="small" id="payN"></p>
+<p class="ag" id="ag"></p>
+</aside>
+</div></section>
+
+<style>
+.how{background:var(--card);padding:36px 0}
+.how h2{font-size:clamp(22px,2.8vw,30px);margin-bottom:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px}
+.steps b{display:block;margin-bottom:4px}
+.foot{background:var(--night);color:#d9dadc;padding:22px 0;font-size:14px}
+dialog{border:0;border-radius:4px;padding:22px;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#1d283688}
+</style>
+
+<style>
+.faq{background:var(--bg);padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.faq .in{max-width:1000px;margin:0 auto}
+.faq h2{font-size:clamp(28px,3.4vw,44px);letter-spacing:.05em}
+.faq .lead{color:var(--mut);margin:12px 0 0}
+.fcat{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 8px}
+.fcat button{background:transparent;border:1px solid var(--line);border-radius:999px;min-height:40px;font-weight:400;color:var(--ink)}
+.fcat button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fq{border-bottom:1px solid var(--line)}
+.fq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:18px 0;font:500 18px/1.5 var(--serif)}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary b{font:500 14px var(--serif);color:var(--em)}
+.fq summary::after{content:"+";font-family:system-ui;color:var(--mut);transition:transform .3s}
+.fq[open] summary::after{transform:rotate(45deg)}
+.fq .a{padding:0 0 22px 34px;color:var(--mut);line-height:1.9;white-space:pre-line}
+.fq .a strong{color:var(--ink)}
+.fq .a ol,.fq .a ul{white-space:normal;padding-inline-start:20px;margin:6px 0}
+.fq .a li{margin:4px 0}
+.fq .a h4{font:500 16px var(--serif);color:var(--ink);margin:14px 0 4px}
+.fq .a a{color:var(--em)}
+.gasbox{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:20px;align-items:start;white-space:normal}
+.gasbox figure{margin:0}.gasbox img{width:100%;border-radius:4px;display:block}
+.gasbox figcaption{font-size:13px;margin-top:6px}
+@media(max-width:640px){.gasbox{grid-template-columns:1fr}.gasbox figure{max-width:200px}.fq .a{padding-left:0}}
+.flow{background:var(--card);padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.flow .in{max-width:1240px;margin:0 auto}
+.flow h2{font-size:clamp(28px,3.4vw,44px);letter-spacing:.05em}
+.flow .lead{color:var(--mut);margin:12px 0 0}
+.fsteps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;counter-reset:s}
+.fsteps li{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:18px 14px 16px;counter-increment:s}
+.fsteps li::before{content:counter(s);position:absolute;top:10px;right:12px;font:500 28px var(--serif);color:var(--line)}
+.fsteps svg{width:100%;height:auto;max-width:120px;display:block;margin:0 auto 10px}
+.fsteps b{display:block;font:500 16px var(--serif);margin-bottom:4px}
+.fsteps span{display:block;font-size:14px;color:var(--mut);line-height:1.7}
+.fsteps .when{display:inline-block;font-size:12px;color:var(--em);border:1px solid currentColor;border-radius:999px;padding:0 8px;margin-bottom:8px}
+@media(max-width:1100px){.fsteps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.fsteps{grid-template-columns:minmax(0,1fr)}.fsteps li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start}.fsteps svg{margin:0}}
+</style>
+<section class="flow" id="flow"><div class="in">
+<h2 id="flT"></h2><p class="lead" id="flL"></p>
+<ol class="fsteps" id="fsteps"></ol>
+</div></section>
+<section class="faq" id="faq"><div class="in">
+<h2 id="fqT"></h2><p class="lead" id="fqL"></p>
+<div class="fcat" id="fcat" role="group"></div>
+<div id="fqs"></div>
+</div></section>
+<script>{
+const $=i=>document.getElementById(i);
+const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LL=()=>window.W18L||'zh';
+const P='080-6061-6347';
+// simple line illustrations, one per step (stroke uses the accent colour)
+const ICON=[
+'<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="16" width="76" height="62" rx="6"/><path d="M22 32h76M40 10v12M80 10v12"/><path d="M38 46h10M56 46h10M74 46h10M38 60h10" opacity=".45"/><rect x="54" y="55" width="14" height="11" rx="2" fill="currentColor" opacity=".25"/></svg>',
+'<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 74V40l42-24 42 24v34"/><rect x="34" y="46" width="18" height="16" rx="2"/><rect x="68" y="46" width="18" height="16" rx="2"/><path d="M14 74h92"/><path d="M76 20l4-8 4 8" opacity=".45"/></svg>',
+'<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="22" width="84" height="50" rx="6"/><path d="M18 36h84"/><path d="M30 58h22" opacity=".45"/><circle cx="84" cy="58" r="7"/><path d="M80.5 58l2.5 2.5 4.5-5"/></svg>',
+'<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="22" width="56" height="42" rx="4"/><path d="M16 26l28 20 28-20"/><rect x="66" y="40" width="38" height="34" rx="4" fill="var(--bg)"/><circle cx="78" cy="54" r="5"/><path d="M74 66c2-5 6-5 8 0" /><path d="M88 52h10M88 60h8" opacity=".45"/></svg>',
+'<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="36" y="10" width="48" height="72" rx="8"/><path d="M52 18h16"/><rect x="44" y="28" width="32" height="18" rx="4" opacity=".45"/><path d="M48 58h24M48 66h16"/><circle cx="96" cy="26" r="10"/><path d="M96 20v6l4 3"/></svg>',
+'<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="12" width="44" height="66" rx="3"/><circle cx="64" cy="46" r="3" fill="currentColor"/><circle cx="92" cy="40" r="9"/><path d="M92 49v22M92 60h8M92 67h6"/></svg>'];
+const FL={
+zh:{t:'訂房流程',l:'從訂房到入住，全程線上完成；現場沒有櫃台，用訊息和開門說明自助入住。',s:[
+['選日期與人數','在首頁輸入入住、退房日期和人數，查看有空房的房間。','現在'],
+['選房間','比較 7 間獨立 1LDK 套房的照片、床型和價格，官網直訂比 Agoda 便宜 10%。','現在'],
+['線上付款','由 Stripe 安全付款，可用信用卡、Apple Pay、Google Pay、支付寶、微信支付。','現在'],
+['收到確認信與密碼','Email 會寄來訂單編號和住客專區密碼。登入後傳送所有住宿者的姓名、地址、職業與護照照片。','訂房後'],
+['收到開門方式','資料確認後，約入住前 2 天在住客專區傳送開門方式與入住說明。','入住 2 天前'],
+['自助入住','下午 3 點後依說明取鑰匙入住；退房在上午 10 點前，把鑰匙放回信箱就完成。','入住當天']]},
+ja:{t:'ご予約の流れ',l:'予約から入室までオンラインで完結。フロントはなく、メッセージと入室案内でセルフチェックインです。',s:[
+['日程と人数を選ぶ','トップでチェックイン・アウト日と人数を入力し、空室を確認します。','今すぐ'],
+['お部屋を選ぶ','独立した1LDK 7室の写真・ベッド・料金を比較。公式予約はAgodaより10%お得です。','今すぐ'],
+['オンライン決済','Stripeで安全に決済。カード、Apple Pay、Google Pay、Alipay、WeChat Pay。','今すぐ'],
+['確認メールとパスワード','予約番号と宿泊者ページのパスワードがメールで届きます。ログインして全員の氏名・住所・職業・パスポート画像をお送りください。','予約後'],
+['入室案内が届く','情報確認後、宿泊の約2日前に宿泊者ページで入室方法をお送りします。','2日前'],
+['セルフチェックイン','午後3時以降、案内に沿って鍵を受け取り入室。チェックアウトは午前10時までに鍵を郵便受けへ。','当日']]},
+en:{t:'How booking works',l:'Everything happens online. There is no front desk — you check in yourself with our messages and entry guide.',s:[
+['Pick dates & guests','Enter check-in, check-out and guests on the home page to see what is available.','now'],
+['Choose a suite','Compare photos, beds and prices of our seven private 1LDK suites — 10% cheaper than Agoda.','now'],
+['Pay online','Secure payment by Stripe: card, Apple Pay, Google Pay, Alipay or WeChat Pay.','now'],
+['Confirmation & password','You get your booking number and guest-area password by email. Sign in and send every guest\'s name, address, occupation and passport photo.','after booking'],
+['Entry guide arrives','Once confirmed, we send the door instructions in the guest area about 2 days before arrival.','2 days before'],
+['Self check-in','From 3 PM, follow the guide to get the key. Check out by 10 AM by returning the key to the mailbox.','arrival day']]},ko:{t:'예약 방법',l:'모든 절차는 온라인으로 진행됩니다. 프런트가 없으며, 메시지와 입실 안내에 따라 셀프 체크인합니다.',s:[
+['날짜와 인원 선택','홈페이지에서 체크인·체크아웃 날짜와 인원을 입력하면 예약 가능한 객실이 표시됩니다.','지금'],
+['객실 선택','독립 1LDK 객실 7곳의 사진·침대·요금을 비교하세요. Agoda보다 10% 저렴합니다.','지금'],
+['온라인 결제','Stripe 보안 결제: 카드, Apple Pay, Google Pay, Alipay, WeChat Pay.','지금'],
+['예약 확인 및 비밀번호','예약 번호와 투숙객 전용 페이지 비밀번호가 이메일로 발송됩니다. 로그인 후 투숙객 전원의 성명·주소·직업·여권 사진을 보내 주세요.','예약 후'],
+['입실 안내 도착','확인이 끝나면 도착 약 2일 전에 투숙객 전용 페이지로 출입 방법을 보내 드립니다.','2일 전'],
+['셀프 체크인','오후 3시부터 안내에 따라 열쇠를 받으세요. 체크아웃은 오전 10시까지 열쇠를 우편함에 반납하면 됩니다.','도착일']]}};
+// FAQ — based on the saved Q&A replies (Q01–Q28) and automatic replies in YCS
+const C={zh:['全部','入住退房','交通','房間設備','付款取消','緊急狀況'],ja:['すべて','チェックイン','アクセス','お部屋・設備','支払い・取消','緊急時'],en:['All','Check-in','Getting here','Rooms','Payment','Emergency'],ko:['전체','체크인','교통','객실·시설','결제·취소','긴급 상황']};
+const F={
+zh:[
+[1,'入住和退房時間是幾點？','入住：下午 3 點起。退房：上午 10 點前。\n本住宿為自助入住，晚到也沒問題，我們會在確認所有住宿者資料後傳送開門方式。'],
+[1,'可以提早入住或延遲退房嗎？','入住時間為下午 3 點起，視清潔狀況有時可以稍微提早，請告訴我們預計抵達時間，我們會在前一天回覆（需先完成全員資料登記）。\n因為要為下一組客人清潔，恕無法延遲退房。'],
+[1,'可以寄放行李嗎？','很抱歉，入住前與退房後都無法寄放行李。札幌站、大通站等地下鐵車站有投幣式置物櫃。'],
+[1,'為什麼要提供姓名、地址、職業和護照？','依日本《住宅宿泊事業法》，必須登記所有住宿者的姓名、地址、職業；居住在日本境外的住客，另需提供護照照片（含大頭照與號碼的整頁）。資料確認後才能傳送開門方式。'],
+[1,'晚上很晚才到可以嗎？','可以。自助入住，幾點到都沒問題。請在住客專區告訴我們大概的抵達時間。'],
+[1,'退房要做什麼？','上午 10 點前，把鑰匙放回入住時取鑰匙的信箱（與房號相同）就完成了。請確認門窗鎖好、沒有遺留物品；垃圾可以留在房內。'],
+[2,'怎麼從新千歲機場過來？','搭 JR 到「新札幌」站，轉乘地下鐵東西線到「西18丁目」站，步行約 5 分鐘，全程約 1 小時。本住宿沒有機場接送。'],
+[2,'到札幌站、大通、薄野怎麼走？','最近的車站是地下鐵東西線「西18丁目」站（步行約 4–5 分鐘）。大通 2 站；到札幌站在大通轉南北線 1 站，約 20–30 分鐘。大樓對面的「北1條西20丁目」公車站也有往札幌站的公車，但班次較少。'],
+[2,'有停車場嗎？','沒有專用停車場。步行約 1 分鐘和 4 分鐘的地方有 Times 等投幣式停車場。'],
+[3,'房間是什麼類型？會和別人共用嗎？','7 間都是獨立的 1LDK 套房，浴室、廚房都在房內，不和其他客人共用。大樓有電梯，全館禁菸（含陽台）。'],
+[3,'床型是什麼？有嬰兒床嗎？','201、202、203、502、503、601：2 張單人床（最多 2 人）。\n702：1 張雙人床、2 張單人床和 1 張折疊床（最多 5 人）。\n沒有提供嬰兒床。'],
+[3,'有哪些設備？','暖氣、熱水器、吹風機（在玄關鞋櫃旁的架子上）、廚房、洗衣機、小型日式浴缸。'],
+[3,'毛巾會更換嗎？備品不夠怎麼辦？','毛巾只提供入住時的份量，住宿期間不更換，可以使用房內洗衣機。需要補充衛生紙等備品，請在住客專區告訴我們，會在當天下午 3 點前掛在房門把手上。'],
+[3,'有洗衣精、衣架嗎？','有洗衣機，但沒有提供洗衣精和曬衣用品（衣櫃內有衣架）。步行約 10 分鐘的商場有超市、藥妝店和百元商店。'],
+[3,'垃圾怎麼處理？','分成「瓶、罐、寶特瓶」和「其他（紙、塑膠、廚餘）」兩類，垃圾袋在廚房水槽下方。週一、週四回收：前一天（週日、週三）晚上 8 點前通知我們，當天上午 9 點前放在房門外。退房時可以直接留在房內。'],
+[3,'可以帶寵物或增加人數嗎？','請先在留言板詢問，我們確認後會在隔天前回覆。'],
+[4,'怎麼付款？','官網直訂在訂房時用 Stripe 線上付款，現場不需要再付錢。透過 Agoda 預訂的客人已經在 Agoda 付款。'],
+[4,'可以改日期或取消嗎？','官網直訂：入住前 14 天可以免費取消，改期請在住客專區告訴我們。\nAgoda 訂房：請依 Agoda 訂單上的取消政策，在 Agoda App 或客服辦理；因系統限制，改期需要取消後重新預訂。'],
+[4,'東西忘在房間了怎麼辦？','請在住客專區或留言板告訴我們，我們會請清潔人員確認。遺失物保管約 1 個月，可以貨到付款寄回（僅限日本國內）。'],
+[5,'設備故障或有問題怎麼辦？','請在住客專區留言，我們會盡快回覆處理方式。緊急狀況（門打不開、漏水等）請直接打電話：'+P+'。火災・急病：119，警察：110。']],
+ja:[
+[1,'チェックイン・チェックアウトの時間は？','チェックイン：午後3時から。チェックアウト：午前10時まで。\nセルフチェックインのため遅い到着でも問題ありません。全員の情報確認後に入室方法をお送りします。'],
+[1,'アーリーチェックイン・レイトチェックアウトはできますか？','チェックインは午後3時からです。清掃状況により少し早めにご案内できる場合がありますので、到着予定時刻をお知らせください（全員の登録完了が条件）。\n次のお客様の清掃のため、レイトチェックアウトはお受けできません。'],
+[1,'荷物を預けられますか？','申し訳ございませんが、チェックイン前・チェックアウト後のお預かりはできません。札幌駅・大通駅などのコインロッカーをご利用ください。'],
+[1,'なぜ氏名・住所・職業・パスポートが必要ですか？','住宅宿泊事業法により、宿泊者全員の氏名・住所・職業の記録が必要です。日本国外にお住まいの方はパスポート画像（顔写真と番号のページ全体）も必要です。確認後に入室方法をお送りします。'],
+[1,'到着が夜遅くなっても大丈夫ですか？','はい。セルフチェックインのため何時でも問題ありません。到着予定時刻を宿泊者ページでお知らせください。'],
+[1,'チェックアウトの方法は？','午前10時までに、鍵をお部屋と同じ番号の郵便受けへ戻すだけで完了です。戸締りとお忘れ物をご確認ください。ゴミはお部屋に置いたままで構いません。'],
+[2,'新千歳空港からの行き方は？','JRで「新札幌」駅へ、地下鉄東西線に乗り換え「西18丁目」駅下車、徒歩約5分（約1時間）。空港送迎はございません。'],
+[2,'札幌駅・大通・すすきのへは？','最寄りは地下鉄東西線「西18丁目」駅（徒歩約4〜5分）。大通まで2駅、札幌駅へは大通で南北線に乗り換えて1駅（約20〜30分）。向かいのバス停「北1条西20丁目」から札幌駅行きバスもありますが本数は少なめです。'],
+[2,'駐車場はありますか？','専用駐車場はございません。徒歩約1分・4分の場所にタイムズなどのコインパーキングがございます。'],
+[3,'どんなお部屋ですか？共用はありますか？','7室すべて独立した1LDKで、バス・キッチンも室内、他のお客様との共用はありません。エレベーターあり、全館禁煙（ベランダ含む）。'],
+[3,'ベッドの種類は？ベビーベッドは？','201・202・203・502・503・601：シングル2台（最大2名）。\n702：ダブル1台・シングル2台・折りたたみベッド1台（最大5名）。\nベビーベッドはございません。'],
+[3,'設備は？','暖房、給湯器、ドライヤー（玄関の下駄箱横の棚）、キッチン、洗濯機、小さめの和式浴槽。'],
+[3,'タオルの交換は？消耗品が足りないときは？','タオルはご用意分のみで交換はございません。洗濯機をご利用ください。消耗品の補充は宿泊者ページでお知らせいただければ、当日午後3時までにドアノブにおかけします。'],
+[3,'洗剤やハンガーはありますか？','洗濯機はありますが、洗剤・物干し用品はございません（クローゼットにハンガーのみ）。徒歩約10分の商業施設にスーパー・ドラッグストア・100円ショップがあります。'],
+[3,'ゴミの出し方は？','「ビン・缶・ペットボトル」と「それ以外（紙・プラ・生ゴミ）」に分けてください。袋は台所の下です。回収は月・木曜：前日（日・水）午後8時までにご連絡のうえ、当日午前9時までに玄関外へ。チェックアウト時はお部屋に置いたままで構いません。'],
+[3,'ペット・人数の追加は？','掲示板でお問い合わせください。確認のうえ翌日までにご返答します。'],
+[4,'支払い方法は？','公式予約はご予約時にStripeでオンライン決済、現地でのお支払いはありません。Agodaでのご予約はAgodaで決済済みです。'],
+[4,'日程変更・キャンセルは？','公式予約：14日前まで無料キャンセル。日程変更は宿泊者ページでご連絡ください。\nAgoda予約：Agodaのキャンセルポリシーに従い、アプリまたはカスタマーサポートで手続きしてください。システム上、日程変更はキャンセル後の再予約となります。'],
+[4,'忘れ物をしたら？','宿泊者ページか掲示板でお知らせください。清掃スタッフに確認します。約1ヶ月保管し、着払い（国内のみ）でご返送できます。'],
+[5,'故障・トラブルのときは？','宿泊者ページでご連絡ください。すぐに対応方法をお知らせします。緊急時（入室できない、水漏れ等）はお電話ください：'+P+'。火事・急病：119、警察：110。']],
+en:[
+[1,'What are the check-in and check-out times?','Check-in from 3:00 PM; check-out by 10:00 AM.\nIt is self check-in, so arriving late is fine. We send the door instructions once every guest is registered.'],
+[1,'Can I check in early or check out late?','Check-in is from 3 PM. Depending on cleaning we may let you in a little earlier — tell us your arrival time and we will reply by the day before (registration must be complete).\nLate check-out is not possible because the room is cleaned for the next guests.'],
+[1,'Can you store my luggage?','Sorry, we cannot store luggage before check-in or after check-out. Coin lockers are available at Sapporo, Odori and other subway stations.'],
+[1,'Why do you need names, addresses, occupations and passports?','Japan\'s private-lodging law requires the name, address and occupation of every guest, plus a passport photo (full page with photo and number) for guests living outside Japan. We send the entry instructions after checking them.'],
+[1,'Is a late-night arrival OK?','Yes — with self check-in you can arrive any time. Just tell us your expected arrival time in the guest area.'],
+[1,'How do I check out?','By 10 AM, put the key back into the mailbox with your room number. Please lock up and check for belongings; you may leave the trash in the room.'],
+[2,'How do I get here from New Chitose Airport?','Take JR to Shin-Sapporo, change to the Tozai subway line and get off at Nishi-18-chome — about 5 minutes\' walk, around 1 hour in total. We do not offer airport transfers.'],
+[2,'How do I get to Sapporo Station, Odori and Susukino?','The nearest station is Nishi-18-chome (Tozai line, 4–5 min walk). Odori is 2 stops; for Sapporo Station change to the Namboku line at Odori (one stop, 20–30 min in total). A bus to Sapporo Station leaves from "Kita 1-jo Nishi 20-chome" across the street, but not often.'],
+[2,'Is there parking?','No on-site parking. Coin-parking lots (e.g. Times) are about 1 and 4 minutes\' walk away.'],
+[3,'What kind of rooms are they? Is anything shared?','All seven are private one-bedroom (1LDK) suites with their own bathroom and kitchen — nothing is shared. The building has an elevator, and smoking is not allowed anywhere, including balconies.'],
+[3,'What beds are there? Do you have baby cots?','201, 202, 203, 502, 503, 601: two single beds (up to 2 guests).\n702: one double, two singles and a folding bed (up to 5 guests).\nNo baby cots.'],
+[3,'What facilities are in the room?','Heating, water heater, hair dryer (on the shelf by the shoe cabinet), kitchen, washing machine and a small, deep Japanese-style bathtub.'],
+[3,'Are towels changed? What if I run out of supplies?','Towels are the sets provided and are not changed during the stay — please use the washing machine. For refills, tell us in the guest area and we will hang them on your door handle by 3 PM that day.'],
+[3,'Is there detergent or hangers?','There is a washing machine but no detergent or drying rack (hangers are in the closet). A mall 10 minutes\' walk away has a supermarket, drugstore and 100-yen shop.'],
+[3,'How do I handle the trash?','Separate into (1) bottles, cans and PET bottles and (2) everything else. Bags are under the kitchen sink. We collect Mondays and Thursdays: message us by 8 PM the day before and leave the bag outside your door by 9 AM. At check-out you can leave it in the room.'],
+[3,'Can I bring a pet or add guests?','Please ask on the message board first; we will reply by the next day.'],
+[4,'How do I pay?','Direct bookings are paid online by Stripe when you book — nothing to pay on site. Agoda bookings are paid through Agoda.'],
+[4,'Can I change dates or cancel?','Direct bookings: free cancellation up to 14 days before; for date changes, message us in the guest area.\nAgoda bookings: follow the cancellation policy on your Agoda booking and use the Agoda app or support; date changes require cancelling and rebooking.'],
+[4,'I left something behind — what now?','Tell us in the guest area or message board and we will ask the cleaners. Items are kept about one month and can be sent cash-on-delivery within Japan.'],
+[5,'Something is broken — what should I do?','Message us in the guest area and we will reply quickly. In an emergency (can\'t get in, water leak, etc.) call '+P+'. Fire/ambulance: 119, police: 110.']],ko:[
+[1,'체크인·체크아웃 시간은 언제인가요?','체크인은 오후 3시부터, 체크아웃은 오전 10시까지입니다.\n셀프 체크인이라 늦게 도착하셔도 괜찮습니다. 투숙객 전원 등록이 끝나면 출입 방법을 보내 드립니다.'],
+[1,'얼리 체크인이나 레이트 체크아웃이 가능한가요?','체크인은 오후 3시부터입니다. 청소 상황에 따라 조금 일찍 들어가실 수 있는 경우도 있으니 도착 시간을 알려 주시면 전날까지 답변드립니다(투숙객 등록 완료 필요).\n다음 손님을 위한 청소가 있어 레이트 체크아웃은 불가합니다.'],
+[1,'짐을 맡길 수 있나요?','죄송하지만 체크인 전·체크아웃 후에는 짐을 보관할 수 없습니다. 삿포로역, 오도리역 등 지하철역의 코인로커를 이용해 주세요.'],
+[1,'왜 성명·주소·직업·여권이 필요한가요?','일본 민박법에 따라 투숙객 전원의 성명·주소·직업과, 일본 외 지역 거주자는 여권 사진(얼굴 사진과 여권 번호가 있는 페이지 전체)이 필요합니다. 확인 후 입실 안내를 보내 드립니다.'],
+[1,'밤늦게 도착해도 되나요?','네, 셀프 체크인이라 언제든 도착하셔도 됩니다. 투숙객 전용 페이지에서 도착 예정 시간만 알려 주세요.'],
+[1,'체크아웃은 어떻게 하나요?','오전 10시까지 열쇠를 객실 번호와 같은 우편함에 넣어 주세요. 문단속과 두고 가는 물건이 없는지 확인해 주시고, 쓰레기는 객실에 두셔도 됩니다.'],
+[2,'신치토세 공항에서 어떻게 가나요?','JR로 신삿포로역까지 가신 후 지하철 도자이선으로 갈아타 니시18초메역에서 내리세요. 도보 약 5분, 총 1시간 정도입니다. 공항 송영은 없습니다.'],
+[2,'삿포로역·오도리·스스키노는 어떻게 가나요?','가장 가까운 역은 니시18초메역(도자이선, 도보 4~5분)입니다. 오도리까지 2정거장, 삿포로역은 오도리에서 난보쿠선으로 갈아타 1정거장(총 20~30분)입니다. 길 건너 「기타1조니시20초메」에서 삿포로역행 버스가 있지만 배차 간격이 깁니다.'],
+[2,'주차장이 있나요?','전용 주차장은 없습니다. 도보 1분·4분 거리에 코인 주차장(Times 등)이 있습니다.'],
+[3,'어떤 객실인가요? 공용 공간이 있나요?','7개 객실 모두 욕실과 주방이 딸린 독립 1LDK로, 공용 공간이 없습니다. 엘리베이터가 있으며 베란다를 포함해 전 구역 금연입니다.'],
+[3,'침대 구성은? 유아용 침대가 있나요?','201, 202, 203, 502, 503, 601: 싱글 베드 2개(최대 2명).\n702: 더블 1개, 싱글 2개, 접이식 침대 1개(최대 5명).\n유아용 침대는 없습니다.'],
+[3,'객실에 어떤 시설이 있나요?','난방, 온수기, 드라이어(신발장 옆 선반), 주방, 세탁기, 작고 깊은 일본식 욕조가 있습니다.'],
+[3,'수건은 교체되나요? 비품이 떨어지면요?','수건은 준비된 세트이며 숙박 중 교체하지 않으니 세탁기를 이용해 주세요. 비품 보충이 필요하면 투숙객 전용 페이지로 알려 주세요. 당일 오후 3시까지 문손잡이에 걸어 두겠습니다.'],
+[3,'세제나 옷걸이가 있나요?','세탁기는 있지만 세제와 건조대는 없습니다(옷걸이는 옷장에 있음). 도보 10분 거리 쇼핑몰에 슈퍼마켓, 드러그스토어, 100엔숍이 있습니다.'],
+[3,'쓰레기는 어떻게 버리나요?','(1) 병·캔·페트병과 (2) 그 외로 분리해 주세요. 봉투는 싱크대 아래에 있습니다. 월·목요일에 수거하니 전날 오후 8시까지 메시지를 주시고 오전 9시까지 문 앞에 내놓아 주세요. 체크아웃 때는 객실에 두셔도 됩니다.'],
+[3,'반려동물 동반이나 인원 추가가 가능한가요?','먼저 게시판으로 문의해 주세요. 다음 날까지 답변드립니다.'],
+[4,'결제는 어떻게 하나요?','공식 사이트 예약은 예약 시 Stripe로 온라인 결제하며 현장 결제는 없습니다. Agoda 예약은 Agoda를 통해 결제됩니다.'],
+[4,'날짜 변경이나 취소가 가능한가요?','공식 사이트 예약: 14일 전까지 무료 취소, 날짜 변경은 투숙객 전용 페이지로 문의해 주세요.\nAgoda 예약: Agoda 예약의 취소 규정에 따르며 Agoda 앱 또는 고객센터를 이용해 주세요. 날짜 변경은 취소 후 재예약이 필요합니다.'],
+[4,'물건을 두고 왔어요.','투숙객 전용 페이지나 게시판으로 알려 주시면 청소 담당자에게 확인하겠습니다. 약 1개월간 보관하며 일본 국내는 착불로 보내 드릴 수 있습니다.'],
+[5,'고장이 났어요. 어떻게 해야 하나요?','투숙객 전용 페이지로 메시지를 보내 주시면 빠르게 답변드립니다. 긴급 상황(입실 불가, 누수 등)에는 '+P+'로 전화해 주세요. 화재·구급: 119, 경찰: 110.']]};
+
+F.zh.push([3,'有 Wi-Fi 嗎？','有，每間房都有免費 Wi-Fi，連線方式會寫在入住說明裡。'],[3,'冬天房間會冷嗎？路上會滑嗎？','房間有暖氣，室內很溫暖。冬天路面常結冰，建議穿防滑鞋，地下鐵和地下街可以少走雪地。暖氣、熱水、瓦斯爐同時開最大可能讓瓦斯自動斷氣，處理方式請看「緊急」。'],[3,'可以帶小孩嗎？','可以。小孩也算入住人數：201–601 最多 2 人，702 最多 5 人。沒有嬰兒床。'],[3,'有安靜時間嗎？','公寓裡也住著一般住戶，晚上 10 點到早上 8 點請降低音量，禁止派對。'],[2,'附近有便利商店、超市嗎？','對面就是便利商店 Seicomart；步行約 10 分鐘的購物中心有超市、藥妝店和百元商店。'],[4,'可以開收據嗎？','官網直訂付款後，Stripe 會把收據寄到您的 Email。Agoda 訂單請向 Agoda 申請。'],[5,'鑰匙不見了或被鎖在門外怎麼辦？','請直接打緊急電話 '+P+'，我們會盡快協助。']);
+F.ja.push([3,'Wi-Fiはありますか？','はい、全室無料Wi-Fiがあります。接続方法は入室案内でお知らせします。'],[3,'冬は部屋が寒いですか？道は滑りますか？','暖房があり室内は暖かいです。冬は路面が凍るので滑りにくい靴がおすすめです。地下鉄と地下街を使えば雪道を歩く距離を減らせます。暖房・給湯・コンロを同時に強く使うとガスが自動で止まることがあります（「緊急」をご覧ください）。'],[3,'子ども連れでも大丈夫ですか？','はい。お子様も人数に含みます：201〜601は最大2名、702は最大5名。ベビーベッドはありません。'],[3,'静かにする時間はありますか？','一般の住民の方も住んでいるため、22時〜8時は音量にご配慮ください。パーティーは禁止です。'],[2,'近くにコンビニやスーパーはありますか？','向かいにセイコーマート、徒歩約10分のショッピングモールにスーパー・ドラッグストア・100円ショップがあります。'],[4,'領収書は発行できますか？','公式予約はお支払い後にStripeから領収書がメールで届きます。Agoda予約はAgodaにお問い合わせください。'],[5,'鍵をなくした・閉め出されたときは？','すぐに緊急連絡先 '+P+' にお電話ください。']);
+F.en.push([3,'Is there Wi-Fi?','Yes, free Wi-Fi in every suite; connection details are in your entry guide.'],[3,'Is it cold in winter? Are the streets slippery?','The suites are heated and warm. Streets are often icy in winter, so non-slip shoes help; the subway and underground mall cut down on snowy walking. Running heater, hot water and stove all on full can trip the gas safety cut-off — see "Urgent".'],[3,'Can I bring children?','Yes. Children count as guests: up to 2 in 201–601 and up to 5 in 702. No baby cots.'],[3,'Are there quiet hours?','Residents live in the building too, so please keep noise down from 10 PM to 8 AM. No parties.'],[2,'Is there a convenience store or supermarket nearby?','A Seicomart is across the street; a mall about 10 minutes\' walk away has a supermarket, drugstore and 100-yen shop.'],[4,'Can I get a receipt?','For direct bookings Stripe emails a receipt after payment. For Agoda bookings, please ask Agoda.'],[5,'I lost the key or I am locked out.','Call our emergency line '+P+' right away.']);
+F.ko.push([3,'Wi-Fi가 있나요?','네, 모든 객실에 무료 Wi-Fi가 있으며 접속 방법은 입실 안내에 적혀 있습니다.'],[3,'겨울에 방이 춥나요? 길이 미끄럽나요?','객실에 난방이 있어 실내는 따뜻합니다. 겨울에는 길이 자주 얼어 미끄럼 방지 신발을 추천하며, 지하철과 지하상가를 이용하면 눈길을 덜 걸을 수 있습니다. 난방·온수·가스레인지를 동시에 최대로 쓰면 가스가 자동 차단될 수 있으니 「긴급」을 참고해 주세요.'],[3,'아이와 함께 묵을 수 있나요?','네. 아이도 인원에 포함됩니다: 201~601은 최대 2명, 702는 최대 5명. 유아용 침대는 없습니다.'],[3,'조용히 해야 하는 시간이 있나요?','건물에 일반 주민도 살고 있어 밤 10시~아침 8시에는 소음을 줄여 주세요. 파티는 금지입니다.'],[2,'근처에 편의점이나 슈퍼마켓이 있나요?','길 건너에 세이코마트가 있고, 도보 약 10분 거리 쇼핑몰에 슈퍼마켓·드러그스토어·100엔숍이 있습니다.'],[4,'영수증을 받을 수 있나요?','공식 사이트 예약은 결제 후 Stripe가 이메일로 영수증을 보내 드립니다. Agoda 예약은 Agoda에 문의해 주세요.'],[5,'열쇠를 잃어버렸거나 문이 잠겨 들어갈 수 없어요.','바로 긴급 연락처 '+P+'로 전화해 주세요.']);
+const GAS={
+zh:['瓦斯突然停了（暖氣自動關掉、沒有熱水、熱水器顯示「11」）',`<div class="gasbox"><div>
+<h4>為什麼會斷氣？</h4>日本的瓦斯表（微電腦瓦斯表）有安全裝置，發生以下情況會自動切斷瓦斯，表上的燈會閃爍：
+<ul><li><strong>長時間連續使用</strong>：例如暖氣整晚開著，或熱水一直開著。熱水大約 15–40 分鐘、爐火大約 2–4 小時就可能被判斷為「忘了關」而切斷。</li><li><strong>同時用很多瓦斯</strong>：暖氣、熱水、爐火同時開到最大。</li><li><strong>地震</strong>：感應到約震度 5 以上的搖晃。</li><li><strong>瓦斯外洩或壓力異常</strong>。</li></ul>
+<h4>怎麼處理（約 5 分鐘）</h4><ol><li>關掉暖氣（暖爐）、爐火，關緊所有水龍頭。</li><li>打開走廊上房門旁邊的小門，找到照片中的瓦斯表。</li><li>黑色按鈕在閃爍的話，按住約 20–30 秒，直到停止閃爍（要按比較久）。</li><li>等 2–3 分鐘，期間不要使用瓦斯；燈不閃了，再開暖氣、熱水確認。</li></ol>
+<h4>怎麼預防</h4><ul><li>洗澡時把暖氣調小，不要暖氣、熱水、爐火同時開到最大。</li><li>不要讓熱水一直開著；暖氣不要整晚開最大，可以定時或調低溫度。</li><li>每隔幾個小時稍微開窗換氣（房內的瓦斯警報器偵測到空氣不好也會讓瓦斯停止）。</li></ul>
+<strong>聞到瓦斯味、聽到「咻」的聲音時，不要按復歸按鈕</strong>：請打開窗戶，不要點火或開關電器，離開房間後打 ${P}。按了還是無法恢復，也請打電話。</div>
+<figure><img src="photos/gas_meter.jpg" alt="走廊房門旁小門內的瓦斯表" loading="lazy"><figcaption>瓦斯表（房門旁小門內）</figcaption></figure></div>`],
+ja:['ガスが止まった（暖房がすぐ消える・お湯が出ない・給湯器に「11」）',`<div class="gasbox"><div>
+<h4>なぜ止まるの？</h4>ガスメーター（マイコンメーター）の安全装置が、次のようなときに自動でガスを止め、ランプが点滅します。
+<ul><li><strong>長時間の連続使用</strong>：暖房のつけっぱなし、お湯の出しっぱなし等。お湯で約15〜40分、コンロで約2〜4時間が目安です。</li><li><strong>一度に多くのガスを使用</strong>：暖房・お湯・コンロを同時に最大で使うなど。</li><li><strong>地震</strong>：震度5相当以上の揺れ。</li><li><strong>ガス漏れ・圧力の異常</strong>。</li></ul>
+<h4>復帰のしかた（約5分）</h4><ol><li>暖房・コンロを止め、蛇口をすべて閉める。</li><li>廊下のお部屋のドア横の小さな扉を開ける（写真のガスメーター）。</li><li>黒いボタンが点滅していたら、点滅が止まるまで20〜30秒押し続ける。</li><li>2〜3分ガスを使わずに待ち、点滅が消えたら暖房・お湯を確認。</li></ol>
+<h4>予防のコツ</h4><ul><li>入浴中は暖房を弱めに。暖房・お湯・コンロを同時に最大で使わない。</li><li>お湯の出しっぱなし、暖房の一晩中の最大運転を避ける。</li><li>数時間おきに少し窓を開けて換気（ガス警報器が反応するとガスが止まることがあります）。</li></ul>
+<strong>ガス臭い・「シュー」という音がするときは復帰ボタンを押さないでください</strong>。窓を開け、火や電気のスイッチを使わず、部屋を出て ${P} へお電話ください。復帰しないときもお電話ください。</div>
+<figure><img src="photos/gas_meter.jpg" alt="ドア横の扉の中のガスメーター" loading="lazy"><figcaption>ガスメーター（ドア横の扉の中）</figcaption></figure></div>`],
+en:['The gas stopped (heater switches off, no hot water, water heater shows "11")',`<div class="gasbox"><div>
+<h4>Why does it stop?</h4>Japanese gas meters have a safety device that shuts the gas off and blinks a light when:
+<ul><li><strong>Gas is used continuously for a long time</strong> — e.g. heater on all night or hot water left running. Roughly 15–40 minutes of hot water or 2–4 hours on the stove can trigger it.</li><li><strong>A lot of gas is used at once</strong> — heater, hot water and stove all on full.</li><li><strong>An earthquake</strong> of about intensity 5 or more.</li><li><strong>A gas leak or abnormal pressure.</strong></li></ul>
+<h4>How to reset it (about 5 minutes)</h4><ol><li>Turn off the heater and stove and close all taps.</li><li>Open the small door next to your front door in the hallway (gas meter in the photo).</li><li>If the black button is blinking, hold it for 20–30 seconds until it stops.</li><li>Wait 2–3 minutes without using gas; when the light stops blinking, try the heater and hot water.</li></ol>
+<h4>How to prevent it</h4><ul><li>Turn the heater down while you shower; don't run heater, hot water and stove on full at the same time.</li><li>Don't leave hot water running or the heater on full all night — use a timer or lower setting.</li><li>Open a window a little every few hours (the gas alarm can also stop the gas when the air is poor).</li></ul>
+<strong>If you smell gas or hear hissing, do not press the reset button.</strong> Open the windows, don't use flames or switches, leave the room and call ${P}. Call us too if it won't reset.</div>
+<figure><img src="photos/gas_meter.jpg" alt="Gas meter behind the small door by the front door" loading="lazy"><figcaption>Gas meter (small door by your front door)</figcaption></figure></div>`],ko:['가스가 멈췄어요 (난방이 꺼짐, 온수가 안 나옴, 온수기에 「11」 표시)',`<div class="gasbox"><div>
+<h4>왜 멈추나요?</h4>일본의 가스 계량기에는 안전장치가 있어 다음과 같은 경우 가스를 차단하고 램프가 깜빡입니다.
+<ul><li><strong>가스를 오랫동안 계속 사용할 때</strong> — 밤새 난방을 켜 두거나 온수를 계속 틀어 둔 경우. 온수 약 15~40분, 가스레인지 2~4시간 정도면 작동할 수 있습니다.</li><li><strong>한꺼번에 많은 가스를 사용할 때</strong> — 난방·온수·가스레인지를 모두 최대로 사용한 경우.</li><li><strong>진도 5 정도 이상의 지진</strong>이 있을 때.</li><li><strong>가스 누출이나 압력 이상</strong>이 있을 때.</li></ul>
+<h4>복구 방법 (약 5분)</h4><ol><li>난방과 가스레인지를 끄고 모든 수도꼭지를 잠급니다.</li><li>복도의 현관문 옆 작은 문을 엽니다(사진의 가스 계량기).</li><li>검은 버튼이 깜빡이면 깜빡임이 멈출 때까지 20~30초 누릅니다.</li><li>가스를 사용하지 않고 2~3분 기다린 뒤, 램프가 멈추면 난방과 온수를 확인합니다.</li></ol>
+<h4>예방 방법</h4><ul><li>샤워할 때는 난방을 약하게 하고, 난방·온수·가스레인지를 동시에 최대로 쓰지 마세요.</li><li>온수를 계속 틀어 두거나 밤새 난방을 최대로 켜 두지 마세요. 타이머나 낮은 온도를 이용하세요.</li><li>몇 시간마다 창문을 조금 열어 환기해 주세요(공기가 나쁘면 가스 경보기가 가스를 차단하기도 합니다).</li></ul>
+<strong>가스 냄새가 나거나 '쉬익' 소리가 나면 복구 버튼을 누르지 마세요.</strong> 창문을 열고 불이나 스위치를 사용하지 말고 방에서 나와 ${P}로 전화해 주세요. 복구가 안 될 때도 연락 주세요.</div>
+<figure><img src="photos/gas_meter.jpg" alt="현관문 옆 작은 문 안의 가스 계량기" loading="lazy"><figcaption>가스 계량기 (현관문 옆 작은 문 안)</figcaption></figure></div>`]};
+const T2={zh:['常見問答','整理自我們平常回覆客人的內容。找不到答案的話，歡迎在留言板詢問。','緊急'],ja:['よくある質問','普段お客様にご案内している内容をまとめました。見つからない場合は掲示板でお尋ねください。','緊急'],en:['FAQ','Collected from the answers we give guests every day. Can\'t find yours? Ask on the message board.','Urgent'],ko:['자주 묻는 질문','평소 손님들께 드리는 답변을 모았습니다. 원하는 답이 없으면 게시판으로 문의해 주세요.','긴급']};
+let cat=0;
+function render(){const L=LL(),fl=FL[L];$('flT').textContent=fl.t;$('flL').textContent=fl.l;
+ $('fsteps').innerHTML=fl.s.map(([b,s,w],i)=>`<li><div style="color:var(--em)">${ICON[i]}</div><div><span class="when">${E(w)}</span><b>${E(b)}</b><span>${E(s)}</span></div></li>`).join('');
+ const t=T2[L];$('fqT').textContent=t[0];$('fqL').textContent=t[1];$('navF')&&($('navF').textContent=t[0]);
+ $('fcat').innerHTML=C[L].map((c,i)=>`<button type="button" data-c="${i}" aria-pressed="${i===cat}">${E(c)}</button>`).join('');
+ const items=F[L].filter(q=>cat===0||q[0]===cat);const g=GAS[L];
+ $('fqs').innerHTML=((cat===0||cat===5)?`<details class="fq" id="gasfaq"><summary><b>${E(t[2])}</b><span>${E(g[0])}</span></summary><div class="a">${g[1]}</div></details>`:'')+
+  items.map((q,i)=>`<details class="fq"><summary><b>Q${i+1}</b><span>${E(q[1])}</span></summary><div class="a">${E(q[2])}</div></details>`).join('')}
+$('fcat').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=+b.dataset.c;render()}});
+document.addEventListener('click',e=>{if(e.target.closest('.lang button'))setTimeout(render,0)});render();
+}</script>
+
+<style>
+.msg{background:var(--card);border-top:1px solid var(--line);padding:36px 0}
+.msg .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+@media(max-width:860px){.msg .wrap{grid-template-columns:1fr}}
+.msg h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+.msg h3{font-size:18px;margin:0 0 10px}
+.msg form{display:flex;flex-direction:column;gap:8px}
+.msg label{font-size:14px;color:var(--mut)}
+.msg input,.msg textarea,.msg select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.msg textarea{min-height:96px;resize:vertical}
+.vis{display:flex;gap:8px;flex-wrap:wrap}
+.vis label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:40px;cursor:pointer;color:var(--ink)}
+.vis input{width:auto;min-height:0}
+.feed{display:flex;flex-direction:column;gap:12px}
+.post{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:14px}
+.ph{display:flex;gap:10px;align-items:center}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#d8e2ee;color:#22324a}
+.av.host{background:var(--em);color:var(--on);font-size:13px}
+.ph b{display:block}.ph small{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;background:var(--em2);color:var(--em)}
+.tag.pv{background:#fdecc8;color:#7a4a00}
+.ptx{margin:10px 0 6px;white-space:pre-wrap;font-size:15px}
+.acts button{background:none;border:0;color:var(--mut);font-weight:700;min-height:40px;padding:0 8px;cursor:pointer}
+.reps{margin-left:24px;border-left:2px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.rep .ph .av{width:32px;height:32px}
+.rep .bubble{background:var(--card);border-radius:4px;padding:8px 12px;margin-top:4px;white-space:pre-wrap;font-size:15px}
+.msg .rform{display:none;flex-direction:row;gap:8px;margin-top:8px}.msg .rform.on{display:flex}
+.rform input{flex:1}
+.admin{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin-bottom:12px;font-size:14px}
+.admin select{width:auto;min-height:40px}
+</style>
+<section class="msg" id="contact"><div class="wrap">
+<div>
+<h2 id="mT">留言板</h2>
+<p class="small" id="mS"></p>
+<form id="mf">
+<label for="mn" id="lmn"></label><input id="mn" autocomplete="name" required>
+<label for="mm" id="lmm"></label><input id="mm" type="email" autocomplete="email" required>
+<label for="mb" id="lmb"></label><input id="mb" placeholder="W18-2027-0001">
+<label for="mx" id="lmx"></label><textarea id="mx" required></textarea>
+<div class="vis" role="radiogroup"><label><input type="radio" name="vis" value="0" checked><span id="vp"></span></label><label><input type="radio" name="vis" value="1"><span id="vq"></span></label></div>
+<button class="btn" id="msend" type="submit"></button>
+<p class="small" id="mE"></p>
+</form>
+</div>
+<div>
+<div class="admin"><label><input type="checkbox" id="adm" style="width:auto;min-height:0"> <span id="admL"></span></label><select id="admW" aria-label="replier"><option>王</option><option>トライ</option><option>秋山</option></select></div>
+<h3 id="fdT"></h3>
+<div class="feed" id="feed" aria-live="polite"></div>
+</div>
+</div></section>
+<style>
+.gst{background:var(--night);color:#ecebe8;padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.gst .in{max-width:1240px;margin:0 auto}
+.gst [hidden]{display:none!important}
+.gst h2{font-size:clamp(28px,3.4vw,44px);letter-spacing:.05em}
+.gst .lead{color:#b9bcc1;max-width:40em;line-height:1.9;margin:14px 0 0}
+.glog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;max-width:760px;margin-top:32px}
+.glog label{display:block;font-size:13px;color:#b9bcc1;margin-bottom:4px}
+.glog input{width:100%;min-height:48px;background:transparent;border:0;border-bottom:1px solid #ffffff55;color:#fff;font:18px var(--serif);padding:0}
+.glog input:focus{outline:0;border-bottom-color:#fff}
+.glog .btn{min-height:48px;background:#fff;color:#0e0e0e}
+@media(max-width:640px){.glog{grid-template-columns:1fr}}
+.gerr{color:#ff9a9f;min-height:1.5em;margin:10px 0 0}
+.gdemo{font-size:13px;color:#8f9399;margin-top:4px}
+.gin{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);margin-top:28px;align-items:start}
+@media(max-width:900px){.gin{grid-template-columns:1fr}}
+.gbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #ffffff26;padding-bottom:16px}
+.gbar b{font:500 22px var(--serif)}.gbar span{color:#b9bcc1;font-size:14px}
+.gbar button{background:transparent;color:#fff;border:1px solid #ffffff55}
+.gd details{border-bottom:1px solid #ffffff26}
+.gd summary{cursor:pointer;list-style:none;padding:16px 0;display:flex;justify-content:space-between;gap:10px;font:500 18px var(--serif)}
+.gd summary::-webkit-details-marker{display:none}
+.gd summary::after{content:"+";font-family:system-ui;opacity:.7}
+.gd details[open] summary::after{content:"−"}
+.gd .bd{padding:0 0 18px;color:#cfd1d4;line-height:1.85;white-space:pre-line}
+.gd details.em summary{color:#ffb4a8}
+.gd ol{padding-inline-start:22px;margin:10px 0;white-space:normal}.gd li{margin:6px 0}
+.gd figure{margin:12px 0 0;max-width:280px}.gd figure img{width:100%;display:block;border-radius:4px}
+.gd figcaption{font-size:13px;color:#9a9ea4;margin-top:6px}
+.gchat{background:#1c2026;border-radius:4px;display:flex;flex-direction:column;min-height:520px;max-height:76vh}
+.gchat header{padding:14px 18px;border-bottom:1px solid #ffffff1a;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:#b9bcc1}
+.gchat header b{color:#fff;font-weight:500}
+.glist{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.gm{max-width:86%}.gm .who{font-size:12px;color:#9a9ea4;margin-bottom:4px}
+.gm .tx{background:#2a2f37;padding:10px 14px;border-radius:4px;white-space:pre-line;line-height:1.7;font-size:15px}
+.gm.me{align-self:flex-end}.gm.me .who{text-align:end}.gm.me .tx{background:var(--em);color:var(--on)}
+:root:not([data-theme=light]) .gm.me .tx{background:#3a3a3a}
+.gm .tx img{max-width:220px;display:block;margin-top:8px;border-radius:4px}
+.gform{display:flex;gap:8px;padding:12px;border-top:1px solid #ffffff1a}
+.gform textarea{flex:1;min-height:48px;max-height:140px;resize:vertical;background:#0e0e0e;color:#fff;border:1px solid #ffffff26;border-radius:4px;padding:10px;font:inherit;font-size:16px}
+.gform .btn{background:#fff;color:#0e0e0e}
+.gquick{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 12px}
+.gquick button{min-height:36px;font-size:13px;font-weight:400;background:transparent;color:#cfd1d4;border:1px solid #ffffff33;border-radius:999px}
+</style>
+<section class="gst" id="guest"><div class="in">
+<h2 id="gsT"></h2>
+<p class="lead" id="gL"></p>
+<form class="glog" id="glog">
+<div><label for="gk" id="lgk"></label><input id="gk" autocomplete="off" placeholder="W18-2027-0201"></div>
+<div><label for="gpw" id="lgp"></label><input id="gpw" type="password" autocomplete="current-password" inputmode="numeric"></div>
+<button class="btn" id="gbtn" type="submit"></button>
+</form>
+<p class="gerr" id="gerr" aria-live="polite"></p>
+<p class="gdemo" id="gdemo"></p>
+<div id="gin" hidden>
+<div class="gbar"><div><b id="gname"></b><br><span id="ginfo"></span></div><button type="button" id="gout"></button></div>
+<div class="gin">
+<div class="gd" id="gd"></div>
+<div class="gchat"><header><b id="gcT"></b><span id="gcS"></span></header><div class="glist" id="glist" aria-live="polite"></div>
+<div class="gquick" id="gq"></div>
+<form class="gform" id="gf"><textarea id="gx" aria-label="message" required></textarea><button class="btn" type="submit" id="gsend"></button></form></div>
+</div>
+</div>
+</div></section>
+<section class="more" id="more"><div class="in"><div class="mg" id="mg"></div></div></section>
+<style>.more{padding:clamp(40px,6vw,80px) max(5vw,16px);background:var(--card)}.more .in{max-width:1240px;margin:0 auto}
+.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}@media(max-width:860px){.mg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mg a{display:block;border:1px solid var(--line);border-radius:4px;padding:22px 18px;color:var(--ink);text-decoration:none;background:var(--bg);transition:border-color .3s,transform .3s}
+.mg a:hover{border-color:var(--em);transform:translateY(-2px)}.mg b{display:block;font:500 19px var(--serif);margin-bottom:6px}.mg span{font-size:14px;color:var(--mut)}.mg i{font-style:normal;float:right;color:var(--em)}</style>
+<script>(function(){var M={zh:[['交通圖解','從機場、札幌站到房間的路線','access.html'],['入住流程','訂房到退房的六個步驟','rooms.html#flow'],['常見問答','入住、設備、付款、緊急狀況','faq.html'],['住客專區','已訂房的客人登入看入住說明','guest.html']],
+ja:[['アクセス図解','空港・札幌駅からお部屋まで','access.html'],['ご宿泊の流れ','予約からチェックアウトまで6ステップ','rooms.html#flow'],['よくある質問','チェックイン・設備・お支払い・緊急時','faq.html'],['宿泊者ページ','ご予約のお客様はこちらからログイン','guest.html']],
+en:[['Getting here','Illustrated routes from the airport and Sapporo Station','access.html'],['How your stay works','Six steps from booking to check-out','rooms.html#flow'],['FAQ','Check-in, amenities, payment, emergencies','faq.html'],['Guest page','Booked guests sign in for stay details','guest.html']],
+ko:[['오시는 길','공항·삿포로역에서 객실까지 그림 안내','access.html'],['숙박 안내','예약부터 체크아웃까지 6단계','rooms.html#flow'],['자주 묻는 질문','체크인·설비·결제·긴급 상황','faq.html'],['투숙객 페이지','예약하신 분은 로그인해 안내를 확인하세요','guest.html']]};
+function r(){var l=window.W18X||window.W18L||'zh';document.getElementById('mg').innerHTML=(M[l]||M[window.W18L]||M.en).map(function(x){var u=x[2].split('#');return '<a href="'+u[0]+(l!=='zh'?'?l='+l:'')+(u[1]?'#'+u[1]:'')+'"><i>→</i><b>'+x[0]+'</b><span>'+x[1]+'</span></a>'}).join('')}
+r();document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(r,0)})});})();</script>
+<section class="how"><div class="wrap"><h2 id="wT">正式上線時怎麼運作</h2><div class="steps" id="steps"></div></div></section>
+<footer class="foot"><div class="wrap" id="foot">合法民泊（住宅宿泊事業法 届出済）｜運営・管理：株式会社トライ｜届出番号 M010059949 ほか｜北海道札幌市中央区北1条西19丁目1-17 ｜ <a href="legal.html" style="color:inherit">特定商取引法・キャンセルポリシー</a> ｜ <a href="admin.html" style="color:inherit">管理後台</a></div></footer>
+<dialog id="dlg"><h3 id="xT" style="font-size:22px;margin-bottom:10px"></h3><p id="xB"></p><button class="btn" id="xC" style="width:100%">OK</button></dialog>
+
+<script>
+{
+const GAL={"201":["photos/201_004.jpg","photos/201_001.jpg","photos/201_002.jpg","photos/201_003.jpg","photos/201_005.jpg","photos/201_006.jpg","photos/201_007.jpg","photos/201_008.jpg","photos/201_009.jpg","photos/201_010.jpg","photos/201_011.jpg","photos/201_012.jpg","photos/201_013.jpg","photos/201_014.jpg","photos/201_015.jpg","photos/201_016.jpg","photos/201_017.jpg","photos/201_018.jpg","photos/201_019.jpg","photos/201_020.jpg","photos/201_021.jpg","photos/201_022.jpg","photos/201_023.jpg","photos/201_024.jpg","photos/201_025.jpg","photos/201_026.jpg","photos/201_027.jpg","photos/201_028.jpg","photos/201_029.jpg","photos/201_030.jpg","photos/201_031.jpg","photos/201_032.jpg","photos/201_033.jpg","photos/201_034.jpg","photos/201_035.jpg","photos/201_036.jpg","photos/201_037.jpg","photos/201_038.jpg","photos/201_039.jpg","photos/201_040.jpg","photos/201_041.jpg","photos/201_042.jpg","photos/201_043.jpg","photos/201_044.jpg"],"202":["photos/202_001.jpg","photos/202_002.jpg","photos/202_003.jpg","photos/202_004.jpg","photos/202_005.jpg","photos/202_006.jpg","photos/202_007.jpg","photos/202_008.jpg","photos/202_009.jpg","photos/202_010.jpg","photos/202_011.jpg","photos/202_012.jpg","photos/202_013.jpg","photos/202_014.jpg","photos/202_015.jpg","photos/202_016.jpg","photos/202_017.jpg","photos/202_018.jpg","photos/202_019.jpg","photos/202_020.jpg","photos/202_021.jpg","photos/202_022.jpg","photos/202_023.jpg","photos/202_024.jpg","photos/202_025.jpg","photos/202_026.jpg","photos/202_027.jpg","photos/202_028.jpg","photos/202_029.jpg","photos/202_030.jpg","photos/202_031.jpg","photos/202_032.jpg","photos/202_033.jpg","photos/202_034.jpg","photos/202_035.jpg","photos/202_036.jpg","photos/202_037.jpg","photos/202_038.jpg","photos/202_039.jpg","photos/202_040.jpg","photos/202_041.jpg"],"203":["photos/203_001.jpg","photos/203_002.jpg","photos/203_003.jpg","photos/203_004.jpg","photos/203_005.jpg","photos/203_006.jpg","photos/203_007.jpg","photos/203_008.jpg","photos/203_009.jpg","photos/203_011.jpg","photos/203_012.jpg","photos/203_013.jpg","photos/203_014.jpg","photos/203_015.jpg","photos/203_016.jpg","photos/203_017.jpg","photos/203_018.jpg","photos/203_019.jpg","photos/203_020.jpg","photos/203_021.jpg","photos/203_022.jpg","photos/203_023.jpg","photos/203_024.jpg","photos/203_025.jpg","photos/203_026.jpg","photos/203_027.jpg","photos/203_028.jpg","photos/203_029.jpg","photos/203_030.jpg","photos/203_031.jpg","photos/203_032.jpg","photos/203_033.jpg","photos/203_034.jpg","photos/203_035.jpg","photos/203_036.jpg","photos/203_037.jpg","photos/203_038.jpg","photos/203_039.jpg","photos/203_040.jpg","photos/203_041.jpg","photos/203_042.jpg","photos/203_043.jpg","photos/203_044.jpg","photos/203_045.jpg","photos/203_046.jpg","photos/203_047.jpg","photos/203_048.jpg","photos/203_049.jpg","photos/203_050.jpg","photos/203_051.jpg","photos/203_052.jpg","photos/203_053.jpg","photos/203_054.jpg","photos/203_055.jpg","photos/203_056.jpg","photos/203_057.jpg","photos/203_058.jpg","photos/203_059.jpg","photos/203_060.jpg","photos/203_061.jpg","photos/203_062.jpg","photos/203_063.jpg","photos/203_064.jpg","photos/203_065.jpg","photos/203_066.jpg","photos/203_067.jpg","photos/203_068.jpg","photos/203_069.jpg","photos/203_070.jpg","photos/203_071.jpg","photos/203_072.jpg","photos/203_073.jpg","photos/203_074.jpg","photos/203_075.jpg","photos/203_076.jpg","photos/203_077.jpg","photos/203_078.jpg","photos/203_079.jpg","photos/203_080.jpg","photos/203_081.jpg","photos/203_082.jpg","photos/203_083.jpg","photos/203_084.jpg","photos/203_085.jpg","photos/203_086.jpg","photos/203_087.jpg","photos/203_088.jpg","photos/203_089.jpg"],"502":["photos/502_001.jpg","photos/502_002.jpg","photos/502_003.jpg","photos/502_004.jpg","photos/502_005.jpg","photos/502_006.jpg","photos/502_008.jpg","photos/502_009.jpg","photos/502_010.jpg","photos/502_011.jpg","photos/502_012.jpg","photos/502_013.jpg","photos/502_014.jpg","photos/502_015.jpg","photos/502_016.jpg","photos/502_017.jpg","photos/502_018.jpg","photos/502_019.jpg","photos/502_020.jpg","photos/502_021.jpg","photos/502_022.jpg","photos/502_023.jpg","photos/502_024.jpg","photos/502_025.jpg","photos/502_026.jpg","photos/502_027.jpg","photos/502_028.jpg","photos/502_029.jpg","photos/502_030.jpg","photos/502_031.jpg","photos/502_032.jpg","photos/502_033.jpg","photos/502_034.jpg","photos/502_035.jpg","photos/502_036.jpg","photos/502_037.jpg","photos/502_038.jpg","photos/502_039.jpg","photos/502_040.jpg","photos/502_041.jpg","photos/502_042.jpg","photos/502_043.jpg","photos/502_044.jpg","photos/502_045.jpg","photos/502_046.jpg","photos/502_047.jpg","photos/502_048.jpg","photos/502_049.jpg","photos/502_050.jpg","photos/502_051.jpg","photos/502_052.jpg","photos/502_053.jpg","photos/502_054.jpg","photos/502_055.jpg","photos/502_056.jpg","photos/502_057.jpg","photos/502_058.jpg","photos/502_059.jpg","photos/502_060.jpg","photos/502_061.jpg","photos/502_062.jpg","photos/502_063.jpg","photos/502_064.jpg","photos/502_065.jpg","photos/502_066.jpg","photos/502_067.jpg","photos/502_068.jpg","photos/502_069.jpg"],"503":["photos/503_001.jpg","photos/503_002.jpg","photos/503_003.jpg","photos/503_004.jpg","photos/503_005.jpg","photos/503_006.jpg","photos/503_007.jpg","photos/503_008.jpg","photos/503_009.jpg","photos/503_010.jpg","photos/503_011.jpg","photos/503_012.jpg","photos/503_013.jpg","photos/503_014.jpg","photos/503_015.jpg","photos/503_016.jpg","photos/503_017.jpg","photos/503_018.jpg","photos/503_019.jpg","photos/503_020.jpg","photos/503_021.jpg","photos/503_022.jpg","photos/503_023.jpg","photos/503_024.jpg","photos/503_025.jpg","photos/503_026.jpg","photos/503_027.jpg","photos/503_028.jpg","photos/503_029.jpg","photos/503_030.jpg","photos/503_031.jpg","photos/503_032.jpg","photos/503_033.jpg","photos/503_034.jpg","photos/503_036.jpg","photos/503_037.jpg","photos/503_038.jpg","photos/503_039.jpg","photos/503_040.jpg","photos/503_041.jpg","photos/503_042.jpg","photos/503_043.jpg","photos/503_044.jpg","photos/503_045.jpg","photos/503_046.jpg","photos/503_047.jpg","photos/503_048.jpg","photos/503_049.jpg","photos/503_050.jpg","photos/503_051.jpg","photos/503_052.jpg","photos/503_053.jpg","photos/503_054.jpg","photos/503_055.jpg","photos/503_056.jpg","photos/503_057.jpg","photos/503_058.jpg","photos/503_059.jpg","photos/503_060.jpg","photos/503_061.jpg","photos/503_062.jpg","photos/503_063.jpg","photos/503_064.jpg","photos/503_065.jpg","photos/503_066.jpg"],"601":["photos/601_002.jpg","photos/601_001.jpg","photos/601_003.jpg","photos/601_004.jpg","photos/601_005.jpg","photos/601_006.jpg","photos/601_007.jpg","photos/601_008.jpg","photos/601_009.jpg","photos/601_010.jpg","photos/601_011.jpg","photos/601_012.jpg","photos/601_013.jpg","photos/601_014.jpg","photos/601_015.jpg","photos/601_016.jpg","photos/601_017.jpg","photos/601_018.jpg","photos/601_019.jpg","photos/601_020.jpg","photos/601_021.jpg","photos/601_022.jpg","photos/601_023.jpg","photos/601_024.jpg","photos/601_025.jpg","photos/601_026.jpg","photos/601_027.jpg","photos/601_028.jpg","photos/601_029.jpg","photos/601_030.jpg","photos/601_031.jpg","photos/601_032.jpg","photos/601_033.jpg","photos/601_034.jpg","photos/601_035.jpg","photos/601_036.jpg","photos/601_037.jpg","photos/601_038.jpg","photos/601_039.jpg","photos/601_040.jpg","photos/601_041.jpg","photos/601_042.jpg","photos/601_043.jpg","photos/601_044.jpg","photos/601_045.jpg","photos/601_046.jpg","photos/601_047.jpg","photos/601_048.jpg","photos/601_049.jpg","photos/601_050.jpg","photos/601_051.jpg","photos/601_052.jpg","photos/601_053.jpg","photos/601_054.jpg","photos/601_055.jpg","photos/601_056.jpg","photos/601_057.jpg","photos/601_058.jpg","photos/601_059.jpg","photos/601_060.jpg","photos/601_061.jpg","photos/601_062.jpg","photos/601_063.jpg","photos/601_064.jpg","photos/601_065.jpg","photos/601_066.jpg","photos/601_067.jpg","photos/601_068.jpg"],"702":["photos/702_001.jpg","photos/702_002.jpg","photos/702_003.jpg","photos/702_004.jpg","photos/702_005.jpg","photos/702_006.jpg","photos/702_007.jpg","photos/702_008.jpg","photos/702_009.jpg","photos/702_010.jpg","photos/702_011.jpg","photos/702_012.jpg","photos/702_013.jpg","photos/702_014.jpg","photos/702_015.jpg","photos/702_016.jpg","photos/702_017.jpg","photos/702_018.jpg","photos/702_019.jpg","photos/702_020.jpg","photos/702_021.jpg","photos/702_022.jpg","photos/702_023.jpg","photos/702_024.jpg","photos/702_025.jpg","photos/702_026.jpg","photos/702_027.jpg","photos/702_028.jpg","photos/702_029.jpg","photos/702_030.jpg","photos/702_031.jpg","photos/702_032.jpg","photos/702_033.jpg","photos/702_034.jpg","photos/702_035.jpg","photos/702_036.jpg","photos/702_037.jpg","photos/702_038.jpg","photos/702_039.jpg","photos/702_040.jpg","photos/702_041.jpg","photos/702_042.jpg","photos/702_043.jpg","photos/702_044.jpg","photos/702_045.jpg","photos/702_046.jpg","photos/702_047.jpg","photos/702_048.jpg","photos/702_049.jpg","photos/702_050.jpg","photos/702_051.jpg","photos/702_052.jpg","photos/702_053.jpg","photos/702_054.jpg","photos/702_055.jpg","photos/702_056.jpg","photos/702_057.jpg","photos/702_058.jpg","photos/702_059.jpg","photos/702_060.jpg","photos/702_061.jpg","photos/702_062.jpg","photos/702_063.jpg","photos/702_064.jpg","photos/702_065.jpg","photos/702_066.jpg","photos/702_067.jpg","photos/702_068.jpg","photos/702_069.jpg","photos/702_070.jpg","photos/702_071.jpg","photos/702_072.jpg","photos/702_073.jpg","photos/702_074.jpg","photos/702_075.jpg"]};const RATES={"201":"225,225,200,200,390,390,390,450,450,390,390,390,195,195,225,225,390,390,195,195,195,450,450,195,195,195,195,195,225,225,195,195,195,195,195,225,225,195,390,390,390,490,560,560,490,490,490,490,390,450,450,390,390,390,390,390,450,450,390,390,390,390,390,450,450,390,195,195,195,195,225,450,390,195,195,195,390,225,225,195,195,195,195,195,225,225,195,195,195,195,195,225,225,195,195,195,195,195,225,225,195,195,195,195,195,225,450,390,195,195,195,195,225,450,390,195,195,195,195,225,450,390,195,195,195,390,450,450,390,390,390,195,195,225,225,195,195,195,195,195,225,225,195,195,195,195,195,225,225,195,195,195,195,195,225,225,195,195,195,195,195,225,225,195,195,195,390,390,450,450,390,390,390,390,195,225,225,195,195,195,195,195,225,225,195,195,195,195,390,450,450,390,390,390,390,390,450,450,390,390,390,390,390,450,450,390,390,390,390,390,450,450,390,390,390,390,390,450,450,390,390,390,390,390,450,450,390,390,390,390,390,450,450,390,390,390,390,390,450,450,390,390,390,390,390,450,450,390,390,390",
+"202":"260,260,225,225,450,450,450,520,520,450,450,450,225,225,260,260,450,450,225,225,225,520,520,225,225,225,225,225,260,260,225,225,225,225,225,260,260,225,450,450,450,560,650,650,560,560,560,560,450,520,520,450,450,450,450,450,520,520,450,450,450,450,450,520,520,450,225,225,225,225,260,520,450,225,225,225,450,260,260,225,225,225,225,225,260,260,225,225,225,225,225,260,260,225,225,225,225,225,260,260,225,225,225,225,225,260,520,450,225,225,225,225,260,520,450,225,225,225,225,260,520,450,225,225,225,450,520,520,450,450,450,225,225,260,260,225,225,225,225,225,260,260,225,225,225,225,225,260,260,225,225,225,225,225,260,260,225,225,225,225,225,260,260,225,225,225,450,450,520,520,450,450,450,450,225,260,260,225,225,225,225,225,260,260,225,225,225,225,450,520,520,450,450,450,450,450,520,520,450,450,450,450,450,520,520,450,450,450,450,450,520,520,450,450,450,450,450,520,520,450,450,450,450,450,520,520,450,450,450,450,450,520,520,450,450,450,450,450,520,520,450,450,450,450,450,520,520,450,450,450",
+"203":"295,295,255,255,510,510,510,590,590,510,510,510,255,255,295,295,510,510,255,255,255,590,590,255,255,255,255,255,295,295,255,255,255,255,255,295,295,255,510,510,510,640,740,740,640,640,640,640,510,590,590,510,510,510,510,510,590,590,510,510,510,510,510,590,590,510,255,255,255,255,295,590,510,255,255,255,510,295,295,255,255,255,255,255,295,295,255,255,255,255,255,295,295,255,255,255,255,255,295,295,255,255,255,255,255,295,590,510,255,255,255,255,295,590,510,255,255,255,255,295,590,510,255,255,255,510,590,590,510,510,510,255,255,295,295,255,255,255,255,255,295,295,255,255,255,255,255,295,295,255,255,255,255,255,295,295,255,255,255,255,255,295,295,255,255,255,510,510,590,590,510,510,510,510,255,295,295,255,255,255,255,255,295,295,255,255,255,255,510,590,590,510,510,510,510,510,590,590,510,510,510,510,510,590,590,510,510,510,510,510,590,590,510,510,510,510,510,590,590,510,510,510,510,510,590,590,510,510,510,510,510,590,590,510,510,510,510,510,590,590,510,510,510,510,510,590,590,510,510,510",
+"502":"220,220,220,220,360,360,360,420,420,360,360,360,180,180,210,210,360,360,180,180,180,420,420,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,360,360,360,450,525,525,450,450,450,450,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,180,180,180,180,210,420,360,180,180,180,360,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,420,360,180,180,180,180,210,420,360,180,180,180,180,210,420,360,180,180,180,360,420,420,360,360,360,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,360,360,420,420,360,360,360,360,180,210,210,180,180,180,180,180,210,210,180,180,180,180,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360",
+"503":"210,210,200,200,360,360,360,420,420,360,360,360,180,180,210,210,360,360,180,180,180,420,420,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,360,360,360,450,525,525,450,450,450,450,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,180,180,180,180,210,420,360,180,180,180,360,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,420,360,180,180,180,180,210,420,360,180,180,180,180,210,420,360,180,180,180,360,420,420,360,360,360,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,360,360,420,420,360,360,360,360,180,210,210,180,180,180,180,180,210,210,180,180,180,180,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360",
+"601":"200,200,200,200,320,320,320,380,380,320,320,320,160,160,190,190,320,320,160,160,160,380,380,160,160,160,160,160,190,190,160,160,160,160,160,190,190,160,320,320,320,400,475,475,400,400,400,400,320,380,380,320,320,320,320,320,380,380,320,320,320,320,320,380,380,320,160,160,160,160,190,380,320,160,160,160,320,190,190,160,160,160,160,160,190,190,160,160,160,160,160,190,190,160,160,160,160,160,190,190,160,160,160,160,160,190,380,320,160,160,160,160,190,380,320,160,160,160,160,190,380,320,160,160,160,320,380,380,320,320,320,160,160,190,190,160,160,160,160,160,190,190,160,160,160,160,160,190,190,160,160,160,160,160,190,190,160,160,160,160,160,190,190,160,160,160,320,320,380,380,320,320,320,320,160,190,190,160,160,160,160,160,190,190,160,160,160,160,320,380,380,320,320,320,320,320,380,380,320,320,320,320,320,380,380,320,320,320,320,320,380,380,320,320,320,320,320,380,380,320,320,320,320,320,380,380,320,320,320,320,320,380,380,320,320,320,320,320,380,380,320,320,320,320,320,380,380,320,320,320",
+"702":"360,360,300,300,600,600,600,600,600,600,600,600,300,300,360,360,360,300,300,300,300,360,360,360,300,300,300,300,360,360,360,300,300,300,300,360,360,360,300,300,720,720,720,720,720,720,720,720,720,360,360,360,300,300,300,300,360,360,360,300,300,300,300,360,360,360,300,300,300,300,360,360,360,300,300,300,300,360,360,360,300,300,300,300,360,360,360,300,300,300,300,360,360,360,300,300,300,300,300,360,360,300,300,300,300,300,360,360,300,300,300,300,300,360,360,300,300,300,300,300,360,360,300,300,300,300,300,360,360,300,300,300,300,300,360,360,300,300,300,300,300,360,360,300,300,300,300,300,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240"}
+;const R0=new Date(2026,11,25);const DISC=0.9;
+const BK={"201":[["2026-12-25","2026-12-27"],["2026-12-27","2026-12-29"],["2027-01-21","2027-01-26"],["2027-01-27","2027-01-31"],["2027-02-08","2027-02-10"],["2027-02-25","2027-03-06"],["2027-03-26","2027-03-29"],["2027-04-12","2027-04-19"]],"202":[["2026-12-24","2026-12-28"],["2027-02-01","2027-02-06"],["2027-03-26","2027-03-29"]],"203":[["2026-12-25","2026-12-29"],["2027-01-23","2027-01-31"],["2027-02-04","2027-02-10"],["2027-03-27","2027-03-29"],["2027-08-27","2027-08-30"],["2027-12-06","2027-12-11"],["2027-12-17","2027-12-20"]],"502":[["2026-12-25","2026-12-28"],["2027-01-06","2027-01-09"],["2027-01-25","2027-01-31"],["2027-02-03","2027-02-06"],["2027-02-06","2027-02-12"],["2027-03-27","2027-03-29"]],"503":[["2026-12-26","2026-12-31"],["2027-01-30","2027-02-01"],["2027-02-03","2027-02-06"],["2027-02-06","2027-02-10"],["2027-03-26","2027-03-29"]],"601":[["2026-12-26","2026-12-28"],["2027-01-29","2027-02-01"],["2027-02-05","2027-02-08"],["2027-02-08","2027-02-12"],["2027-03-27","2027-03-29"]],"702":[["2026-12-25","2026-12-28"],["2026-12-30","2027-01-01"],["2027-01-29","2027-02-02"],["2027-03-26","2027-03-28"],["2027-03-28","2027-03-29"]]}
+;
+const BASE={zh:["距離地下鐵東西線「西18丁目」站步行約4分鐘，入住大樓內的獨立 1LDK 套房，不與他人共用。","・2張單人床（最多2人），三間相鄰房中最精巧，適合一人或兩人旅行","・廚房、洗衣機、熱水器、暖氣、小型日式浴缸、吹風機／有電梯／全室禁菸","・到大通站2站、札幌站與薄野站3站；門口有公車直達札幌站，步行4分鐘的「近代美術館前」站牌可搭快速巴士前往小樽","・北海道立近代美術館、知事公館就在附近，步行可到圓山公園、北海道神宮、三岸好太郎美術館、大通公園；附近有大型超市與眾多餐廳，對街就有便利商店 Seicomart","・自助入住 15:00 起／退房 10:00；無專用停車場（附近有投幣式停車場）","※依日本法律，需提供全體住宿者的姓名、地址、職業（海外旅客另需護照照片）。"],
+ja:["地下鉄東西線「西18丁目」駅から徒歩約4分。マンションの1室を独立した1LDKをご利用いただけます。","・シングルベッド2台（最大2名様）。3部屋の中で最もコンパクトで、お一人・お二人旅に最適","・キッチン、洗濯機、給湯器、暖房、小型の和式浴槽、ドライヤー完備／エレベーターあり／全室禁煙","・大通駅まで地下鉄2駅、札幌駅・すすきの駅まで3駅。建物前から札幌駅行きのバス、徒歩4分の「近代美術館前」からは小樽方面の高速バスも利用できます","・道立近代美術館、知事公館がすぐ近く。円山公園、北海道神宮、三岸好太郎美術館、大通公園へも徒歩圏。周辺に大型スーパーや飲食店、向かいにコンビニ（セイコーマート）あり","・セルフチェックイン15:00〜／チェックアウト10:00。専用駐車場はありません（近隣にコインパーキングあり）","※法令により、ご宿泊者全員の氏名・住所・職業（海外にお住まいの方はパスポート画像）のご提出が必要です。"],
+en:["About a 4-minute walk from Nishi-18-chome Station (Tozai subway line). You get a private 1LDK suite — nothing is shared.","- 2 single beds (up to 2 guests); the most compact of our three adjacent rooms — ideal for solo travellers or couples","- Kitchen, washing machine, water heater, heating, small Japanese-style bathtub and hair dryer / elevator / completely non-smoking","- 2 subway stops to Odori, 3 to Sapporo and Susukino. A bus to Sapporo Station stops right outside, and express buses to Otaru leave from \"Kindai Bijutsukan-mae\", a 4-minute walk away","- Hokkaido Museum of Modern Art and the Governor's Residence are next door; Maruyama Park, Hokkaido Jingu Shrine, Migishi Kotaro Museum and Odori Park are within walking distance. Supermarkets and restaurants nearby, with a Seicomart convenience store across the street","- Self check-in from 3:00 PM / check-out by 10:00 AM. No on-site parking (coin parking nearby)","Note: Japanese law requires the name, address and occupation of every guest (plus a passport photo for guests living outside Japan)."],ko:["지하철 도자이선 「니시18초메」역에서 도보 약 4분. 아무것도 공유하지 않는 독립 1LDK 객실입니다.","- 싱글 베드 2개(최대 2명). 이웃한 세 객실 중 가장 아담해 혼자 또는 두 분 여행에 딱 맞습니다","- 주방, 세탁기, 온수기, 난방, 작은 일본식 욕조, 드라이어 / 엘리베이터 / 전 구역 금연","- 지하철로 오도리 2정거장, 삿포로·스스키노 3정거장. 바로 앞에 삿포로역행 버스가 서고, 도보 4분 「긴다이비주쓰칸마에」에서 오타루행 고속버스가 출발합니다","- 홋카이도립 근대미술관과 지사 공관이 바로 옆이고, 마루야마 공원·홋카이도 신궁·미기시 고타로 미술관·오도리 공원까지 걸어갈 수 있습니다. 근처에 슈퍼마켓과 음식점이 있고 길 건너에 편의점 세이코마트가 있습니다","- 셀프 체크인 오후 3시부터 / 체크아웃 오전 10시까지. 전용 주차장 없음(근처 코인 주차장)","※일본 법률에 따라 투숙객 전원의 성명·주소·직업(일본 외 지역 거주자는 여권 사진)이 필요합니다."]};
+const BED={
+ '201':{zh:BASE.zh[1],ja:BASE.ja[1],en:BASE.en[1],ko:BASE.ko[1]},
+ '202':{zh:"・2張單人床（最多2人），L 型格局，起居空間與睡眠區分開",ja:"・シングルベッド2台（最大2名様）。L字型の間取りで、くつろぎスペースと寝室が分かれています",en:"- 2 single beds (up to 2 guests); an L-shaped layout that separates the living and sleeping areas",ko:"- 싱글 베드 2개(최대 2명). 거실과 침실이 나뉘는 L자형 구조"},
+ '203':{zh:"・2張單人床（最多2人），三間相鄰房中最寬敞，住起來更舒適",ja:"・シングルベッド2台（最大2名様）。3部屋の中で最も広く、ゆったり過ごせます",en:"- 2 single beds (up to 2 guests); the most spacious of our three adjacent rooms",ko:"- 싱글 베드 2개(최대 2명). 이웃한 세 객실 중 가장 넓은 객실"},
+ '502':{zh:"・2張單人床（最多2人）",ja:"・シングルベッド2台（最大2名様）",en:"- 2 single beds (up to 2 guests)",ko:"- 싱글 베드 2개(최대 2명)"},
+ '503':{zh:"・2張單人床（最多2人）",ja:"・シングルベッド2台（最大2名様）",en:"- 2 single beds (up to 2 guests)",ko:"- 싱글 베드 2개(최대 2명)"},
+ '601':{zh:"・2張單人床（最多2人）",ja:"・シングルベッド2台（最大2名様）",en:"- 2 single beds (up to 2 guests)",ko:"- 싱글 베드 2개(최대 2명)"},
+ '702':{zh:"・1張雙人床、2張單人床、1張折疊床（最多5人），適合家庭與團體",ja:"・ダブルベッド1台・シングルベッド2台・折りたたみベッド1台（最大5名様）。ご家族やグループに最適です",en:"- 1 double bed, 2 single beds and 1 folding bed (up to 5 guests) — great for families and groups",ko:"- 더블 베드 1개, 싱글 베드 2개, 접이식 침대 1개(최대 5명). 가족·그룹 여행에 추천"}};
+const ROOMS=[
+ {id:'201',pid:87098143,g:2,cl:10000,tag:{zh:['2 單人床','最精巧'],ja:['シングル2台','コンパクト'],en:['2 singles','Compact'],ko:['싱글 2','아담한 객실']}},
+ {id:'202',pid:87243656,g:2,cl:10000,tag:{zh:['2 單人床','L 型格局'],ja:['シングル2台','L字型'],en:['2 singles','L-shaped'],ko:['싱글 2','L자형']}},
+ {id:'203',pid:87243650,g:2,cl:10000,tag:{zh:['2 單人床','最寬敞'],ja:['シングル2台','一番広い'],en:['2 singles','Most spacious'],ko:['싱글 2','가장 넓음']}},
+ {id:'502',pid:90309456,g:2,cl:10000,tag:{zh:['2 單人床','5 樓'],ja:['シングル2台','5階'],en:['2 singles','5th floor'],ko:['싱글 2','5층']}},
+ {id:'503',pid:91226122,g:2,cl:10000,tag:{zh:['2 單人床','5 樓'],ja:['シングル2台','5階'],en:['2 singles','5th floor'],ko:['싱글 2','5층']}},
+ {id:'601',pid:90309542,g:2,cl:10000,tag:{zh:['2 單人床','6 樓'],ja:['シングル2台','6階'],en:['2 singles','6th floor'],ko:['싱글 2','6층']}},
+ {id:'702',pid:87243661,g:5,cl:15000,tag:{zh:['雙人床＋2 單人床','家庭・團體'],ja:['ダブル＋シングル2','ファミリー'],en:['Double + 2 singles','Families'],ko:['더블+싱글 2','가족 추천']}}];
+const EV={'2027-01-10':1,'2027-01-11':1,'2027-01-15':1,'2027-01-16':1,'2027-03-06':1,'2027-03-07':1,'2027-03-11':1,'2027-04-10':1,'2027-04-11':1,'2027-04-17':1,'2027-04-18':1,'2027-04-24':1,'2027-04-25':1,'2027-05-01':1,'2027-05-02':1,'2027-06-12':1,'2027-06-13':1};
+const T={
+zh:{hK:"札幌・西18丁目",nav1:"客房",nav2:"周邊",iT:"安靜的街區，<br>到市中心只要兩站。",iP:"公寓位在北海道立近代美術館旁，對面就是便利商店。白天去圓山公園、北海道神宮散步，晚上搭地下鐵兩站到大通、三站到薄野。每間都是獨立的 1LDK 套房，不和別人共用。",u1:"分",u2:"站",u3:"間",k1:"步行到西18丁目站",k2:"地下鐵到大通",k3:"獨立 1LDK 套房",aT:"美術館旁，<br>圓山腳下。",aP:"北海道立近代美術館、知事公館就在隔壁；圓山公園、北海道神宮和三岸好太郎美術館都在步行範圍。往小樽的高速巴士也從附近發車。",aL:[["北海道立近代美術館", "隔壁"], ["大通公園", "地下鐵 2 站"], ["札幌站・薄野", "地下鐵 3 站"], ["圓山公園・北海道神宮", "步行可達"], ["往小樽高速巴士", "步行 4 分"]],rmT:"客房",mT:"留言板",mS:"像粉專一樣：客人留言，管理團隊（王、トライ等）都能回覆，回覆的人會顯示名字，大家都看得到完整對話。每則留言和回覆也會同步到 Email，在信裡回覆一樣會出現在這裡。可以用任何語言留言，我們用中文或日文回覆，系統會自動翻成您的語言。",lmn:"您的名字",lmm:"Email（不會公開，回覆會寄到這裡）",lmb:"訂單編號（選填）",lmx:"想問什麼？",vq:"公開提問（其他客人也看得到）",vp:"私訊（只有您和管理團隊看得到）",msend:"送出",mE:"緊急狀況（門打不開、漏水等）請直接撥打：080-6061-6347",fdT:"大家的提問",rp:"回覆",rph:"寫下回覆…",rs:"送出",adm:"管理員模式（示範）：以這個名字回覆",host:"管理團隊",priv:"私訊",now:"剛剛",ago:"分鐘前",hr:"小時前",day:"天前",auto:"已收到，管理團隊會盡快回覆，回覆也會寄到您的 Email。",seed:[["Lin", "可以提早寄放行李嗎？我們中午就會到札幌。", 1500, [["トライ", "您好！房間 10 點清潔完畢前無法進入，但一樓入口旁可以暫放行李，入住當天會傳寄放方式給您。", 1440], ["王", "補充：附近的札幌市資料館前也有投幣式置物櫃，大件行李可以利用。", 1380]]], ["Sato", "冬天去大通公園方便嗎？路會很滑嗎？", 4300, [["トライ", "地下鐵東西線 2 站就到大通，車站出口直通地下街，不太需要走雪地。建議穿防滑鞋！", 4200]]]],demo:'示範版：空房為 2026/12/27 Agoda 訂單快照，付款步驟不會扣款。照片目前用 201 號房與大樓的照片，其他房間照片待補。',hT:"在札幌，<br>住進自己的家。",hF:"七間房，八隻北狐，在札幌等你回家。",hS:"地下鐵西18丁目站步行 4 分鐘。位在電梯大樓裡的七間獨立 1‑2LDK 套房，無需與陌生人共用，附廚房餐具、冷暖氣機與洗衣機，拎包自助入住，就像在札幌生活一樣住下來。官網直訂比 Agoda 便宜 10%。",ci:'入住',co:'退房',gs:'人數',sb:'搜尋',fT:'篩選',fA:'只看有空房',fF:'可住 3 人以上',fN:'價格已含清潔費。入住前 14 天可免費取消。',rT:(n,a)=>`${n} 晚・${a} 間可訂`,o1:'價格低到高',o2:'房號',room:' 號房',ota:'訂房網站',per:'每晚平均',tot:'合計',full:'這幾天已訂滿',sel:'查看並預訂',max:'最多',ppl:'人',bad:'退房日要晚於入住日',bT:'訂房',n:'晚',clean:'清潔費',inc:'已含',rm:'房費',nm:'姓名（護照拼音）',app:'入住前後的聯絡一律在本網站的「住客專區」進行，管理團隊多人共同回覆。付款後會把登入密碼寄到您的 Email。',appid:'LINE／WhatsApp／WeChat ID',photos:'張照片',em:'Email',tel:'電話',go:'前往付款',payN:'由 Stripe 處理付款，本站不經手卡號。付款完成即確認訂房，入住前 14 天可免費取消。',ag:'想用 Agoda 訂也可以：',agL:'在 Agoda 查看',wT:'正式上線時怎麼運作',steps:[['1 空房同步','網站每 5 分鐘讀 Agoda 行事曆，有訂單的日子自動關房；官網的訂單也同步回 Agoda。'],['2 價格同步','房價直接讀取 YCS 的每日價格，官網自動 9 折，清潔費另計。'],['3 付款','按「前往付款」轉到 Stripe 付款頁：信用卡、Apple Pay、Google Pay、Alipay、WeChat Pay，款項入公司帳戶。'],['4 現場無人，全程用訊息','付款後自動傳訊息到客人選的 LINE／WhatsApp／WeChat：登記表、入住 2 天前寄門鎖與入住說明；住宿期間有問題直接傳訊息，管理公司回覆，緊急狀況另有電話。']],xT:'這是示範',xB:'正式版在這一步會轉到 Stripe 的安全付款頁面，本站不會看到卡號。這個示範不會扣款，也不會送出訂單。'},
+ja:{hK:"札幌・西18丁目",nav1:"客室",nav2:"周辺",iT:"静かな街並み、<br>都心まで2駅。",iP:"北海道立近代美術館の隣、向かいにはコンビニ。昼は円山公園や北海道神宮を散歩し、夜は地下鉄で大通まで2駅、すすきのまで3駅。どの部屋も独立した1LDKで、他のお客様との共用はありません。",u1:"分",u2:"駅",u3:"室",k1:"西18丁目駅まで徒歩",k2:"地下鉄で大通まで",k3:"独立1LDK",aT:"美術館の隣、<br>円山のふもと。",aP:"北海道立近代美術館と知事公館はすぐ隣。円山公園、北海道神宮、三岸好太郎美術館も徒歩圏内。小樽行き高速バスも近くから発車します。",aL:[["北海道立近代美術館", "隣"], ["大通公園", "地下鉄2駅"], ["札幌駅・すすきの", "地下鉄3駅"], ["円山公園・北海道神宮", "徒歩圏"], ["小樽行き高速バス", "徒歩4分"]],rmT:"客室",mT:"掲示板",mS:"Facebookページのように、お客様の投稿に管理チーム（王・トライなど）が返信し、返信者の名前とやり取り全体が表示されます。投稿と返信はメールにも同期され、メールで返信してもここに表示されます。どの言語でも投稿でき、返信は自動であなたの言語に翻訳されます。",lmn:"お名前",lmm:"メール（公開されません。返信はこちらにも届きます）",lmb:"予約番号（任意）",lmx:"ご質問",vq:"公開で質問（他のお客様にも表示）",vp:"非公開（管理チームのみ）",msend:"投稿",mE:"緊急時（入室できない、水漏れ等）はお電話ください：080-6061-6347",fdT:"みなさんの質問",rp:"返信",rph:"返信を書く…",rs:"送信",adm:"管理者モード（デモ）：この名前で返信",host:"管理チーム",priv:"非公開",now:"たった今",ago:"分前",hr:"時間前",day:"日前",auto:"受け付けました。管理チームより返信いたします。返信はメールにも届きます。",seed:[["Lin", "荷物を早めに預けられますか？お昼に札幌に着きます。", 1500, [["トライ", "こんにちは！清掃が終わる前はお部屋に入れませんが、1階入口横に荷物を置けます。方法は当日メッセージでお送りします。", 1440], ["王", "補足：近くのコインロッカーも利用できます。", 1380]]], ["Sato", "冬の大通公園へのアクセスは？道は滑りますか？", 4300, [["トライ", "地下鉄東西線で2駅、地下街直結なので雪道はほとんど歩きません。滑りにくい靴がおすすめです！", 4200]]]],demo:'デモ版：空室は2026/12/27時点のAgoda予約から作成、決済は行われません。写真は201号室と建物のもので、他の部屋は準備中です。',hT:"雪の街の、<br>自分の部屋。",hF:"7つの部屋と8匹のキタキツネが、札幌であなたの帰りを待っています。",hS:"地下鉄西18丁目駅から徒歩4分。エレベーター付きマンションの独立した1〜2LDK 7室は、他の方との共用なし。キッチン・食器、エアコン、洗濯機付きで、手ぶらでセルフチェックイン。札幌に暮らすように泊まれます。公式予約はAgodaより10%お得。",ci:'チェックイン',co:'チェックアウト',gs:'人数',sb:'検索',fT:'絞り込み',fA:'空室のみ',fF:'3名以上可',fN:'料金は清掃費込み。14日前まで無料キャンセル。',rT:(n,a)=>`${n}泊・${a}室空きあり`,o1:'料金の安い順',o2:'部屋番号',room:'号室',ota:'予約サイト',per:'1泊平均',tot:'合計',full:'この日程は満室',sel:'詳細・予約',max:'最大',ppl:'名',bad:'チェックアウトはチェックインより後に',bT:'ご予約',n:'泊',clean:'清掃費',inc:'込み',rm:'宿泊料',nm:'お名前（パスポート表記）',app:'ご滞在前後のご連絡は、すべて当サイトの「宿泊者ページ」で行います（管理チーム複数名で対応）。お支払い後、ログイン用パスワードをメールでお送りします。',appid:'LINE／WhatsApp／WeChat ID',photos:'枚の写真',em:'メール',tel:'電話番号',go:'お支払いへ',payN:'決済はStripeが処理し、当サイトはカード番号を扱いません。決済完了で予約確定、14日前まで無料キャンセル。',ag:'Agodaでの予約も可能：',agL:'Agodaで見る',wT:'本番での仕組み',steps:[['1 空室連動','Agodaのカレンダーを5分ごとに読み込み、予約済みの日を自動で閉じます。公式予約もAgodaに反映。'],['2 料金連動','YCSの日別料金をそのまま読み込み、公式予約は自動で1割引。清掃費は別途。'],['3 決済','「お支払いへ」でStripeの決済ページへ。カード、Apple Pay、Google Pay、Alipay、WeChat Pay。'],['4 無人運営、連絡はメッセージで','決済後、選んだLINE／WhatsApp／WeChatへ自動送信：宿泊者名簿、2日前に入室方法。滞在中の質問もメッセージで管理会社が対応、緊急時は電話。']],xT:'デモです',xB:'本番ではここでStripeの安全な決済ページへ移動し、当サイトはカード番号を見ません。このデモでは決済も予約送信も行いません。'},
+en:{hK:"Sapporo · Nishi-18-chome",nav1:"Rooms",nav2:"Area",iT:"A quiet street,<br>two stops from downtown.",iP:"Next door to the Hokkaido Museum of Modern Art, with a convenience store across the street. Walk to Maruyama Park and Hokkaido Jingu by day; take the subway two stops to Odori or three to Susukino at night. Every 1LDK suite is yours alone.",u1:"min",u2:"stops",u3:"",k1:"walk to Nishi-18-chome",k2:"subway to Odori",k3:"private 1LDK suites",aT:"Beside the museum,<br>below Maruyama.",aP:"The Museum of Modern Art and the Governor's Residence are next door; Maruyama Park, Hokkaido Jingu and the Migishi Kotaro Museum are all walkable. Express buses to Otaru leave nearby.",aL:[["Hokkaido Museum of Modern Art", "next door"], ["Odori Park", "2 subway stops"], ["Sapporo Sta. · Susukino", "3 subway stops"], ["Maruyama Park · Jingu", "walkable"], ["Express bus to Otaru", "4 min walk"]],rmT:"Rooms",mT:"Message board",mS:"Like a Facebook page: guests post, and anyone on our team (Wang, Try, …) can reply — each reply shows who wrote it, and the whole conversation stays visible. Every post and reply is also synced to email, and replying to that email posts here too. Write in any language — replies are translated into yours automatically.",lmn:"Your name",lmm:"Email (never shown; replies go here too)",lmb:"Booking number (optional)",lmx:"Your question",vq:"Public question (other guests can see it)",vp:"Private (only you and our team)",msend:"Post",mE:"Emergency (can't get in, water leak, etc.): call 080-6061-6347",fdT:"Questions from guests",rp:"Reply",rph:"Write a reply…",rs:"Send",adm:"Team mode (demo): reply as",host:"Team",priv:"Private",now:"just now",ago:" min ago",hr:" h ago",day:" d ago",auto:"Got it — our team will reply soon, and you'll also get it by email.",seed:[["Lin", "Can we drop our luggage early? We arrive in Sapporo around noon.", 1500, [["トライ", "Hi! The room isn't ready before cleaning finishes, but you can leave bags by the ground-floor entrance. We'll message you the details on the day.", 1440], ["王", "Also: there are coin lockers nearby for large suitcases.", 1380]]], ["Sato", "Is Odori Park easy to reach in winter? Are the streets slippery?", 4300, [["トライ", "Two stops on the Tozai line, and the station connects to the underground mall, so you barely walk on snow. Non-slip shoes recommended!", 4200]]]],demo:'Demo: availability is a snapshot of Agoda bookings on 27 Dec 2026; no payment is taken. Photos show room 201 and the building; other rooms coming soon.',hT:"A home of your own<br>in the snow city.",hF:"Seven suites and eight Ezo foxes, waiting for you in Sapporo.",hS:"Four minutes on foot from Nishi-18-chome Station. Seven private 1–2LDK suites in an elevator building — nothing shared with strangers. Kitchen with tableware, air conditioning and heating, and a washing machine: just bring your bags, check yourself in and live like a local in Sapporo. 10% cheaper than Agoda when you book here.",ci:'Check-in',co:'Check-out',gs:'Guests',sb:'Search',fT:'Filters',fA:'Available only',fF:'Sleeps 3+',fN:'Prices include cleaning. Free cancellation up to 14 days before.',rT:(n,a)=>`${n} nights · ${a} available`,o1:'Lowest price',o2:'Room number',room:'',ota:'Booking sites',per:'avg / night',tot:'Total',full:'Booked for these dates',sel:'View & book',max:'up to',ppl:'guests',bad:'Check-out must be after check-in',bT:'Book',n:'nights',clean:'Cleaning',inc:'included',rm:'Room',nm:'Name (as in passport)',app:'All messages before and during your stay happen in the Guest area on this site, where our whole team can reply. We email your sign-in password after payment.',appid:'LINE / WhatsApp / WeChat ID',photos:'photos',em:'Email',tel:'Phone',go:'Continue to payment',payN:'Payment is handled by Stripe; this site never sees card numbers. Booking confirms on payment; free cancellation up to 14 days before.',ag:'Prefer Agoda?',agL:'View on Agoda',wT:'How it works when live',steps:[['1 Availability sync','Every 5 minutes the site reads the Agoda calendar and closes booked dates; direct bookings flow back to Agoda.'],['2 Price sync','Daily rates are read straight from YCS, 10% off direct, cleaning charged separately.'],['3 Payment','"Continue to payment" opens Stripe Checkout: card, Apple Pay, Google Pay, Alipay, WeChat Pay.'],['4 No staff on site — all by message','After payment the guest gets messages on their chosen LINE / WhatsApp / WeChat: registration form, door code and guide 2 days before; questions during the stay go to the manager by message, with an emergency phone line.']],xT:'This is a demo',xB:'When live, this step opens Stripe\'s secure checkout and the site never sees card numbers. This demo takes no payment and sends no booking.'},ko:{hK:"삿포로 · 니시18초메",nav1:"객실",nav2:"주변",iT:"조용한 거리,<br>시내까지 단 두 정거장.",iP:"홋카이도립 근대미술관 바로 옆, 길 건너에는 편의점이 있습니다. 낮에는 마루야마 공원과 홋카이도 신궁을 산책하고, 밤에는 지하철로 오도리 두 정거장, 스스키노 세 정거장. 모든 1LDK 객실을 혼자서 사용합니다.",u1:"분",u2:"정거장",u3:"실",k1:"니시18초메역까지 도보",k2:"오도리까지 지하철",k3:"독립 1LDK 객실",aT:"미술관 옆,<br>마루야마 아래.",aP:"근대미술관과 지사 공관이 바로 옆이고, 마루야마 공원·홋카이도 신궁·미기시 고타로 미술관까지 걸어갈 수 있습니다. 오타루행 고속버스도 근처에서 출발합니다.",aL:[["홋카이도립 근대미술관","바로 옆"],["오도리 공원","지하철 2정거장"],["삿포로역 · 스스키노","지하철 3정거장"],["마루야마 공원 · 신궁","도보 가능"],["오타루행 고속버스","도보 4분"]],rmT:"객실",mT:"게시판",mS:"페이스북 페이지처럼 손님이 글을 올리면 저희 팀(왕, 트라이 등) 누구나 답변할 수 있습니다. 답변마다 작성자가 표시되고 대화 전체를 볼 수 있습니다. 모든 글과 답변은 이메일과도 동기화되며, 이메일로 답장해도 여기에 게시됩니다. 어떤 언어로 써도 되며, 답변은 자동으로 손님의 언어로 번역됩니다.",lmn:"이름",lmm:"이메일 (공개되지 않으며 답변도 이곳으로 발송)",lmb:"예약 번호 (선택)",lmx:"문의 내용",vq:"공개 질문 (다른 손님도 볼 수 있음)",vp:"비공개 (본인과 저희 팀만)",msend:"게시",mE:"긴급 상황(입실 불가, 누수 등): 080-6061-6347로 전화해 주세요",fdT:"손님들의 질문",rp:"답글",rph:"답글을 입력하세요…",rs:"보내기",adm:"팀 모드(데모): 답변자",host:"팀",priv:"비공개",now:"방금",ago:"분 전",hr:"시간 전",day:"일 전",auto:"접수되었습니다. 곧 저희 팀이 답변드리며, 이메일로도 받아 보실 수 있습니다.",seed:[["Lin","짐을 일찍 맡겨도 될까요? 정오쯤 삿포로에 도착해요.",1500,[["トライ","안녕하세요! 청소가 끝나기 전에는 객실에 들어가실 수 없지만, 1층 입구 근처에 짐을 두실 수 있습니다. 당일 자세히 메시지 드릴게요.",1440],["王","큰 캐리어는 근처 코인로커도 이용하실 수 있어요.",1380]]],["Sato","겨울에 오도리 공원까지 가기 쉬운가요? 길이 미끄럽나요?",4300,[["トライ","도자이선으로 두 정거장이고 역이 지하상가와 연결되어 눈길을 거의 걷지 않아요. 미끄럼 방지 신발을 추천합니다!",4200]]]],demo:'데모: 공실은 2026년 12월 25일 Agoda 예약 스냅숏이며 결제는 이루어지지 않습니다.',hT:"눈의 도시에서,<br>나만의 집.",hF:"객실 일곱, 여우 여덟. 삿포로에서 당신을 기다립니다.",hS:"니시18초메역에서 도보 4분. 엘리베이터가 있는 건물의 독립 1~2LDK 객실 7곳은 다른 사람과 공유하지 않습니다. 주방·식기, 냉난방기, 세탁기를 갖추고 있어 짐만 들고 셀프 체크인 — 삿포로에 사는 것처럼 머무르세요. 공식 사이트 예약 시 Agoda보다 10% 저렴합니다.",ci:'체크인',co:'체크아웃',gs:'인원',sb:'검색',fT:'필터',fA:'예약 가능만',fF:'3명 이상',fN:'요금에 청소비가 포함되어 있습니다. 14일 전까지 무료 취소.',rT:(n,a)=>`${n}박 · ${a}실 예약 가능`,o1:'낮은 가격순',o2:'객실 번호순',room:'호',ota:'예약 사이트',per:'1박 평균',tot:'합계',full:'이 날짜는 예약이 마감되었습니다',sel:'보기 및 예약',max:'최대',ppl:'명',bad:'체크아웃은 체크인 이후여야 합니다',bT:'예약',n:'박',clean:'청소비',inc:'포함',nm:'성명 (여권 표기)',app:'숙박 전후 연락은 모두 이 사이트의 「투숙객 페이지」에서 진행됩니다(관리팀 여러 명이 함께 답변). 결제 후 로그인 비밀번호를 이메일로 보내 드립니다.',appid:'LINE / WhatsApp / WeChat ID',photos:'장의 사진',em:'이메일',tel:'전화번호',go:'결제하기',payN:'결제는 Stripe가 처리하며 이 사이트는 카드 번호를 보지 않습니다. 결제 시 예약이 확정되며 14일 전까지 무료 취소됩니다.',ag:'Agoda가 편하신가요?',agL:'Agoda에서 보기',wT:'실제 운영 시 작동 방식',steps:[['1 공실 동기화','예약이 들어오면 Agoda와 공식 사이트의 공실이 함께 마감됩니다.'],['2 요금 동기화','Agoda와 같은 요금 기준에 공식 예약은 10% 할인.'],['3 결제','「결제하기」를 누르면 Stripe 결제창이 열립니다: 카드, Apple Pay, Google Pay, Alipay, WeChat Pay.'],['4 상주 직원 없음 — 모두 메시지로','결제 후 선택하신 LINE / WhatsApp / WeChat으로 등록 양식, 2일 전 출입 방법과 안내를 보내 드립니다. 숙박 중 문의는 메시지로, 긴급 시에는 전화로 연락하실 수 있습니다.']],xT:'데모 화면입니다',xB:'실제 운영 시 이 단계에서 Stripe 보안 결제창이 열리며 사이트는 카드 번호를 보지 않습니다. 이 데모는 결제나 예약을 하지 않습니다.'}};
+const $=i=>document.getElementById(i);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const P=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const yen=n=>'¥'+n.toLocaleString('ja-JP');
+let L='zh',cur=null;
+function mult(d){const s=iso(d),m=d.getMonth()+1,y=d.getFullYear();
+ if(y==2027&&m==2&&d.getDate()>=4&&d.getDate()<=10)return 2.5;
+ if(y==2027&&(m==2||m==7||m==8))return 2;
+ if(s>='2026-12-29'&&s<='2027-01-05')return 2;
+ if(s>='2027-04-29'&&s<='2027-05-04')return 2;
+ if(s>='2027-06-09'&&s<='2027-06-16')return 2;
+ return EV[s]?2:1}
+const ota=(r,d)=>{const i=Math.round((d-R0)/864e5);return (+RATES[r.id].split(',')[i]||0)*100};
+const dir=p=>Math.round(p*DISC/100)*100;
+function nights(){const a=$('ci').value,b=$('co').value;if(!a||!b||b<=a)return null;const o=[];let d=P(a);const e=P(b);while(d<e){o.push(new Date(d));d.setDate(d.getDate()+1)}return o}
+const free=(r,ns)=>ns.every(d=>!(BK[r.id]||[]).some(([a,b])=>iso(d)>=a&&iso(d)<b));
+function quote(r,ns){const o=ns.reduce((s,d)=>s+ota(r,d),0),rm=ns.reduce((s,d)=>s+dir(ota(r,d)),0);return{o:o+r.cl,rm,x:rm+r.cl}}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function agUrl(r){return `https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1844104&hid=${r.pid}&checkin=${$('ci').value}&checkout=${$('co').value}&adults=${$('gs').value}`}
+function renderList(){const t=T[L],ns=nights(),g=+$('gs').value;
+ if(!ns){$('rT').textContent=t.bad;$('list').innerHTML='';return}
+ let rs=ROOMS.filter(r=>r.g>=g&&(!$('fFam').checked||r.g>=3)).map(r=>({r,ok:free(r,ns),q:quote(r,ns)}));
+ if($('fAvail').checked)rs=rs.filter(x=>x.ok);
+ rs.sort((a,b)=>$('sort').value=='p'?a.q.x-b.q.x:a.r.id.localeCompare(b.r.id));
+ $('rT').textContent=t.rT(ns.length,rs.filter(x=>x.ok).length);
+ $('list').innerHTML=rs.map(({r,ok,q})=>`<article class="card"><img src="${GAL[r.id][0]}" alt="${r.id}" loading="lazy"><div class="mid"><h3 class="ch"><img class="fx" src="photos/${W18.FOX[r.id].img[0]}_s.jpg" alt="">${r.id}${t.room}<small>${esc(W18.FOX[r.id].n[L])}</small></h3><div class="tags">${r.tag[L].map(x=>`<span>${x}</span>`).join('')}<span>${t.max} ${r.g} ${t.ppl}</span></div><p class="small" style="margin:0">${esc(BASE[L][0])}</p></div><div class="pr">${ok?`<span class="off">−10%</span><span class="strike">${t.ota} ${yen(q.o)}</span><span class="big">${yen(q.x)}</span><span class="small">${t.per} ${yen(Math.round(q.rm/ns.length))}＋${t.clean} ${yen(r.cl)}</span><button class="btn" data-r="${r.id}">${t.sel}</button>`:`<span class="full">${t.full}</span>`}</div></article>`).join('')}
+function renderDet(){const t=T[L];if(!cur){$('det').hidden=true;return}const r=cur,ns=nights();$('det').hidden=false;$('cal').innerHTML=calHTML(r);
+ $('dT').textContent=r.id+t.room+'・'+W18.FOX[r.id].n[L];
+ $('gal').innerHTML=GAL[r.id].map(u=>`<img src="${u}" alt="" loading="lazy">`).join('');$('gal').scrollLeft=0;$('gc').textContent=`${GAL[r.id].length} ${t.photos}`;
+ const lines=BASE[L].slice();lines[1]=BED[r.id][L];
+ $('desc').innerHTML=`<div class="foxd">${W18.FOX[r.id].img.map(i=>`<img src="photos/${i}_s.jpg" alt="">`).join('')}<p><b>${esc(W18.FOX[r.id].n[L])}</b>${esc(W18.FOX[r.id].l[L])}</p></div><p>${esc(lines[0])}</p><ul>${lines.slice(1,6).map(x=>`<li>${esc(x.replace(/^[・-]\s*/,''))}</li>`).join('')}</ul><p class="small">${esc(lines[6])}</p>`;
+ if(!ns||!free(r,ns)){$('bSum').innerHTML=`<p class="full">${ns?t.full:t.bad}</p>`;$('bf').hidden=true}else{const q=quote(r,ns);$('bf').hidden=false;
+ $('bSum').innerHTML=`<p style="margin:0">${$('ci').value} → ${$('co').value}（${ns.length} ${t.n}）・${$('gs').value} ${t.ppl}</p><div class="nights">${ns.map(d=>`<div class="line"><span>${iso(d).slice(5)}</span><span>${yen(dir(ota(r,d)))}</span></div>`).join('')}</div><div class="line"><span>${t.rm}</span><span>${yen(q.rm)}</span></div><div class="line"><span>${t.clean}</span><span>${yen(r.cl)}</span></div><div class="line"><span>${t.ota}</span><span class="strike">${yen(q.o)}</span></div><div class="line tot"><span>${t.tot}</span><span>${yen(q.x)}</span></div>`}
+ $('payM').innerHTML=['VISA','Mastercard','JCB','AMEX','Apple Pay','Google Pay','Alipay','WeChat Pay'].map(x=>`<span>${x}</span>`).join('');
+ $('payN').textContent=t.payN;$('ag').innerHTML=`${t.ag} <a href="${agUrl(r)}">${t.agL}</a>`}
+
+const CALT={zh:{wd:'日一二三四五六',hint:['點選入住日','再點選退房日'],k:['可訂','已滿','已選'],m:(y,m)=>`${y} 年 ${m} 月`},ja:{wd:'日月火水木金土',hint:['チェックイン日を選択','チェックアウト日を選択'],k:['空室','満室','選択中'],m:(y,m)=>`${y}年${m}月`},en:{wd:'SMTWTFS',hint:['Pick your check-in date','Now pick your check-out date'],k:['Available','Booked','Selected'],m:(y,m)=>new Date(y,m-1,1).toLocaleDateString('en',{month:'long',year:'numeric'})},ko:{wd:'일월화수목금토',hint:['체크인 날짜를 선택하세요','체크아웃 날짜를 선택하세요'],k:['예약 가능','예약 마감','선택'],m:(y,m)=>`${y}년 ${m}월`}};
+let CM=null,PK=null;const CMIN='2026-12-27',CMAX='2027-08-31';
+const booked=(r,s)=>(BK[r.id]||[]).some(([a,b])=>s>=a&&s<b);
+function calHTML(r){const c=CALT[L]||CALT.en;const ci=$('ci').value,co=$('co').value;
+ if(!CM){const d=P(ci)||new Date(2027,0,1);CM=new Date(d.getFullYear(),d.getMonth(),1)}
+ const first=new Date(2026,11,1),last=new Date(2027,7,1);
+ const mon=off=>{const m0=new Date(CM.getFullYear(),CM.getMonth()+off,1);const n=new Date(m0.getFullYear(),m0.getMonth()+1,0).getDate();let h=`<div><div class="calh" style="justify-content:center"><b>${c.m(m0.getFullYear(),m0.getMonth()+1)}</b></div><div class="cm">${[...c.wd].map(w=>`<span class="wd">${w}</span>`).join('')}${'<span class="pad"></span>'.repeat(m0.getDay())}`;
+  for(let i=1;i<=n;i++){const d=new Date(m0.getFullYear(),m0.getMonth(),i),s=iso(d);const out=s<CMIN||s>CMAX;const bk=booked(r,s);
+   let cls=bk?'x':'';if(!PK&&ci&&co&&s>=ci&&s<co)cls+=' in';if(s===(PK||ci))cls+=' s';if(!PK&&s===co)cls+=' e';
+   h+=`<button type="button" data-d="${s}" class="${cls}" ${out?'disabled':''} aria-label="${s}${bk?' booked':''}">${i}<small>${out||bk?'':(dir(ota(r,d))/1000).toFixed(1)+'k'}</small></button>`}
+  return h+'</div></div>'};
+ return `<div class="cal"><div class="calh"><button type="button" data-nav="-1" ${CM<=first?'disabled':''} aria-label="prev">‹</button><p class="calhint">${PK?c.hint[1]:c.hint[0]}</p><button type="button" data-nav="1" ${CM>=new Date(2027,6,1)?'disabled':''} aria-label="next">›</button></div>${mon(0)}${innerWidth>1200?'':''}${mon(1)}<div class="calk"><span><i style="background:var(--card)"></i>${c.k[0]}</span><span><i style="border:1px solid var(--mut)"></i>${c.k[1]}</span><span><i style="background:var(--em)"></i>${c.k[2]}</span></div></div>`}
+$('cal').addEventListener('click',e=>{const nv=e.target.closest('[data-nav]');if(nv){CM=new Date(CM.getFullYear(),CM.getMonth()+(+nv.dataset.nav),1);$('cal').innerHTML=calHTML(cur);return}
+ const b=e.target.closest('button[data-d]');if(!b||b.disabled)return;const s=b.dataset.d;
+ if(!PK){if(booked(cur,s))return;PK=s;$('cal').innerHTML=calHTML(cur);return}
+ if(s<=PK){if(!booked(cur,s)){PK=s;$('cal').innerHTML=calHTML(cur)}return}
+ let d=P(PK),ok=true;while(iso(d)<s){if(booked(cur,iso(d))){ok=false;break}d.setDate(d.getDate()+1)}
+ if(!ok){if(!booked(cur,s)){PK=s;$('cal').innerHTML=calHTML(cur)}return}
+ $('ci').value=PK;$('co').value=s;PK=null;renderList();renderDet()});
+{const q=new URLSearchParams(location.search),rm=q.get('room');if(rm){setTimeout(()=>{const r=ROOMS.find(x=>x.id==rm);if(r){cur=r;CM=null;renderDet();$('det').scrollIntoView()}},300)}}
+function lang(l){L=l;window.W18L=l;const t=T[l];document.documentElement.lang=l=='zh'?'zh-Hant':l;
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
+ for(const k of['demo','hS','fT','fA','fF','o1','o2','bT','go','wT'])$(k).textContent=t[k];
+ $('hT').innerHTML=t.hT;$('hF').textContent=t.hF;$('accBox').innerHTML=W18.accessHTML(l);$('navB').textContent={zh:'摺頁',ja:'パンフレット',en:'Guide',ko:'안내 책자'}[l];$('navB').href='brochure.html?l='+l;$('iT').innerHTML=t.iT;$('aT').innerHTML=t.aT;for(const k of['hK','nav1','nav2','iP','u1','u2','u3','k1','k2','k3','aP','rmT'])$(k).textContent=t[k];$('aL').innerHTML=t.aL.map(([a,b])=>`<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join('');$('lci').textContent=t.ci;$('lco').textContent=t.co;$('lgs').textContent=t.gs;$('sb').textContent=t.sb;$('fNote').textContent=t.fN;
+ $('lnm').textContent=t.nm;$('lapp').textContent=t.app;$('lappid').textContent=t.appid;$('lem').textContent=t.em;$('ltel').textContent=t.tel;
+ $('steps').innerHTML=t.steps.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');for(const k of['mT','mS','lmn','lmb','lmm','lmx','vq','vp','msend','mE','fdT'])$(k).textContent=t[k];$('admL').textContent=t.adm;$('navC').textContent=t.mT;window.gRender&&gRender();renderFeed();
+ renderList();renderDet()}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)lang(b.dataset.l)});
+$('sf').addEventListener('submit',e=>{e.preventDefault();renderList();renderDet()});
+for(const id of['ci','co','gs','fAvail','fFam','sort'])$(id).addEventListener('change',()=>{renderList();renderDet()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;cur=ROOMS.find(r=>r.id==b.dataset.r);CM=null;PK=null;renderDet();$('det').scrollIntoView({behavior:'smooth'})});
+const LIVE={zh:['已收到您的訂房','訂單編號：','我們會用 Email 寄付款連結與住客專區密碼給您；付款完成即確認。','這段日期剛剛被訂走了，請選擇其他日期。','連線失敗，請稍後再試或在留言板聯絡我們。'],ja:['ご予約を受け付けました','予約番号：','お支払いリンクと住客専用ページのパスワードをメールでお送りします。お支払い完了で確定です。','この日程は先ほど埋まりました。別の日程をお選びください。','接続できませんでした。時間をおいて再度お試しいただくか、掲示板でご連絡ください。'],en:['Booking received','Booking number: ','We will email you a payment link and your guest-area password; the booking is confirmed once paid.','Those dates were just booked. Please choose other dates.','Could not connect. Please try again later or contact us on the message board.'],ko:['예약이 접수되었습니다','예약 번호: ','결제 링크와 투숙객 전용 페이지 비밀번호를 이메일로 보내 드립니다. 결제가 완료되면 예약이 확정됩니다.','방금 이 날짜가 예약되었습니다. 다른 날짜를 선택해 주세요.','연결에 실패했습니다. 잠시 후 다시 시도하시거나 게시판으로 문의해 주세요.']};
+$('bf').addEventListener('submit',async e=>{e.preventDefault();const lv=LIVE[L]||LIVE.en;
+ if(!W18.API){$('xT').textContent=T[L].xT;$('xB').textContent=T[L].xB;$('dlg').showModal();return}
+ $('go').disabled=true;
+ try{const r=await fetch(W18.API,{method:'POST',body:new URLSearchParams({book:'1',room:cur.id,ci:$('ci').value,co:$('co').value,guests:$('gs').value,name:$('nm').value,email:$('em').value,tel:$('tel').value,app:$('app').value,appid:$('appid').value,lang:window.W18X||L,back:location.origin+location.pathname})}).then(x=>x.json());
+  if(r.ok&&r.pay){location.href=r.pay;return}
+  if(r.ok){(BK[cur.id]=BK[cur.id]||[]).push([$('ci').value,$('co').value]);$('xT').textContent=lv[0];$('xB').textContent=lv[1]+r.key+'\n'+lv[2];renderList();renderDet()}
+  else{if(r.error==='taken')await liveAvail();$('xT').textContent=lv[0].replace(/.*/,'—');$('xB').textContent=r.error==='taken'?lv[3]:lv[4]}}
+ catch(err){$('xT').textContent='—';$('xB').textContent=lv[4]}
+ $('go').disabled=false;$('dlg').showModal()});
+{const q=new URLSearchParams(location.search),pk=q.get('paid'),uk=q.get('unpaid');
+ const PM={zh:['付款完成，訂房成功','訂單編號：','確認信和住客專區密碼已寄到您的 Email。請登入住客專區填寫住宿者資料。','付款確認中','請稍候幾分鐘，確認信會寄到您的 Email。','尚未付款','訂房沒有完成，日期也還沒保留。您可以重新選擇日期付款。'],
+ ja:['お支払い完了・ご予約確定','予約番号：','確認メールと宿泊者ページのパスワードをお送りしました。宿泊者ページで宿泊者情報をご入力ください。','お支払い確認中','数分以内に確認メールをお送りします。','お支払い未完了','ご予約は完了していません。もう一度日程を選んでお支払いください。'],
+ en:['Payment complete — you are booked','Booking number: ','We have emailed your confirmation and guest-page password. Please sign in to the guest page and add guest details.','Confirming payment','Please wait a few minutes; your confirmation email is on its way.','Payment not completed','Your booking was not completed and the dates are not held. You can choose dates and pay again.'],
+ ko:['결제 완료 · 예약 확정','예약번호: ','확인 메일과 투숙객 페이지 비밀번호를 보내드렸습니다. 투숙객 페이지에서 정보를 입력해 주세요.','결제 확인 중','몇 분 안에 확인 메일이 도착합니다.','결제 미완료','예약이 완료되지 않았으며 날짜도 보류되지 않았습니다. 다시 날짜를 선택해 결제해 주세요.']};
+ if(pk||uk)setTimeout(async()=>{const m=PM[L]||PM.en;
+  if(uk){$('xT').textContent=m[5];$('xB').textContent=m[6];$('dlg').showModal();return}
+  let st='';try{if(W18.API)st=(await fetch(W18.API+'?confirm='+encodeURIComponent(pk)).then(x=>x.json())).status}catch(e){}
+  if(st==='paid'){$('xT').textContent=m[0];$('xB').textContent=m[1]+pk+'\n'+m[2]}else{$('xT').textContent=m[3];$('xB').textContent=m[1]+pk+'\n'+m[4]}
+  $('dlg').showModal();history.replaceState(null,'',location.pathname+(L!=='zh'?'?l='+L:''))},600)}
+async function liveAvail(){if(!W18.API)return;try{const r=await fetch(W18.API+'?avail=1').then(x=>x.json());if(r&&r.booked){for(const k in r.booked)BK[k]=r.booked[k];renderList();renderDet();const d=$('demo');if(d)d.hidden=true}}catch(e){}}
+liveAvail();setInterval(liveAvail,10*60*1000);
+$('xC').addEventListener('click',()=>$('dlg').close());
+let MY=[];try{MY=JSON.parse(localStorage.getItem('w18posts')||'[]')}catch(e){}
+const saveMy=()=>{try{localStorage.setItem('w18posts',JSON.stringify(MY.slice(-30)))}catch(e){}};
+const NOW=()=>Date.now();
+function ago(ts){const t=T[L],m=Math.max(0,Math.round((NOW()-ts)/6e4));return m<1?t.now:m<60?m+t.ago:m<1440?Math.round(m/60)+t.hr:Math.round(m/1440)+t.day}
+function posts(){const t=T[L],base=NOW();const seed=t.seed.map(([n,x,m,r],i)=>({id:'s'+i,n,x,ts:base-m*6e4,pub:1,r:r.map(([w,y,mm])=>({host:1,n:w,x:y,ts:base-mm*6e4}))}));
+ const admin=$('adm').checked;const cp=new Set(MY.map(p=>p.copyOf));return MY.filter(p=>p.pub||p.mine||admin).concat(seed.filter(s=>!cp.has(s.id))).sort((a,b)=>b.ts-a.ts)}
+const ini=n=>esc((n||'?').trim().slice(0,1).toUpperCase());
+function renderFeed(){const t=T[L];$('feed').innerHTML=posts().map(p=>`<article class="post" data-id="${p.id}">
+<div class="ph"><span class="av" aria-hidden="true">${ini(p.n)}</span><div><b>${esc(p.n)}${p.pub?'':`<span class="tag pv">${t.priv}</span>`}</b><small>${ago(p.ts)}</small></div></div>
+<p class="ptx">${esc(p.x)}</p>
+<div class="acts"><button type="button" data-r="${p.id}">${t.rp}${p.r.length?` · ${p.r.length}`:''}</button></div>
+${p.r.length?`<div class="reps">${p.r.map(r=>`<div class="rep"><div class="ph"><span class="av ${r.host?'host':''}" aria-hidden="true">${r.host?'北狐':ini(r.n)}</span><div><b>${r.host?"北狐之宿 ONE’s SAPPORO · "+esc(r.n):esc(r.n)}${r.host?`<span class="tag">${t.host}</span>`:''}</b><small>${ago(r.ts)}</small></div></div><div class="bubble">${esc(r.x)}</div></div>`).join('')}</div>`:''}
+<form class="rform" data-f="${p.id}"><input aria-label="${t.rph}" placeholder="${t.rph}" required><button class="btn" type="submit">${t.rs}</button></form>
+</article>`).join('')}
+$('feed').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const f=$('feed').querySelector(`[data-f="${b.dataset.r}"]`);f.classList.toggle('on');f.querySelector('input').focus()});
+$('feed').addEventListener('submit',e=>{e.preventDefault();const f=e.target,id=f.dataset.f,x=f.querySelector('input').value.trim();if(!x)return;
+ let p=MY.find(q=>q.id===id);if(!p){const s=posts().find(q=>q.id===id);p={...s,id:'c'+NOW(),r:[...s.r],pub:1,copyOf:id};MY=MY.filter(q=>q.copyOf!==id);MY.push(p)}
+ const admin=$('adm').checked;p.r.push(admin?{host:1,n:$('admW').value,x,ts:NOW()}:{host:0,n:$('mn').value.trim()||'Guest',x,ts:NOW()});saveMy();renderFeed()});
+$('adm').addEventListener('change',renderFeed);
+$('mf').addEventListener('submit',e=>{e.preventDefault();const x=$('mx').value.trim();if(!x)return;const pub=document.querySelector('input[name=vis]:checked').value==='1';
+ W18.send({email:($('mm')||{}).value||'',name:$('mn').value.trim(),key:($('mb')||{}).value||'',text:x,pub:pub?'1':'0',lang:window.W18X||L});MY.push({id:'c'+NOW(),n:$('mn').value.trim(),x,ts:NOW(),pub:pub?1:0,mine:1,r:[{host:1,n:'Auto-reply',x:T[L].auto,ts:NOW()}]});saveMy();$('mx').value='';renderFeed();$('feed').scrollIntoView({behavior:'smooth',block:'start'})});
+const gs=d=>{const g=$('gal');g.scrollBy({left:d*(g.querySelector('img')?.clientWidth||300)+d*8,behavior:'smooth'})};$('gp').addEventListener('click',()=>gs(-1));$('gn').addEventListener('click',()=>gs(1));$('gal').tabIndex=0;$('gal').addEventListener('keydown',e=>{if(e.key=='ArrowLeft')gs(-1);if(e.key=='ArrowRight')gs(1)});
+lang('zh');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>{
+const sh=document.getElementById('show'),im=[...sh.querySelectorAll('img')],pg=document.getElementById('prog');let k=0,tm;
+pg.innerHTML=im.map((_,i)=>`<button type="button" aria-label="photo ${i+1}"${i?'':' class="on"'}><i></i></button>`).join('');
+const bs=[...pg.children];
+function go(n){const pv=im[k];pv.classList.add('out');setTimeout(()=>pv.classList.remove('out'),2600);im[k].classList.remove('on');bs[k].classList.remove('on');k=(n+im.length)%im.length;void im[k].offsetWidth;im[k].classList.add('on');bs[k].classList.add('on');clearTimeout(tm);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tm=setTimeout(()=>go(k+1),7000)}
+bs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));go(0);
+const top=document.getElementById('top');const onS=()=>top.classList.toggle('solid',scrollY>innerHeight*.6||innerWidth<=860&&scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+const P=['fox_202_s','503_002','fox_502_s','601_003','fox_203_s','502_002','fox_702b_s','702_001','fox_601_s','201_004','fox_503_s','203_001'];
+document.getElementById('track').innerHTML=P.concat(P).map(p=>`<img src="photos/${p}.jpg" alt="" loading="lazy">`).join('');
+}</script>
+<script>{
+const $=i=>document.getElementById(i);
+const ESC=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LL=()=>window.W18L||'zh';
+const PHONE='080-6061-6347';
+// Sample booking for the demo (marked on the page)
+const BK=W18.BK;
+const G={
+zh:{rmT:'您的房間',gT:'住客專區',gL:'訂房完成後，我們會用 Email 寄給您一組密碼。登入後可以看入住須知、緊急處理方式，並和管理團隊私下對話；對話只有您和管理團隊看得到。',lgk:'訂單編號',lgp:'密碼（在訂房確認信裡）',gbtn:'登入',gerr:'訂單編號或密碼不正確，請再確認確認信。',gdemo:'示範帳號（每間房各一組）：W18-2027-0201／密碼 482915，或 W18-2027-0702／552781',out:'登出',room:'號房',ppl:'人',hi:n=>`${n}，歡迎`,cT:'與管理團隊的私人對話',cS:'通常 1 小時內回覆（9:00–22:00）・可用任何語言留言，會自動翻譯',send:'傳送',team:'管理團隊',you:'您',auto:'自動回覆',
+quick:['預計抵達時間','可以提早入住嗎？','暖氣會自己關掉／沒有熱水','怎麼從機場過來？'],
+ack:'已收到您的訊息，管理團隊會盡快回覆，回覆也會寄到您的 Email。',
+welcome:'感謝您的預訂！本住宿為自助入住。\n\n【住宿者資料登記（必填）】依日本法令，需提供所有住宿者的姓名、地址、職業；居住於日本境外的住客，另請提供護照照片（含大頭照及號碼的整頁）。請直接在這個對話傳送。確認全員資料後，我們會在這裡傳送開門方式。\n\n【入住】下午 3 點起　【退房】上午 10 點前',
+sec:[
+['入住與退房','・入住：下午 3 點起（恕無法提早入住）\n・退房：上午 10 點前（恕無法延遲退房）\n・開門方式：確認全員資料後，會在右邊的對話傳送給您\n・退房時把鑰匙放回入住時取鑰匙的信箱（與房號相同）\n・垃圾可直接留在房內；請確認門窗鎖好'],
+['住宿者登記（必填）','依日本法令，需提供所有住宿者的姓名、地址、職業。居住於日本境外者另需護照照片（含大頭照及號碼的整頁）。請在右邊的對話傳送，確認全員資料後才能傳送開門方式。'],
+['交通','從新千歲機場搭 JR 到「新札幌」站，轉乘地下鐵東西線到「西18丁目」站，步行約 5 分鐘（全程約 1 小時）。本館沒有機場接送。\n地址：〒060-0001 北海道札幌市中央區北1條西19丁目1-17'],
+['行李・停車','・入住前、退房後都無法寄放行李，請利用車站的投幣式置物櫃\n・本館沒有停車場，請利用附近的投幣式停車場\n・請勿在大樓入口或樓梯附近逗留；入口旁的店家與本館無關'],
+['房內設備','・全室禁菸（含陽台），發現吸菸可能另收清潔費\n・沒有嬰兒床\n・浴室有小型日式浴缸\n・遺失物品保管約 1 個月，可貨到付款寄回（限日本國內）']],
+gasT:'緊急：暖氣自動關掉、沒有熱水',
+gasB:'熱水器顯示「11」、暖氣開了又自動關掉時，通常是瓦斯安全裝置作動，暫時停止供氣。照以下步驟可以自己恢復：',
+gasS:['關掉暖氣（暖爐）電源，關緊所有水龍頭。','打開走廊上、房門旁邊的小門，裡面是照片中的瓦斯表。','確認黑色按鈕在閃爍，按住 20～30 秒，直到停止閃爍（要按比較久）。','等 2～3 分鐘，再開暖氣和熱水確認。'],
+gasW:`還是不行，或聞到瓦斯味 → 請立刻打 ${PHONE}。聞到瓦斯味時請打開窗戶，不要點火、不要開關電器。`,
+gasC:'瓦斯表（門旁小門內）',
+emT:'緊急聯絡',emB:`門打不開、漏水、設備故障等緊急狀況請直接打電話：${PHONE}\n管理：株式會社トライ\n火災・急病：119　警察：110`},
+ja:{rmT:'お部屋',gT:'宿泊者ページ',gL:'ご予約完了後、メールでパスワードをお送りします。ログインすると、ご滞在の案内・緊急時の対応を確認でき、管理チームと非公開でやり取りできます。内容はお客様と管理チームだけが見られます。',lgk:'予約番号',lgp:'パスワード（予約確認メールに記載）',gbtn:'ログイン',gerr:'予約番号またはパスワードが正しくありません。確認メールをご確認ください。',gdemo:'デモ用（各部屋に1件）：W18-2027-0201／482915、W18-2027-0702／552781 など',out:'ログアウト',room:'号室',ppl:'名',hi:n=>`${n} 様、ようこそ`,cT:'管理チームとの非公開メッセージ',cS:'通常1時間以内に返信（9:00–22:00）・どの言語でも自動翻訳されます',send:'送信',team:'管理チーム',you:'あなた',auto:'自動返信',
+quick:['到着予定時刻','早めにチェックインできますか？','暖房が消える／お湯が出ない','空港からの行き方'],
+ack:'メッセージを受け付けました。管理チームより返信いたします。返信はメールにも届きます。',
+welcome:'ご予約ありがとうございます。当施設はセルフチェックイン方式です。\n\n【宿泊者情報のご登録（必須）】法令により、ご宿泊者全員の氏名・住所・職業が必要です。日本国外にお住まいの方はパスポート画像（顔写真と番号のページ全体）もお送りください。このメッセージでお送りいただき、全員の情報を確認でき次第、入室方法をここでご案内します。\n\n【チェックイン】午後3時から　【チェックアウト】午前10時まで',
+sec:[
+['チェックイン・アウト','・チェックイン：午後3時から（アーリーチェックイン不可）\n・チェックアウト：午前10時まで（レイトチェックアウト不可）\n・入室方法：全員の情報確認後、右のメッセージでご案内します\n・鍵はお部屋と同じ番号の郵便受けへご返却ください\n・ゴミはお部屋に置いたままで構いません。戸締りをご確認ください'],
+['宿泊者情報のご登録（必須）','法令により、ご宿泊者全員の氏名・住所・職業が必要です。日本国外にお住まいの方はパスポート画像（顔写真と番号のページ全体）もお送りください。全員の情報を確認できるまで入室のご案内はできません。'],
+['アクセス','新千歳空港からJRで「新札幌」駅へ、地下鉄東西線に乗り換え「西18丁目」駅下車、徒歩約5分（約1時間）。空港送迎はございません。\n〒060-0001 北海道札幌市中央区北1条西19丁目1-17'],
+['荷物・駐車場','・チェックイン前・チェックアウト後のお荷物のお預かりはできません。駅のコインロッカーをご利用ください\n・専用駐車場はございません。近隣のコインパーキングをご利用ください\n・建物入口・階段付近で留まらないでください。入口横のテナントは当館と無関係です'],
+['お部屋の設備','・全館禁煙（ベランダ含む）。喫煙が確認された場合は清掃費を請求する場合があります\n・ベビーベッドはございません\n・小さめの和式浴槽があります\n・お忘れ物は約1ヶ月保管、着払い（国内のみ）でご返送']],
+gasT:'緊急：暖房が消える・お湯が出ない',
+gasB:'給湯器に「11」と表示される、暖房がすぐ消える場合は、ガスの安全装置が作動して一時的にガスが止まっています。次の手順で復旧できます。',
+gasS:['ストーブの電源を切り、蛇口をすべて閉める。','廊下の、お部屋のドアの隣にある小さな扉を開ける（写真のガスメーターがあります）。','黒いボタンが点滅していたら、点滅が止まるまで20〜30秒押し続ける（少し長めです）。','2〜3分後、ストーブとお湯が使えるか確認する。'],
+gasW:`復旧しない、またはガスの臭いがする場合はすぐに ${PHONE} へお電話ください。ガスの臭いがするときは窓を開け、火や電気のスイッチを使わないでください。`,
+gasC:'ガスメーター（ドア横の扉の中）',
+emT:'緊急連絡先',emB:`入室できない・水漏れ・設備の故障など緊急時はお電話ください：${PHONE}\n管理：株式会社トライ\n火事・急病：119　警察：110`},
+en:{rmT:'Your apartment',gT:'Guest area',gL:'After you book, we email you a password. Sign in to see your stay guide and emergency help, and to message our team privately — only you and our team can see the conversation.',lgk:'Booking number',lgp:'Password (in your confirmation email)',gbtn:'Sign in',gerr:'Booking number or password is incorrect. Please check your confirmation email.',gdemo:'Demo accounts (one per room): W18-2027-0201 / 482915, W18-2027-0702 / 552781, …',out:'Sign out',room:'Room ',ppl:'guests',hi:n=>`Welcome, ${n}`,cT:'Private messages with our team',cS:'We usually reply within an hour (9:00–22:00) · Write in any language — messages are translated automatically',send:'Send',team:'Team',you:'You',auto:'Auto-reply',
+quick:['My arrival time','Can I check in early?','Heater turns off / no hot water','How do I get here from the airport?'],
+ack:'Got it — our team will reply soon, and you will also get the reply by email.',
+welcome:'Thank you for your booking! This is a self check-in property.\n\n[Guest registration – required] Japanese law requires the full name, address and occupation of every guest. Guests living outside Japan must also send a passport photo (the full page with photo and number). Please send them here; once everyone is confirmed, we will send the entry instructions in this conversation.\n\n[Check-in] from 3:00 PM   [Check-out] by 10:00 AM',
+sec:[
+['Check-in & check-out','- Check-in from 3:00 PM (no early check-in)\n- Check-out by 10:00 AM (no late check-out)\n- Entry instructions are sent in the chat once all guests are registered\n- Return the key to the mailbox with your room number\n- You may leave the trash in the room; please lock the windows and door'],
+['Guest registration (required)','Japanese law requires the full name, address and occupation of every guest, plus a passport photo (full page with photo and number) for guests living outside Japan. We can only send entry instructions after everyone is confirmed.'],
+['Getting here','From New Chitose Airport take the JR train to Shin-Sapporo, change to the Tozai subway line and get off at Nishi-18-chome — about a 5-minute walk (about 1 hour in total). No airport transfers.\nKita 1-jo Nishi 19-chome 1-17, Chuo-ku, Sapporo 060-0001'],
+['Luggage & parking','- We cannot store luggage before check-in or after check-out; please use station coin lockers\n- No on-site parking; please use nearby coin parking\n- Please don\'t wait at the entrance or stairs; the shop next to the entrance is not related to us'],
+['In the apartment','- No smoking anywhere, including the balcony; a cleaning fee may be charged\n- No baby cots\n- Small, deep Japanese-style bathtub\n- Lost items are kept about one month and can be sent cash-on-delivery within Japan']],
+gasT:'Emergency: heater turns off / no hot water',
+gasB:'If the water heater shows “11” or the heater keeps switching off, the gas safety device has tripped and stopped the gas for a moment. You can reset it yourself:',
+gasS:['Turn off the heater and close all taps.','Open the small door next to your front door in the hallway — the gas meter in the photo is inside.','If the black button is blinking, hold it down for 20–30 seconds until it stops blinking (it takes a while).','Wait 2–3 minutes, then check the heater and hot water.'],
+gasW:`Still not working, or you smell gas? Call ${PHONE} right away. If you smell gas, open the windows and do not use flames or electrical switches.`,
+gasC:'Gas meter (inside the small door by your front door)',
+emT:'Emergency contacts',emB:`Can't get in, water leak or broken equipment: call ${PHONE}\nManaged by Try Co., Ltd.\nFire / ambulance: 119   Police: 110`},ko:{rmT:'나의 객실',gT:'투숙객 전용',gL:'예약 후 이메일로 비밀번호를 보내 드립니다. 로그인하면 숙박 안내와 긴급 정보를 보고, 저희 팀과 비공개로 메시지를 주고받을 수 있습니다. 대화는 본인과 저희 팀만 볼 수 있습니다.',lgk:'예약 번호',lgp:'비밀번호 (예약 확인 메일에 있음)',gbtn:'로그인',gerr:'예약 번호 또는 비밀번호가 올바르지 않습니다. 예약 확인 메일을 확인해 주세요.',gdemo:'데모 계정 (객실별 1개): W18-2027-0201 / 482915, W18-2027-0702 / 552781, …',out:'로그아웃',room:'객실 ',ppl:'명',hi:n=>`${n}님, 환영합니다`,cT:'저희 팀과의 비공개 메시지',cS:'보통 1시간 이내에 답변드립니다 (9:00–22:00) · 어떤 언어로 써도 자동 번역됩니다',send:'보내기',team:'팀',you:'나',auto:'자동 답변',
+quick:['도착 예정 시간','얼리 체크인이 가능한가요?','난방이 꺼져요 / 온수가 안 나와요','공항에서 어떻게 가나요?'],
+ack:'접수되었습니다. 곧 저희 팀이 답변드리며, 답변은 이메일로도 받아 보실 수 있습니다.',
+welcome:'예약해 주셔서 감사합니다! 저희 숙소는 셀프 체크인 방식입니다.\n\n[숙박자 정보 등록 – 필수] 일본 법령에 따라 투숙객 전원의 성명·주소·직업이 필요합니다. 일본 외 지역 거주자는 여권 사진(얼굴 사진과 여권 번호가 있는 페이지 전체)도 보내 주세요. 이곳으로 보내 주시면 전원 확인 후 이 대화로 입실 안내를 보내 드립니다.\n\n[체크인] 오후 3시부터   [체크아웃] 오전 10시까지',
+sec:[
+['체크인 및 체크아웃','- 체크인 오후 3시부터 (얼리 체크인 불가)\n- 체크아웃 오전 10시까지 (레이트 체크아웃 불가)\n- 투숙객 전원 등록 후 채팅으로 입실 안내를 보내 드립니다\n- 열쇠는 객실 번호와 같은 우편함에 반납해 주세요\n- 쓰레기는 객실에 두셔도 되며, 창문과 문을 잠가 주세요'],
+['숙박자 등록 (필수)','일본 법령에 따라 투숙객 전원의 성명·주소·직업과, 일본 외 지역 거주자는 여권 사진(얼굴 사진과 번호가 있는 페이지 전체)이 필요합니다. 전원 확인 후에만 입실 안내를 보내 드릴 수 있습니다.'],
+['오시는 길','신치토세 공항에서 JR로 신삿포로역까지 가신 후 지하철 도자이선으로 갈아타 니시18초메역에서 내리세요. 도보 약 5분(총 약 1시간)입니다. 공항 송영은 없습니다.\n〒060-0001 삿포로시 주오구 기타1조니시19초메 1-17'],
+['짐 보관 및 주차','- 체크인 전·체크아웃 후 짐 보관은 불가하니 역 코인로커를 이용해 주세요\n- 전용 주차장이 없으니 근처 코인 주차장을 이용해 주세요\n- 입구나 계단에서 기다리지 말아 주세요. 입구 옆 점포는 저희 숙소와 관계가 없습니다'],
+['객실 이용','- 베란다를 포함해 전 구역 금연이며, 흡연 시 청소비가 청구될 수 있습니다\n- 유아용 침대 없음\n- 작고 깊은 일본식 욕조\n- 분실물은 약 1개월 보관하며 일본 국내는 착불로 보내 드립니다']],
+gasT:'긴급: 난방이 꺼짐 / 온수가 안 나옴',
+gasB:'온수기에 「11」이 표시되거나 난방이 계속 꺼지면 가스 안전장치가 작동해 잠시 가스를 차단한 것입니다. 직접 복구할 수 있습니다:',
+gasS:['난방을 끄고 모든 수도꼭지를 잠급니다.','복도의 현관문 옆 작은 문을 엽니다. 안에 사진의 가스 계량기가 있습니다.','검은 버튼이 깜빡이면 깜빡임이 멈출 때까지 20~30초 누르고 계세요(시간이 조금 걸립니다).','2~3분 기다린 뒤 난방과 온수를 확인합니다.'],
+gasW:`그래도 안 되거나 가스 냄새가 나면 바로 ${PHONE}로 전화해 주세요. 가스 냄새가 나면 창문을 열고 불이나 전기 스위치를 사용하지 마세요.`,
+gasC:'가스 계량기 (현관문 옆 작은 문 안)',
+emT:'긴급 연락처',emB:`입실 불가, 누수, 설비 고장: ${PHONE}로 전화\n관리: 주식회사 트라이\n화재·구급: 119   경찰: 110`}};
+let me=null,TH=[];
+const load=k=>W18.thread(k);
+const save=()=>W18.saveThread(me,TH);
+const tx=(m,lg)=>{if(m.tk){const t=W18.tpl(BK[me].room).find(x=>x.k===m.tk);return t?t[lg]:''}return m.x};
+function guide(g){const gt=W18.tpl(BK[me].room).find(x=>x.k==='GAS');const bt=W18.tpl(BK[me].room).find(x=>x.k==='BED');return `<details><summary>${ESC(g.rmT)}</summary><div class="bd">${ESC(bt[LL()])}</div></details>`+g.sec.map(([a,b])=>`<details><summary>${ESC(a)}</summary><div class="bd">${ESC(b)}</div></details>`).join('')+
+`<details class="em" open id="gas"><summary>${ESC(g.gasT)}</summary><div class="bd">${ESC(g.gasB)}<ol>${g.gasS.map((s,i)=>`<li>${ESC(i==1?gt[LL()].split('\n')[2].replace(/^2\.\s*/,''):s)}</li>`).join('')}</ol><strong>${ESC(g.gasW)}</strong><figure><img src="photos/gas_meter.jpg" alt="${ESC(g.gasC)}" loading="lazy" onerror="this.parentNode.hidden=true"><figcaption>${ESC(g.gasC)}</figcaption></figure></div></details>`+
+`<details class="em"><summary>${ESC(g.emT)}</summary><div class="bd">${ESC(g.emB)}</div></details>`}
+function gasMsg(g){return g.gasB+'\n'+g.gasS.map((s,i)=>`${i+1}. ${s}`).join('\n')+'\n\n'+g.gasW}
+function renderChat(){const g=G[LL()],lg=LL(),tp=W18.tpl(BK[me].room);const items=[{w:'t',n:'トライ',tk:'BOOKING'}].concat(TH);
+$('glist').innerHTML=items.map(m=>{const x=m.k==='ACK'?g.ack:tx(m,lg);const t=m.tk&&tp.find(y=>y.k===m.tk);const who=m.w==='me'?g.you:m.w==='a'?`北狐之宿 ONE’s SAPPORO · ${g.auto}`:`北狐之宿 ONE’s SAPPORO · ${m.n}`;
+return `<div class="gm ${m.w==='me'?'me':''}"><div class="who">${ESC(who)}${m.d?' · '+ESC(m.d):''}</div><div class="tx">${ESC(x)}${t&&t.photo?`<img src="${t.photo}" alt="" onerror="this.remove()">`:''}</div></div>`}).join('');$('glist').scrollTop=1e9}
+window.gRender=function(){const g=G[LL()];$('gsT').textContent=g.gT;for(const k of['gL','lgk','lgp','gbtn','gdemo'])$(k).textContent=g[k];$('navG').textContent=g.gT;$('gout').textContent=g.out;$('gcT').textContent=g.cT;$('gcS').textContent=g.cS;$('gsend').textContent=g.send;
+ $('gq').innerHTML=g.quick.map(q=>`<button type="button">${ESC(q)}</button>`).join('');
+ if($('gerr').textContent)$('gerr').textContent=g.gerr;
+ if(me){const b=BK[me];$('gname').textContent=g.hi(b.name);const R=W18.ROOMS.find(x=>x.id===b.room);$('ginfo').textContent=`${W18.nm(R)} · ${R.f}F · ${b.ci} – ${b.co} · ${b.n} ${g.ppl}`;$('gd').innerHTML=guide(g);renderChat()}};
+function enter(k){me=k;TH=load(k)||[];$('glog').hidden=true;$('gdemo').hidden=true;$('gerr').textContent='';$('gin').hidden=false;gRender()}
+$('glog').addEventListener('submit',e=>{e.preventDefault();const k=$('gk').value.trim().toUpperCase(),p=$('gpw').value.trim();if(BK[k]&&BK[k].pw===p){$('gpw').value='';enter(k)}else{$('gerr').textContent=G[LL()].gerr}});
+$('gout').addEventListener('click',()=>{me=null;$('gin').hidden=true;$('glog').hidden=false;$('gdemo').hidden=false});
+function stamp(){const d=new Date();return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+function post(x){TH=load(me);TH.push({w:'me',x,d:stamp()});W18.send({email:(BK[me].email||'guest@example.com'),name:BK[me].name||'',key:me,code:(window.__gpw||''),text:x,pub:'0',lang:window.W18X||window.W18L||'zh'});W18.match(BK[me].room,x).slice(0,2).forEach(t=>TH.push({w:'a',tk:t.k,d:stamp()}));
+ TH.push({w:'a',k:'ACK',d:stamp()});save();renderChat()}
+addEventListener('storage',e=>{if(me&&e.key==='w18g_'+me){TH=load(me);renderChat()}});
+setInterval(()=>{if(me){const n=load(me);if(n.length!==TH.length){TH=n;renderChat()}}},3000);
+$('gf').addEventListener('submit',e=>{e.preventDefault();const x=$('gx').value.trim();if(!x)return;$('gx').value='';post(x)});
+$('gq').addEventListener('click',e=>{const b=e.target.closest('button');if(b)post(b.textContent)});
+gRender();
+}</script>
+
+<script>{
+const $=i=>document.getElementById(i);const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const X={zh:['七間房，八隻狐狸','北海道的北狐（キタキツネ）是札幌近郊的常客。我們讓每間房都有一隻自己的狐狸，房裡掛著牠的無框畫；最寬敞的 702 住著一對好朋友。照片都是主人二十年前在北海道親手拍的。','照片為北海道的野生北狐。在野外遇到狐狸請不要餵食或觸摸——牠們可能帶有寄生蟲（包蟲），餵食也會讓牠們失去野性。','號房','狐狸','看全部狐狸照片 →'],
+ja:['7部屋、8匹のキタキツネ','札幌近郊でよく出会うキタキツネ。ONE’s SAPPOROでは各部屋に1匹ずつ、その子のキャンバスアートを飾っています。いちばん広い702には仲良しの2匹が。写真はすべてオーナーが20年前に北海道で撮影したものです。','写真は北海道の野生のキタキツネです。見かけてもエサをあげたり触ったりしないでください（エキノコックスの心配があり、野生の暮らしも乱れます）。','号室','キツネ','キツネ写真をすべて見る →'],
+en:['Seven suites, eight foxes','Ezo red foxes are regular neighbours around Sapporo. Each suite has its own fox, with its canvas print on the wall — and our largest, 702, is home to a pair. Every photo was taken by our owner in Hokkaido twenty years ago.','These are wild Ezo red foxes from Hokkaido. If you meet one, please don\'t feed or touch it — they can carry parasites (echinococcus), and feeding takes away their wildness.','Suite ','Foxes','See all fox photos →'],ko:['객실 일곱, 여우 여덟','홋카이도의 북여우(키타키쓰네)는 삿포로 근교의 단골 이웃입니다. 객실마다 자기 여우가 한 마리씩 있고, 방에는 그 여우의 캔버스 액자가 걸려 있습니다. 가장 넓은 702에는 단짝 두 마리가 살아요. 사진은 모두 주인이 20년 전 홋카이도에서 직접 찍었습니다.','사진 속 여우는 모두 홋카이도의 야생 북여우입니다. 만나더라도 먹이를 주거나 만지지 마세요. 기생충(에키노코쿠스)을 옮길 수 있고, 먹이를 주면 야생성을 잃게 됩니다.','객실 ','여우','여우 사진 모두 보기 →']};
+const FST={"zh": "這七間房，是我們在札幌西18丁目慢慢整理出來的家。二十年前，我在北海道的秋雨裡遇見幾隻北狐，拍下了這些照片；現在牠們回到札幌，一間房一隻，掛在牆上等你回來。我們沒有櫃台，但每一則訊息都有人認真回覆。希望你在這裡，像住在自己的家一樣自在。", "ja": "札幌・西18丁目で、少しずつ整えてきた7つの部屋です。20年前、秋雨の北海道でキタキツネたちに出会い、この写真を撮りました。いま彼らは札幌に戻り、1部屋に1匹ずつ、壁であなたの帰りを待っています。フロントはありませんが、メッセージには必ずスタッフがお返事します。自分の家のように、のんびり過ごしてください。", "en": "These seven suites are a home we have put together, little by little, in Nishi-18-chome. Twenty years ago I met some Ezo red foxes in the autumn rain of Hokkaido and took these photos; now they are back in Sapporo, one to a suite, waiting on the wall for you. There is no front desk, but a real person answers every message. We hope you feel as at home here as in your own place.", "ko": "이 일곱 객실은 삿포로 니시18초메에서 조금씩 가꿔 온 집입니다. 20년 전 홋카이도의 가을비 속에서 북여우들을 만나 이 사진들을 찍었고, 이제 그 여우들이 삿포로로 돌아와 객실마다 한 마리씩 벽에서 당신을 기다립니다. 프런트는 없지만 모든 메시지에 직원이 직접 답합니다. 내 집처럼 편안하게 머무르시길 바랍니다."};
+function rf(){const L=window.W18L||'zh',x=X[L],F=W18.FOX;$('fxT').textContent=x[0];$('fxL').textContent=x[1];$('fxN').textContent=x[2];$('navX').textContent=x[4];$('fxM').textContent=x[5];$('fxS').textContent=FST[L]||FST.en;$('fxM').href='foxes.html?l='+L;
+ $('fg').innerHTML=Object.entries(F).map(([id,f])=>`<button type="button" class="fc${f.img.length>1?' wide':''}" data-room="${id}"><div class="im${f.img.length>1?' two':''}">${f.img.map(i=>`<img src="photos/${i}_s.jpg" alt="${E(f.n.en)}" loading="lazy">`).join('')}</div><span class="no">${L=='en'?x[3]+id:id+x[3]}</span><b>${E(f.n[L])}</b><span>${E(f.l[L])}</span></button>`).join('')}
+$('fg').addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(!b)return;const btn=document.querySelector(`#list button[data-r="${b.dataset.room}"]`);if(btn){btn.click()}else{document.getElementById('rooms').scrollIntoView({behavior:'smooth'})}});
+document.addEventListener('click',e=>{if(e.target.closest('.lang button'))setTimeout(rf,0)});rf();
+const ql=new URLSearchParams(location.search).get('l');if(ql&&ql!=='zh'){const b=document.querySelector(`.lang button[data-l="${ql}"]`);if(b)b.click()}
+}</script>
+<script>{
+const SEL='section h2,.sec-h h2,.lead,.fc,.ph2>div,.steps>*,.fq,#list>*,.kf>div,.gasbox,.area li,.post,.fmore,.fnote';
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rin');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const scan=()=>{document.querySelectorAll(SEL).forEach(el=>{if(el.dataset.r||el.closest('.hero,.up,.top,.gst,[role=dialog]'))return;el.dataset.r=1;const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.style.setProperty('--d',(Math.min(sib,6)*0.08)+'s');
+ const r=el.getBoundingClientRect();if(r.top<innerHeight*0.92&&r.bottom>0){return}el.classList.add('rvl');io.observe(el)})};
+let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(scan,60)}).observe(document.body,{childList:true,subtree:true});scan();}
+}</script>
+<script>/*order*/(function(){var q=function(x){return document.querySelector(x)},f=q('footer.foot');
+var pg=document.body.dataset.pg||'home';
+var all=['.sbar','#demo','section.intro','#rooms','section.res','#det','#foxes','.strip','#area','#access','#flow','#faq','#contact','#guest','#more'];
+all.forEach(function(x){var n=q(x);if(n)f.parentNode.insertBefore(n,f)});
+var h=q('section.how');if(h)h.style.display='none';
+var show={home:['.sbar','#demo','section.intro','#rooms','section.res','#det','#foxes','.strip','#area','#more'],
+rooms:['.sbar','#demo','#rooms','section.res','#det','#flow'],access:['#area','#access'],faq:['#faq'],contact:['#contact'],guest:['#guest']}[pg]||[];
+all.forEach(function(x){var n=q(x);if(n&&show.indexOf(x)<0)n.style.display='none'});if(pg!=='home'){q('section.hero').style.display='none';
+document.body.classList.add('sub');var tp=q('#top');tp.classList.add('solid');addEventListener('scroll',function(){tp.classList.add('solid')},{passive:true});}
+var map={nav1:'rooms.html',navX:'index.html#foxes',nav2:'access.html',navF:'faq.html',navC:'contact.html',navG:'guest.html'};
+var cur={rooms:'nav1',access:'nav2',faq:'navF',contact:'navC',guest:'navG'}[pg];
+Object.keys(map).forEach(function(id){var a=document.getElementById(id);if(!a)return;a.setAttribute('href',map[id]);if(id===cur)a.setAttribute('aria-current','page');
+a.addEventListener('click',function(e){var l=window.W18X||window.W18L||'zh',u=map[id].split('#');e.preventDefault();location.href=u[0]+(l!=='zh'?'?l='+l:'')+(u[1]?'#'+u[1]:'')})});
+var br=q('.brand');if(br){br.setAttribute('href','index.html');br.addEventListener('click',function(e){var l=window.W18X||window.W18L||'zh';e.preventDefault();location.href='index.html'+(l!=='zh'?'?l='+l:'')})}
+if(pg==='home'){var hero=q('section.hero'),sb=q('.sbar');hero.after(sb);sb.after(q('#demo'));
+/* home: rooms teaser link to access & faq */}
+if(location.hash){var t=q(location.hash);if(t)setTimeout(function(){t.scrollIntoView()},400)}
+})();</script>
+<style>body.sub main,body.sub>.sbar:first-of-type{}body.sub{padding-top:68px}.top nav a[aria-current=page]{background-size:100% 1px}</style>
+
+<style>#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.snowland{position:absolute;left:0;right:0;bottom:0;width:100%;height:42%;z-index:0;pointer-events:none}.hero .htx,.hero .show{position:relative;z-index:2}.hero .htx{text-shadow:0 0 14px #fff,0 0 4px #fff}
+.show{box-shadow:none;border-radius:0;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}@media(min-width:861px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.show{justify-self:stretch;width:auto;max-width:none;margin-inline:0 16px}.hero p.hf{white-space:nowrap;letter-spacing:.04em;font-size:clamp(18px,1.8vw,26px)}}.show img.on{opacity:1;animation:drift 7s linear both}.show img.out{opacity:0;animation:driftout 2.6s linear both;transition:opacity 2.4s ease}@keyframes drift{from{transform:translateX(4%) scale(1.12)}to{transform:translateX(-2%) scale(1.12)}}@keyframes driftout{from{transform:translateX(-2%) scale(1.12)}to{transform:translateX(-10%) scale(1.12)}}@media(prefers-reduced-motion:reduce){.show img.on,.show img.out{animation:none}}.show .prog{display:none}</style>
+<script>(function(){var c=document.getElementById('snow');if(!c)return;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,x=c.getContext('2d'),W,H,F=[],dpr=Math.min(devicePixelRatio||1,2);
+function sz(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}sz();addEventListener('resize',sz);
+var big=innerWidth<700?16:30;
+for(var i=0;i<big+50;i++){var k=i<big;F.push({k:k,x:Math.random(),y:Math.random(),r:k?7+Math.random()*13:1+Math.random()*2.2,s:k?.25+Math.random()*.35:.2+Math.random()*.5,w:Math.random()*6.28,a:k?.45+Math.random()*.4:.3+Math.random()*.4,rot:Math.random()*1.05,vr:(Math.random()-.5)*.006,t:Math.floor(Math.random()*3)})}
+function flake(f,px,py){x.save();x.translate(px,py);x.rotate(f.rot);x.strokeStyle='rgba(120,150,180,'+f.a+')';x.lineWidth=Math.max(1,f.r/11);x.lineCap='round';x.beginPath();
+for(var j=0;j<6;j++){x.moveTo(0,0);x.lineTo(0,-f.r);
+ var b1=f.r*.45,b2=f.r*.72,l1=f.r*(f.t==1?.38:.28),l2=f.r*.2;
+ x.moveTo(0,-b1);x.lineTo(-l1*.8,-b1-l1*.6);x.moveTo(0,-b1);x.lineTo(l1*.8,-b1-l1*.6);
+ x.moveTo(0,-b2);x.lineTo(-l2*.8,-b2-l2*.6);x.moveTo(0,-b2);x.lineTo(l2*.8,-b2-l2*.6);
+ x.rotate(Math.PI/3)}
+x.stroke();
+if(f.t!==2){x.beginPath();for(var j=0;j<6;j++){var an=j*Math.PI/3,rr=f.r*.22;x.lineTo(Math.sin(an)*rr,-Math.cos(an)*rr)}x.closePath();x.fillStyle='rgba(120,150,180,'+(f.a*.55)+')';x.fill()}
+x.restore()}
+function draw(){x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var f=F[i];if(!rm){f.y+=f.s/H*1.1;f.w+=.008;f.rot+=f.vr;if(f.y>1.05){f.y=-.05;f.x=Math.random()}}
+var px=f.x*W+Math.sin(f.w)*16,py=f.y*H;if(f.k)flake(f,px,py);else{x.beginPath();x.arc(px,py,f.r,0,6.283);x.fillStyle='rgba(150,172,195,'+f.a+')';x.fill()}}}
+function t(){draw();if(!rm)requestAnimationFrame(t)}t();})();</script>
+<style>button[data-x] span{display:none}button[data-x][aria-pressed=true] span{display:inline}button[data-x] .flg{width:18px;height:12px;vertical-align:-1px}.lang button span{display:none}.lang button[aria-pressed=true] span{display:inline}.lang button .flg{margin-inline-end:0}.lang button[aria-pressed=true] .flg{margin-inline-end:5px}@media(max-width:700px){.lang button span,button[data-x] span{display:none!important}.lang button .flg{margin:0!important}}.brand{white-space:nowrap}html[lang="zh-Hant"] body,html[lang="zh-Hant"] button,html[lang="zh-Hant"] input,html[lang="zh-Hant"] select,html[lang="zh-Hant"] textarea{font-family:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif}html[lang="zh-Hant"]{--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}html[lang="zh-Hant"] h1,html[lang="zh-Hant"] h2,html[lang="zh-Hant"] h3,html[lang="zh-Hant"] .hf,html[lang="zh-Hant"] .brand{font-weight:200!important}html[lang="zh-Hant"] body{font-weight:300}html[lang="zh-Hant"] b,html[lang="zh-Hant"] strong,html[lang="zh-Hant"] .btn{font-weight:600}.brand{font-family:Georgia,"Times New Roman","Noto Serif TC",serif!important}</style>
+<script>/*x18*/(function(){var F={
+cn:['简体中文','<rect width="30" height="20" fill="#de2910"/><polygon points="5,2.2 5.94,4.9 8.8,4.96 6.52,6.7 7.35,9.44 5,7.8 2.65,9.44 3.48,6.7 1.2,4.96 4.06,4.9" fill="#ffde00"/><circle cx="10" cy="2" r=".8" fill="#ffde00"/><circle cx="12" cy="4" r=".8" fill="#ffde00"/><circle cx="12" cy="7" r=".8" fill="#ffde00"/><circle cx="10" cy="9" r=".8" fill="#ffde00"/>'],
+th:['ไทย','<rect width="30" height="20" fill="#a51931"/><rect y="3.33" width="30" height="13.34" fill="#f4f5f8"/><rect y="6.67" width="30" height="6.66" fill="#2d2a4a"/>'],
+vi:['Tiếng Việt','<rect width="30" height="20" fill="#da251d"/><polygon points="15,4 16.76,9.43 22.47,9.43 17.85,12.79 19.62,18.22 15,14.86 10.38,18.22 12.15,12.79 7.53,9.43 13.24,9.43" fill="#ffff00"/>'],
+tl:['Filipino','<rect width="30" height="10" fill="#0038a8"/><rect y="10" width="30" height="10" fill="#ce1126"/><polygon points="0,0 17.3,10 0,20" fill="#fff"/><circle cx="5.8" cy="10" r="2.4" fill="#fcd116"/>'],
+id:['Indonesia','<rect width="30" height="10" fill="#ce1126"/><rect y="10" width="30" height="10" fill="#fff"/>'],
+hi:['हिन्दी','<rect width="30" height="6.67" fill="#ff9933"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".6"/><circle cx="15" cy="10" r=".5" fill="#000080"/>']};
+var box=document.querySelector('.lang')||((document.querySelector('button[data-l]')||{}).parentNode);if(!box)return;var q=new URLSearchParams(location.search).get('l');
+function go(k){var u=new URL(location.href);if(k==='zh')u.searchParams.delete('l');else u.searchParams.set('l',k);location.href=u.toString()}
+Object.keys(F).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.x=k;b.title=F[k][0];b.setAttribute('aria-pressed','false');
+b.innerHTML='<svg class="flg" viewBox="0 0 30 20" aria-hidden="true">'+F[k][1]+'</svg><span>'+F[k][0]+'</span>';
+b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();go(k)},true);var zb=box.querySelector('button[data-l="zh"]');if(k==='cn'&&zb)zb.after(b);else box.appendChild(b)});
+box.querySelectorAll('button[data-l]').forEach(function(b){if(!b.title)b.title=(b.textContent||'').trim()});
+if(!F[q])return;
+window.W18X=q;var en=box.querySelector('button[data-l="'+(q==='cn'?'zh':'en')+'"]');if(en)en.click();
+document.documentElement.lang=q==='tl'?'fil':q==='cn'?'zh-Hans':q;
+try{var u=new URL(location.href);u.searchParams.set('l',q);history.replaceState(null,'',u.toString())}catch(e){}
+function mark(){box.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.x===q?'true':'false')})}mark();setTimeout(mark,300);
+box.querySelectorAll('button[data-l]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();go(b.dataset.l)},true)});
+var s=document.createElement('script');s.src='x18.js';document.body.appendChild(s);})();</script>
+<style>.lic{display:inline-flex;align-items:center;gap:8px;margin-top:22px!important;padding:7px 14px 7px 10px;border:1px solid #2f4a62;border-radius:999px;color:#2f4a62!important;font-size:14px!important;line-height:1.4!important;background:rgba(255,255,255,.75);text-shadow:none}.lic svg{width:18px;height:18px;flex:none}</style><script>(function(){var M={"zh": "合法民宿・依日本《住宅宿泊事業法》完成申報（届出番號 M010059949 等）", "ja": "合法民泊・住宅宿泊事業法に基づく届出済（届出番号 M010059949 ほか）", "en": "Licensed vacation rental — registered under Japan’s Private Lodging Business Act (No. M010059949 etc.)", "ko": "합법 민박 · 일본 주택숙박사업법에 따른 신고 완료 (신고번호 M010059949 외)"};function r(){var l=window.W18L||"zh";var e=document.getElementById("hLicT");if(e)e.textContent=M[l]||M.en}r();document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setTimeout(r,0)})})})();</script></body>
+</html>

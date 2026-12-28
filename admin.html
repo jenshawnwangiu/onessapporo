@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W18 管理後台</title>
+<meta name="claude:search" content="An admin console for seven Sapporo apartments, modelled on a hotel extranet: switch between rooms, read and answer guest conversations from the direct-booking site, edit each room's scheduled messages and automatic replies in three languages, see bookings with guest passwords, and check nightly prices. Dense, quiet tool layout with a dark sidebar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f5,#0f1114);--card:light-dark(#fff,#181b20);--ink:light-dark(#17191c,#ecebe8);--mut:light-dark(#5d6168,#a3a7ad);--line:light-dark(#dfe1e4,#2a2e35);--em:light-dark(#26407a,#9fb4e6);--on:light-dark(#fff,#101215);--em2:light-dark(#e9edf6,#1c2333);--night:#14171b;--warn:light-dark(#a3242c,#ff9a9f);--serif:"Shippori Mincho","Noto Serif TC",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:4px;border:1px solid var(--line);background:var(--card);padding:0 14px}
+.btn{background:var(--em);color:var(--on);border-color:var(--em);font-weight:700}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.app{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:100%}
+aside{background:var(--night);color:#d9dadc;padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+aside h1{font:500 19px var(--serif);color:#fff;margin:0 6px 14px;letter-spacing:.04em}
+aside .rm{display:flex;justify-content:space-between;align-items:center;width:100%;background:transparent;border:0;color:inherit;text-align:start;padding:0 10px;min-height:42px}
+aside .rm small{display:block;font-size:12px;color:#8f9399}
+aside .rm[aria-pressed=true]{background:#ffffff14;color:#fff}
+.badge{background:#ff6b6b;color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:0 7px;min-width:20px;text-align:center}
+aside .foot{margin-top:auto;font-size:13px;display:flex;flex-direction:column;gap:8px;padding:10px 6px 0;border-top:1px solid #ffffff1a}
+aside a{color:#cfd8f0}
+aside label{display:flex;flex-direction:column;gap:4px;color:#8f9399}
+aside select{background:#1f2329;border:1px solid #ffffff26;border-radius:4px;min-height:40px;padding:0 8px;color:#fff}
+main{display:flex;flex-direction:column;min-height:100%}
+.tabs{display:flex;gap:4px;padding:12px 20px 0;border-bottom:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;font-weight:700;color:var(--mut)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--em)}
+.tabs .sp{flex:1}
+.tabs .cur{align-self:center;font-size:13px;color:var(--mut)}
+.pane{padding:20px;flex:1}
+.inbox{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;height:calc(100vh - 110px);min-height:520px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:auto}
+.conv{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 14px;background:transparent}
+.conv[aria-current=true]{background:var(--em2)}
+.conv .top{display:flex;justify-content:space-between;gap:8px}
+.conv b{font-weight:700}.conv .rmc{font-size:12px;color:var(--mut)}
+.conv p{margin:4px 0 0;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conv .st{font-size:12px;color:var(--em);font-weight:700}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
+.chat header{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chat header b{font:500 18px var(--serif)}
+.chat header span{font-size:13px;color:var(--mut)}
+.msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.m{max-width:80%}.m .w{font-size:12px;color:var(--mut);margin-bottom:3px}
+.m .t{background:var(--card);border:1px solid var(--line);padding:9px 12px;border-radius:4px;white-space:pre-line}
+.m.h{align-self:flex-end}.m.h .w{text-align:end}.m.h .t{background:var(--em);color:var(--on);border-color:var(--em)}
+.m.a .t{border-style:dashed}
+.m img{max-width:180px;display:block;margin-top:6px;border-radius:4px}
+.compose{border-top:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:8px}
+.compose .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.compose select{min-height:40px;border:1px solid var(--line);border-radius:4px;background:var(--card);padding:0 8px;max-width:100%}
+.compose textarea{width:100%;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--bg)}
+.empty{display:grid;place-items:center;height:100%;color:var(--mut);padding:30px;text-align:center}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:4px;margin-bottom:18px}
+.sec h2{font:500 20px var(--serif);margin:0;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sec .hint{font-size:13px;color:var(--mut);padding:10px 16px 0;margin:0}
+.tp{border-bottom:1px solid var(--line)}
+.tp summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px}
+.tp summary::-webkit-details-marker{display:none}
+.tp .when{font-size:13px;color:var(--mut)}
+.tp .ti b{display:block}.tp .ti small{color:var(--mut);font-size:12px}
+.pill{font-size:12px;border-radius:999px;padding:2px 9px;border:1px solid var(--line);white-space:nowrap}
+.pill.on{background:var(--em2);color:var(--em);border-color:transparent;font-weight:700}
+.pill.off{color:var(--mut)}
+.pill.ed{color:var(--warn);border-color:var(--warn)}
+.ed-body{padding:0 16px 16px;display:grid;gap:10px}
+.ed-body label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+.ed-body textarea{width:100%;min-height:120px;resize:vertical;border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--bg)}
+.ed-body .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:start;white-space:nowrap}
+th{font-size:12px;color:var(--mut);font-weight:700;background:var(--card);position:sticky;top:0}
+.rt td,.rt th{text-align:end}.rt td:first-child,.rt th:first-child{text-align:start;position:sticky;left:0;background:var(--card)}
+.rt .we{color:var(--warn)}.rt .bk{background:var(--em2);color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin:0 0 12px}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{flex-direction:row;flex-wrap:wrap;gap:4px}aside h1{width:100%;margin-bottom:4px}aside .rm{width:auto;min-height:40px}aside .rm small{display:none}aside .foot{width:100%;flex-direction:row;flex-wrap:wrap;align-items:end}.inbox{grid-template-columns:1fr;height:auto}.list{max-height:300px}.chat{min-height:560px}.tp summary{grid-template-columns:1fr auto}.tp .when{grid-column:1/-1}}
+.today{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:18px}
+.rc{background:var(--card);border:1px solid var(--line);border-left:6px solid #c9ced4;border-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;text-align:start;min-height:0}
+.rc b{font:500 18px var(--serif)}.rc .s{font-size:13px;font-weight:700}.rc .g{font-size:14px}.rc .d{font-size:12px;color:var(--mut)}
+.rc.in{border-left-color:#2e9d5b}.rc.in .s{color:#2e9d5b}.rc.ci{border-left-color:#2f6fd6}.rc.ci .s{color:#2f6fd6}.rc.co{border-left-color:#d9822b}.rc.co .s{color:#d9822b}.rc.cc{border-left-color:#8e44ad}.rc.cc .s{color:#8e44ad}.rc.free .s{color:var(--mut)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:0 0 10px}.lg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px}
+.gt{border-collapse:separate;border-spacing:0;font-size:12px;table-layout:fixed}
+.gt th,.gt td{padding:0;height:38px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);text-align:center;white-space:nowrap}
+.gt th{height:44px;font-weight:400;line-height:1.25;background:var(--card);position:sticky;top:0;z-index:2}.gt th b{display:block;font-size:13px;color:var(--ink)}
+.gt th.we{color:#c0392b}.gt th.td,.gt td.td{background:color-mix(in srgb,var(--em) 9%,transparent)}
+.gt th:first-child,.gt td:first-child{position:sticky;left:0;z-index:3;background:var(--card);width:92px;text-align:start;padding:0 10px;font-size:14px}
+.gt td:first-child small{display:block;color:var(--mut);font-size:11px}
+.bar{display:block;margin:4px 1px;height:28px;line-height:28px;border-radius:5px;padding:0 8px;color:#fff;font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;text-align:start;cursor:default}
+.bar.ag{background:#7d8a99}.bar.dr{background:#2f4a62;cursor:pointer}.bar.now{box-shadow:0 0 0 2px #2e9d5b inset}
+.stg{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-inline-start:6px;white-space:nowrap}
+.stg.pre{background:#e3edfb;color:#2f6fd6}.stg.stay{background:#fde4e1;color:#c0392b}.stg.post{background:#eceff2;color:#69707a}
+.mn{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.mn button{min-height:34px;padding:0 12px;border-radius:999px;font-size:13px}.mn button[aria-pressed=true]{background:var(--em);color:var(--on);border-color:var(--em)}
+.me{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#8f9399}.me b{color:#fff;font-size:16px}.me button{min-height:32px;padding:0 10px;background:transparent;color:#cfd8f0;border-color:#ffffff33;font-size:13px}
+.login[hidden]{display:none!important}.login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px}.login form{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px;width:min(380px,100%);display:grid;gap:12px}.login h2{font:500 22px var(--serif);margin:0}.login p{margin:0;font-size:13px;color:var(--mut)}.login label{display:grid;gap:4px;font-size:13px;color:var(--mut)}.login input,.login select{min-height:44px;border:1px solid var(--line);border-radius:4px;padding:0 10px;background:var(--bg)}.login .err{color:#c0392b}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="login" class="login" hidden><form id="lf"><h2>北狐之宿 管理後台</h2><p>請用自己的管理帳號登入。回覆客人時會顯示這個名字。</p>
+<label>帳號<select id="lu"><option>トライ</option><option>王</option><option>秋山</option></select></label>
+<label>密碼<input id="lp" type="password" autocomplete="current-password" required></label>
+<button class="btn" type="submit">登入</button><p class="err" id="le" aria-live="polite"></p><p class="demo" id="ld"></p></form></div>
+<div class="app">
+<aside aria-label="房間">
+<h1>W18 管理後台</h1>
+<div id="rooms"></div>
+<div class="foot">
+<div class="me">目前登入<b id="meN">—</b><button type="button" id="logout">登出</button></div><select id="who" hidden><option>トライ</option><option>王</option><option>秋山</option></select>
+<a href="index.html#guest">開啟官網住客專區 →</a>
+<span>回覆會以登入帳號的名字送出。</span>
+</div>
+</aside>
+<main>
+<div class="tabs" role="tablist">
+<button role="tab" data-t="board" aria-selected="true">住房看板</button><button role="tab" data-t="inbox" aria-selected="false">訊息</button>
+<button role="tab" data-t="auto" aria-selected="false">自動化工具</button>
+<button role="tab" data-t="book" aria-selected="false">訂單</button>
+<button role="tab" data-t="rate" aria-selected="false">房價</button>
+<span class="sp"></span><span class="cur" id="cur"></span>
+</div>
+<section class="pane" id="p-board"></section><section class="pane" id="p-inbox" hidden><div class="inbox"><div class="list" id="list"></div><div class="chat" id="chat"></div></div></section>
+<section class="pane" id="p-auto" hidden></section>
+<section class="pane" id="p-book" hidden></section>
+<section class="pane" id="p-rate" hidden></section>
+</main>
+</div>
+<script src="w18data.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AG={"201":[["2026-12-25","2026-12-27"],["2026-12-27","2026-12-29"],["2027-01-21","2027-01-26"],["2027-01-27","2027-01-31"],["2027-02-08","2027-02-10"],["2027-02-25","2027-03-06"],["2027-03-26","2027-03-29"],["2027-04-12","2027-04-19"]],"202":[["2026-12-24","2026-12-28"],["2027-02-01","2027-02-06"],["2027-03-26","2027-03-29"]],"203":[["2026-12-25","2026-12-29"],["2027-01-23","2027-01-31"],["2027-02-04","2027-02-10"],["2027-03-27","2027-03-29"],["2027-08-27","2027-08-30"],["2027-12-06","2027-12-11"],["2027-12-17","2027-12-20"]],"502":[["2026-12-25","2026-12-28"],["2027-01-06","2027-01-09"],["2027-01-25","2027-01-31"],["2027-02-03","2027-02-06"],["2027-02-06","2027-02-12"],["2027-03-27","2027-03-29"]],"503":[["2026-12-26","2026-12-31"],["2027-01-30","2027-02-01"],["2027-02-03","2027-02-06"],["2027-02-06","2027-02-10"],["2027-03-26","2027-03-29"]],"601":[["2026-12-26","2026-12-28"],["2027-01-29","2027-02-01"],["2027-02-05","2027-02-08"],["2027-02-08","2027-02-12"],["2027-03-27","2027-03-29"]],"702":[["2026-12-25","2026-12-28"],["2026-12-30","2027-01-01"],["2027-01-29","2027-02-02"],["2027-03-26","2027-03-28"],["2027-03-28","2027-03-29"]]}
+, RATES={"201":"225,225,200,200,390,390,390,450,450,390,390,390,195,195,225,225,390,390,195,195,195,450,450,195,195,195,195,195,225,225,195,195,195,195,195,225,225,195,390,390,390,490,560,560,490,490,490,490,390,450,450,390,390,390,390,390,450,450,390,390,390,390,390,450,450,390,195,195,195,195,225,450,390,195,195,195,390,225,225,195,195,195,195,195,225,225,195,195,195,195,195,225,225,195,195,195,195,195,225,225,195,195,195,195,195,225,450,390,195,195,195,195,225,450,390,195,195,195,195,225,450,390,195,195,195,390,450,450,390,390,390,195,195,225,225,195,195,195,195,195,225,225,195,195,195,195,195,225,225,195,195,195,195,195,225,225,195,195,195,195,195,225,225,195,195,195,390,390,450,450,390,390,390,390,195,225,225,195,195,195,195,195,225,225,195,195,195,195,390,450,450,390,390,390,390,390,450,450,390,390,390,390,390,450,450,390,390,390,390,390,450,450,390,390,390,390,390,450,450,390,390,390,390,390,450,450,390,390,390,390,390,450,450,390,390,390,390,390,450,450,390,390,390,390,390,450,450,390,390,390",
+"202":"260,260,225,225,450,450,450,520,520,450,450,450,225,225,260,260,450,450,225,225,225,520,520,225,225,225,225,225,260,260,225,225,225,225,225,260,260,225,450,450,450,560,650,650,560,560,560,560,450,520,520,450,450,450,450,450,520,520,450,450,450,450,450,520,520,450,225,225,225,225,260,520,450,225,225,225,450,260,260,225,225,225,225,225,260,260,225,225,225,225,225,260,260,225,225,225,225,225,260,260,225,225,225,225,225,260,520,450,225,225,225,225,260,520,450,225,225,225,225,260,520,450,225,225,225,450,520,520,450,450,450,225,225,260,260,225,225,225,225,225,260,260,225,225,225,225,225,260,260,225,225,225,225,225,260,260,225,225,225,225,225,260,260,225,225,225,450,450,520,520,450,450,450,450,225,260,260,225,225,225,225,225,260,260,225,225,225,225,450,520,520,450,450,450,450,450,520,520,450,450,450,450,450,520,520,450,450,450,450,450,520,520,450,450,450,450,450,520,520,450,450,450,450,450,520,520,450,450,450,450,450,520,520,450,450,450,450,450,520,520,450,450,450,450,450,520,520,450,450,450",
+"203":"295,295,255,255,510,510,510,590,590,510,510,510,255,255,295,295,510,510,255,255,255,590,590,255,255,255,255,255,295,295,255,255,255,255,255,295,295,255,510,510,510,640,740,740,640,640,640,640,510,590,590,510,510,510,510,510,590,590,510,510,510,510,510,590,590,510,255,255,255,255,295,590,510,255,255,255,510,295,295,255,255,255,255,255,295,295,255,255,255,255,255,295,295,255,255,255,255,255,295,295,255,255,255,255,255,295,590,510,255,255,255,255,295,590,510,255,255,255,255,295,590,510,255,255,255,510,590,590,510,510,510,255,255,295,295,255,255,255,255,255,295,295,255,255,255,255,255,295,295,255,255,255,255,255,295,295,255,255,255,255,255,295,295,255,255,255,510,510,590,590,510,510,510,510,255,295,295,255,255,255,255,255,295,295,255,255,255,255,510,590,590,510,510,510,510,510,590,590,510,510,510,510,510,590,590,510,510,510,510,510,590,590,510,510,510,510,510,590,590,510,510,510,510,510,590,590,510,510,510,510,510,590,590,510,510,510,510,510,590,590,510,510,510,510,510,590,590,510,510,510",
+"502":"220,220,220,220,360,360,360,420,420,360,360,360,180,180,210,210,360,360,180,180,180,420,420,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,360,360,360,450,525,525,450,450,450,450,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,180,180,180,180,210,420,360,180,180,180,360,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,420,360,180,180,180,180,210,420,360,180,180,180,180,210,420,360,180,180,180,360,420,420,360,360,360,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,360,360,420,420,360,360,360,360,180,210,210,180,180,180,180,180,210,210,180,180,180,180,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360",
+"503":"210,210,200,200,360,360,360,420,420,360,360,360,180,180,210,210,360,360,180,180,180,420,420,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,360,360,360,450,525,525,450,450,450,450,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,180,180,180,180,210,420,360,180,180,180,360,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,420,360,180,180,180,180,210,420,360,180,180,180,180,210,420,360,180,180,180,360,420,420,360,360,360,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,180,180,210,210,180,180,180,360,360,420,420,360,360,360,360,180,210,210,180,180,180,180,180,210,210,180,180,180,180,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360,360,360,420,420,360,360,360",
+"601":"200,200,200,200,320,320,320,380,380,320,320,320,160,160,190,190,320,320,160,160,160,380,380,160,160,160,160,160,190,190,160,160,160,160,160,190,190,160,320,320,320,400,475,475,400,400,400,400,320,380,380,320,320,320,320,320,380,380,320,320,320,320,320,380,380,320,160,160,160,160,190,380,320,160,160,160,320,190,190,160,160,160,160,160,190,190,160,160,160,160,160,190,190,160,160,160,160,160,190,190,160,160,160,160,160,190,380,320,160,160,160,160,190,380,320,160,160,160,160,190,380,320,160,160,160,320,380,380,320,320,320,160,160,190,190,160,160,160,160,160,190,190,160,160,160,160,160,190,190,160,160,160,160,160,190,190,160,160,160,160,160,190,190,160,160,160,320,320,380,380,320,320,320,320,160,190,190,160,160,160,160,160,190,190,160,160,160,160,320,380,380,320,320,320,320,320,380,380,320,320,320,320,320,380,380,320,320,320,320,320,380,380,320,320,320,320,320,380,380,320,320,320,320,320,380,380,320,320,320,320,320,380,380,320,320,320,320,320,380,380,320,320,320,320,320,380,380,320,320,320",
+"702":"360,360,300,300,600,600,600,600,600,600,600,600,300,300,360,360,360,300,300,300,300,360,360,360,300,300,300,300,360,360,360,300,300,300,300,360,360,360,300,300,720,720,720,720,720,720,720,720,720,360,360,360,300,300,300,300,360,360,360,300,300,300,300,360,360,360,300,300,300,300,360,360,360,300,300,300,300,360,360,360,300,300,300,300,360,360,360,300,300,300,300,360,360,360,300,300,300,300,300,360,360,300,300,300,300,300,360,360,300,300,300,300,300,360,360,300,300,300,300,300,360,360,300,300,300,300,300,360,360,300,300,300,300,300,360,360,300,300,300,300,300,360,360,300,300,300,300,300,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240"}
+, R0=new Date(2026,11,25);
+const {ROOMS,BK,nm}=W18;
+let room='all',tab='board',sel=null;
+try{room=localStorage.getItem('w18adm_room')||'all'}catch(e){}
+const keys=()=>Object.keys(BK).filter(k=>room==='all'||BK[k].room===room);
+const readN=k=>{try{return +localStorage.getItem('w18read_'+k)||0}catch(e){return 0}};
+const setRead=(k,n)=>{try{localStorage.setItem('w18read_'+k,n)}catch(e){}};
+const unread=k=>{const th=W18.thread(k);let i=th.length;while(i>0&&th[i-1].w!=='me'&&th[i-1].w!=='t')i--;const lastGuest=th.map(m=>m.w).lastIndexOf('me');const lastTeam=th.map(m=>m.w).lastIndexOf('t');return lastGuest>lastTeam&&th.length>readN(k)?th.filter((m,j)=>m.w==='me'&&j>=readN(k)).length||1:0};
+const txt=(k,m,lg='zh')=>{if(m.k==='ACK')return'（自動）已收到訊息通知';if(m.tk){const t=W18.tpl(BK[k].room).find(x=>x.k===m.tk);return t?t[lg]:''}return m.x};
+const stamp=()=>{const d=new Date();return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+
+const ISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const NI=s=>String(s).replace(/\//g,'-');
+const NOW=()=>new Date();
+function stage(k){const b=BK[k];if(!b)return null;const ci=new Date(NI(b.ci)+'T15:00:00'),co=new Date(NI(b.co)+'T10:00:00'),n=NOW();return n<ci?'pre':n<co?'stay':'post'}
+const STG={pre:'入住前',stay:'住宿中',post:'退房後'};
+function stays(r){const out=[];Object.entries(BK).forEach(([k,b])=>{if(b.room===r)out.push({ci:NI(b.ci),co:NI(b.co),name:b.name,n:b.n,k,src:'dr'})});
+ (AG[r]||[]).forEach(([ci,co])=>{if(!out.some(o=>ci<o.co&&co>o.ci))out.push({ci,co,name:'Agoda 訂單',src:'ag'})});return out.sort((a,b)=>a.ci<b.ci?-1:1)}
+function board(){const N=365,t0=NOW();t0.setHours(0,0,0,0);const today=ISO(t0);
+ const days=[...Array(N)].map((_,i)=>{const d=new Date(t0);d.setDate(d.getDate()+i);return d});
+ const rs=room==='all'?ROOMS:ROOMS.filter(r=>r.id===room);const wd='日一二三四五六';
+ const card=r=>{const S=stays(r.id);const cur=S.find(s=>s.ci<=today&&today<s.co),inT=S.find(s=>s.ci===today),outT=S.find(s=>s.co===today);
+  let cls='free',st='空房',g='',d='';
+  if(outT&&inT){cls='cc';st='今天退房＋入住';g=`${E(outT.name)} → ${E(inT.name)}`;d='10:00 退房・15:00 入住，中間要清潔'}
+  else if(inT){cls='ci';st='今天入住';g=E(inT.name)+(inT.n?` · ${inT.n} 人`:'');d=`${inT.ci.slice(5)} – ${inT.co.slice(5)}`}
+  else if(outT){cls='co';st='今天退房';g=E(outT.name);d='10:00 前退房，之後清潔'}
+  else if(cur){cls='in';st='住宿中';g=E(cur.name)+(cur.n?` · ${cur.n} 人`:'');d=`${cur.ci.slice(5)} – ${cur.co.slice(5)}（還有 ${Math.round((new Date(cur.co)-t0)/864e5)} 晚）`}
+  else{const nx=S.find(s=>s.ci>today);d=nx?`下一位：${nx.ci.slice(5)} ${E(nx.name)}`:'近期沒有訂單'}
+  return `<div class="rc ${cls}"><b>${r.id} 號房 <small style="font:12px var(--sans,inherit);color:var(--mut)">${E(W18.FOX[r.id].n.zh)}</small></b><span class="s">${st}</span>${g?`<span class="g">${g}</span>`:''}<span class="d">${d}</span></div>`};
+ const row=r=>{const S=stays(r.id);let html=`<td>${r.id}<small>${r.f}F · 最多 ${r.g} 人</small></td>`;let i=0;
+  while(i<N){const ds=ISO(days[i]);const s=S.find(x=>x.ci<=ds&&ds<x.co);
+   if(s){let j=i;while(j<N&&ISO(days[j])<s.co)j++;const span=j-i,now=s.ci<=today&&today<s.co;
+    html+=`<td colspan="${span}" class="${i===0?'td':''}"><span class="bar ${s.src}${now?' now':''}" ${s.k?`data-go="${s.k}"`:''} title="${E(s.name)} ${s.ci} → ${s.co}">${E(s.name)}${span>2?` · ${s.ci.slice(5).replace('-','/')}–${s.co.slice(5).replace('-','/')}`:''}</span></td>`;i=j}
+   else{html+=`<td class="${i===0?'td':''}"></td>`;i++}}
+  return `<tr>${html}</tr>`};
+ $('p-board').innerHTML=`<div class="sec" style="border:0;background:transparent;margin-bottom:6px"><h2 style="border:0;padding:0 0 10px">今天 ${t0.getMonth()+1}/${t0.getDate()}（${wd[t0.getDay()]}）</h2></div>
+ <div class="today">${rs.map(card).join('')}</div>
+ <p class="lg"><span><i style="background:#2f4a62"></i>官網直訂（點一下看對話）</span><span><i style="background:#7d8a99"></i>Agoda 訂單</span><span><i style="background:#fff;box-shadow:0 0 0 2px #2e9d5b inset"></i>現在住宿中</span><span>粗線框起來的那一欄是今天</span></p>
+ ${MN(days,'gt')}<div class="sec scroll" id="sc-gt"><table class="gt" style="width:${92+N*58}px"><colgroup><col style="width:92px">${days.map(()=>'<col style="width:58px">').join('')}</colgroup>
+ <thead><tr><th>房間</th>${days.map((d,i)=>`<th data-m="${d.getFullYear()}-${d.getMonth()}" class="${d.getDay()==0||d.getDay()==6?'we':''}${i===0?' td':''}"><b>${d.getMonth()+1}/${d.getDate()}</b>${wd[d.getDay()]}</th>`).join('')}</tr></thead>
+ <tbody>${rs.map(row).join('')}</tbody></table></div>
+ <p class="note">Agoda 的訂單只看得到日期（行事曆同步不含姓名），住客姓名請到 YCS 查。官網直訂會顯示姓名，點色條可直接打開對話。</p>`;
+ bindMN('gt');$('p-board').querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{sel=b.dataset.go;setTab('inbox')}))}
+
+function MN(days,id){const seen=[];days.forEach(d=>{const k=d.getFullYear()+'-'+d.getMonth();if(!seen.includes(k))seen.push(k)});
+ return `<div class="mn" id="mn-${id}">${seen.map(k=>{const [y,m]=k.split('-');return `<button type="button" data-mk="${k}">${+m===0||k===seen[0]?y+'/':''}${+m+1}月</button>`}).join('')}</div>`}
+function bindMN(id){const sc=$('sc-'+id),nav=$('mn-'+id);if(!sc||!nav)return;
+ nav.addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;const th=sc.querySelector(`th[data-m="${b.dataset.mk}"]`);if(th){const first=sc.querySelector('thead th');sc.scrollTo({left:th.offsetLeft-(first?first.offsetWidth:0),behavior:'auto'})}});
+ const mark=()=>{const first=sc.querySelector('thead th');const x=sc.scrollLeft+(first?first.offsetWidth:0)+4;let cur=null;sc.querySelectorAll('th[data-m]').forEach(th=>{if(th.offsetLeft<=x)cur=th.dataset.m});nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mk===cur))};
+ sc.addEventListener('scroll',mark,{passive:true});mark()}
+function sidebar(){const n=r=>Object.keys(BK).filter(k=>(r==='all'||BK[k].room===r)&&unread(k)).length;
+ $('rooms').innerHTML=[{id:'all'}].concat(ROOMS).map(r=>`<button class="rm" data-r="${r.id}" aria-pressed="${room===r.id}"><span>${r.id==='all'?'全部房間':r.id+' 號房'}<small>${r.id==='all'?'7 間':E(W18.FOX[r.id].n.zh)+' · '+r.f+'F'}</small></span>${n(r.id)?`<span class="badge">${n(r.id)}</span>`:''}</button>`).join('');
+ $('cur').textContent=room==='all'?'全部房間':nm(ROOMS.find(r=>r.id===room))}
+function inbox(){const SO={stay:0,pre:1,post:2};const ks=keys().sort((a,b)=>unread(b)-unread(a)||SO[stage(a)]-SO[stage(b)]||(BK[a].ci<BK[b].ci?-1:1));
+ if(sel&&!ks.includes(sel))sel=null;
+ $('list').innerHTML=ks.map(k=>{const b=BK[k],th=W18.thread(k),last=th[th.length-1],u=unread(k);
+  return `<button class="conv" data-k="${k}" aria-current="${sel===k}"><div class="top"><b>${E(b.name)}</b>${u?`<span class="badge">${u}</span>`:`<span class="rmc">${b.room}</span>`}</div><div class="rmc">${b.room} 號房 · ${b.ci} – ${b.co}<span class="stg ${stage(k)}">${STG[stage(k)]}</span></div><p>${last?E((last.w==='me'?'客人：':last.w==='t'?last.n+'：':'自動：')+txt(k,last)):'尚無訊息（已寄出訂房確認）'}</p></button>`}).join('')||'<div class="empty">這個房間沒有訂單</div>';
+ chat()}
+function chat(){if(!sel){$('chat').innerHTML='<div class="empty">選擇左邊的對話</div>';return}
+ const b=BK[sel],th=W18.thread(sel),tp=W18.tpl(b.room);setRead(sel,th.length);
+ const items=[{w:'t',n:'トライ',tk:'BOOKING',d:'訂房當天'}].concat(th);
+ $('chat').innerHTML=`<header><div><b>${E(b.name)}</b><br><span>${E(nm(ROOMS.find(r=>r.id===b.room)))} · ${b.ci} – ${b.co} · ${b.n} 人 · ${sel}</span></div><span><span class="stg ${stage(sel)}">${STG[stage(sel)]}</span> 只有客人和管理團隊看得到</span></header>
+ <div class="msgs" id="msgs">${items.map(m=>{const t=m.tk&&tp.find(x=>x.k===m.tk);const cls=m.w==='me'?'':m.w==='a'?'h a':'h';const w=m.w==='me'?'客人':m.w==='a'?'自動回覆':m.n;return `<div class="m ${cls}"><div class="w">${E(w)}${m.d?' · '+E(m.d):''}</div><div class="t">${E(txt(sel,m))}${t&&t.photo?`<img src="${t.photo}" alt="" onerror="this.remove()">`:''}</div></div>`}).join('')}</div>
+ <form class="compose" id="cf"><div class="row"><select id="tsel" aria-label="插入範本"><option value="">插入 ${b.room} 的範本…</option>${tp.map(t=>`<option value="${t.k}">${t.type==='sched'?'排程':'自動'}｜${E(t.title)}</option>`).join('')}</select><select id="tlang" aria-label="範本語言"><option value="zh">中文</option><option value="ja">日本語</option><option value="en">English</option></select></div>
+ <textarea id="rx" aria-label="回覆內容" placeholder="以「${E($('who').value)}」的名字回覆，客人也會收到 Email"></textarea><div class="row"><button class="btn" type="submit">傳送</button><span class="note" style="margin:0">回覆會同步到官網住客專區</span></div></form>`;
+ $('msgs').scrollTop=1e9;
+ $('tsel').addEventListener('change',e=>{const t=tp.find(x=>x.k===e.target.value);if(t){$('rx').value=($('rx').value?$('rx').value+'\n\n':'')+t[$('tlang').value];e.target.value=''}});
+ $('cf').addEventListener('submit',e=>{e.preventDefault();const x=$('rx').value.trim();if(!x)return;const a=W18.thread(sel);a.push({w:'t',n:$('who').value,x,d:stamp()});W18.API&&W18.send({admin:((me()||{}).token||''),key:sel,who:$('who').value,text:x});try{localStorage.getItem('w18adm_token')||0}catch(e){}W18.saveThread(sel,a);render()})}
+function auto(){const r=room==='all'?'201':room;const tp=W18.tpl(r);const R=ROOMS.find(x=>x.id===r);
+ const row=t=>`<details class="tp" data-k="${t.k}"><summary><span class="when">${t.type==='sched'?E(t.when):'客人提到：'+E((t.kw||'').split('|').filter(w=>!/[.{?\[]/.test(w)).slice(0,3).join('、'))}</span><span class="ti"><b>${E(t.title)}</b><small>${E(t.zh.slice(0,60))}…</small></span><span>${t.edited&&!t.off?'<span class="pill ed">已修改</span> ':''}<span class="pill ${t.off?'off':'on'}">${t.off?'停用':'啟用'}</span></span></summary>
+ <div class="ed-body">${['zh','ja','en'].map(l=>`<label>${{zh:'中文',ja:'日本語',en:'English'}[l]}<textarea data-l="${l}">${E(t[l])}</textarea></label>`).join('')}
+ <div class="row"><button class="btn" data-a="save" type="button">儲存</button><button type="button" data-a="toggle">${t.off?'啟用':'停用'}</button><button type="button" data-a="reset">還原為 YCS 原文</button></div></div></details>`;
+ $('p-auto').innerHTML=`${room==='all'?'<p class="note">在左邊選一間房間來編輯它自己的訊息；目前顯示 201。</p>':''}
+ <div class="sec"><h2>${E(nm(R))} · 排程訊息</h2><p class="hint">在固定時間自動傳給該房間的客人。開門方式不放在範本裡，確認全員資料後手動傳送。</p>${tp.filter(t=>t.type==='sched').map(row).join('')}</div>
+ <div class="sec"><h2>${E(nm(R))} · 自動回覆</h2><p class="hint">客人在官網住客專區的訊息含有這些字時自動回覆；修改後官網馬上使用新內容。</p>${tp.filter(t=>t.type==='auto').map(row).join('')}</div>`;
+ $('p-auto').querySelectorAll('.tp').forEach(d=>d.addEventListener('click',e=>{const a=e.target.closest('button[data-a]');if(!a)return;const k=d.dataset.k;
+  if(a.dataset.a==='save')d.querySelectorAll('textarea').forEach(ta=>W18.setOverride(r,k,ta.dataset.l,ta.value));
+  if(a.dataset.a==='toggle'){const t=W18.tpl(r).find(x=>x.k===k);W18.setOverride(r,k,'off',t.off?null:true)}
+  if(a.dataset.a==='reset')['zh','ja','en','off'].forEach(l=>W18.setOverride(r,k,l,null));
+  const open=k;auto();const nd=$('p-auto').querySelector(`[data-k="${open}"]`);if(nd)nd.open=true}))}
+function book(){const ks=keys();
+ const ag=Object.entries(AG).filter(([r])=>room==='all'||r===room).flatMap(([r,a])=>a.map(([ci,co])=>({r,ci,co})));
+ $('p-book').innerHTML=`<div class="sec"><h2>官網直訂</h2><div class="scroll"><table><thead><tr><th>訂單編號</th><th>房間</th><th>客人</th><th>入住</th><th>退房</th><th>人數</th><th>住客密碼</th><th>對話</th></tr></thead><tbody>${ks.map(k=>{const b=BK[k];return `<tr><td>${k}</td><td>${b.room}</td><td>${E(b.name)}</td><td>${b.ci}</td><td>${b.co}</td><td>${b.n}</td><td><button type="button" data-pw="${b.pw}">顯示</button></td><td><button type="button" data-go="${k}">開啟</button></td></tr>`}).join('')}</tbody></table></div></div>
+ <div class="sec"><h2>Agoda 訂單（2026/12/25 快照）</h2><div class="scroll"><table><thead><tr><th>房間</th><th>入住</th><th>退房</th><th>晚數</th></tr></thead><tbody>${ag.sort((a,b)=>a.ci<b.ci?-1:1).map(x=>`<tr><td>${x.r}</td><td>${x.ci}</td><td>${x.co}</td><td>${Math.round((new Date(x.co)-new Date(x.ci))/864e5)}</td></tr>`).join('')}</tbody></table></div></div>
+ <p class="note">示範資料：直訂為每間房一筆樣本。正式上線時，付款完成就建立訂單並寄出密碼。</p>`;
+ $('p-book').querySelectorAll('[data-pw]').forEach(b=>b.addEventListener('click',()=>{b.textContent=b.textContent==='顯示'?b.dataset.pw:'顯示'}));
+ $('p-book').querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{sel=b.dataset.go;setTab('inbox')}))}
+function rate(){const rs=room==='all'?ROOMS:ROOMS.filter(r=>r.id===room);const N=365,today=new Date();today.setHours(0,0,0,0);const off=Math.max(0,Math.round((today-R0)/864e5));
+ const days=[...Array(N)].map((_,i)=>{const d=new Date(R0);d.setDate(d.getDate()+off+i);return d});
+ const iso0=0;const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const booked=(r,d)=>(AG[r]||[]).some(([a,b])=>iso(d)>=a&&iso(d)<b);
+ $('p-rate').innerHTML=`<p class="note">YCS 每日房價（2026/12/25 快照，到 2027/8/31）。上排是 Agoda 價，下排是官網直訂價（9 折，清潔費另計）；灰底是 Agoda 已訂；「—」是 YCS 還沒開價的日子。</p>${MN(days,'rt')}<div class="sec scroll" id="sc-rt"><table class="rt"><thead><tr><th>房間</th>${days.map(d=>`<th data-m="${d.getFullYear()}-${d.getMonth()}" class="${d.getDay()==5||d.getDay()==6?'we':''}">${d.getMonth()+1}/${d.getDate()}</th>`).join('')}</tr></thead><tbody>${rs.map(r=>`<tr><td>${r.id}</td>${days.map((d,i)=>{const v=(+RATES[r.id].split(',')[off+i]||0)*100;return v?`<td class="${booked(r.id,d)?'bk':''}">¥${v.toLocaleString()}<br><small>¥${(Math.round(v*.9/100)*100).toLocaleString()}</small></td>`:`<td class="${booked(r.id,d)?'bk':''}" style="color:var(--mut)">—</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;bindMN('rt')}
+function setTab(t){tab=t;document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['board','inbox','auto','book','rate'].forEach(x=>$('p-'+x).hidden=x!==t);render()}
+function render(){sidebar();if(tab==='board')board();if(tab==='inbox')inbox();if(tab==='auto')auto();if(tab==='book')book();if(tab==='rate')rate()}
+$('rooms').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;room=b.dataset.r;try{localStorage.setItem('w18adm_room',room)}catch(x){}render()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;sel=b.dataset.k;inbox()});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)setTab(b.dataset.t)});
+$('who').addEventListener('change',()=>{try{localStorage.setItem('w18adm_who',$('who').value)}catch(e){}if(tab==='inbox')chat()});
+addEventListener('storage',e=>{if(e.key&&e.key.startsWith('w18g_')&&tab==='inbox'){sidebar();const keep=$('rx')?.value;inbox();if(keep&&$('rx'))$('rx').value=keep}});
+setInterval(()=>{if(tab==='inbox'&&!(document.activeElement&&document.activeElement.id==='rx')){sidebar();inbox()}},4000);
+
+/* 管理帳號：正式版由 Apps Script 驗證（ADMINS 表），回覆名字由伺服器決定，不能冒用 */
+function me(){try{return JSON.parse(localStorage.getItem('w18adm_me')||'null')}catch(e){return null}}
+function showMe(){const m=me();$('login').hidden=!!m;if(m){$('meN').textContent=m.who;$('who').value=m.who}}
+$('ld').textContent=W18.API?'':'示範版：任何密碼都能登入。正式上線後，每個人有自己的密碼。';
+$('lf').addEventListener('submit',async e=>{e.preventDefault();const u=$('lu').value,pw=$('lp').value;$('le').textContent='';
+ if(W18.API){try{const r=await fetch(W18.API+'?admin='+encodeURIComponent(pw)+'&check=1').then(x=>x.json());if(!r.ok||!r.who){$('le').textContent='帳號或密碼不對';return}
+  localStorage.setItem('w18adm_me',JSON.stringify({who:r.who,token:pw}));localStorage.setItem('w18adm_token',pw)}catch(x){$('le').textContent='連線失敗，請稍後再試';return}}
+ else localStorage.setItem('w18adm_me',JSON.stringify({who:u,token:''}));
+ $('lp').value='';showMe();render()});
+$('logout').addEventListener('click',()=>{try{localStorage.removeItem('w18adm_me');localStorage.removeItem('w18adm_token')}catch(e){}showMe()});
+showMe();
+render();
+}</script>
+</body>
+</html>

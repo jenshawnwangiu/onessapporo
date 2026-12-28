@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>狐狸相簿｜北狐之宿 ONE’s SAPPORO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet">
+<script src="w18data.js"></script>
+<style>
+:root{color-scheme:light;--bg:#fbfcfc;--card:#ffffff;--paper:#f3f6f8;--ink:#23272c;--mut:#646b73;--em:#2f4a62;--line:#e1e6ea;--serif:"Shippori Mincho","Noto Serif TC",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif}
+h1,h2{font-family:var(--serif);font-weight:500;margin:0;line-height:1.25}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:500 18px var(--serif);text-decoration:none;letter-spacing:.04em}
+.hr{display:flex;gap:18px;align-items:center;font-size:14px}
+.hr a{text-decoration:none;color:var(--mut)}.hr a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--mut);font:inherit;font-size:13px;padding:5px 11px;cursor:pointer;min-height:32px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hero{position:relative;min-height:72svh;display:grid;align-items:end;color:#fff;overflow:hidden;background:#1b1712}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 45%;animation:kb 18s ease-out both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,8,6,.72))}
+.hero .tx{position:relative;z-index:1;padding:0 max(5vw,16px) clamp(36px,6vw,72px);max-width:900px}
+.kick{font-size:13px;letter-spacing:.24em;opacity:.85}
+.hero h1{font-size:clamp(36px,6vw,72px);margin:12px 0 14px;letter-spacing:.04em}
+.hero p{margin:0;max-width:34em;line-height:1.9;opacity:.92}
+main{max-width:1320px;margin:0 auto;padding:0 max(5vw,16px)}
+.sec{padding:clamp(48px,7vw,96px) 0 0}
+.sec h2{font-size:clamp(24px,3vw,36px);letter-spacing:.05em}
+.sec .ld{color:var(--mut);margin:10px 0 0;max-width:42em;line-height:1.9}
+.rooms{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:28px}
+.rc{text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.rc .im{aspect-ratio:3/4;overflow:hidden;border-radius:2px;background:var(--card)}
+.rc img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.rc:hover img{transform:scale(1.05)}
+.rc small{font-size:11px;letter-spacing:.12em;color:var(--mut)}
+.rc b{font:500 17px var(--serif)}
+.gal{columns:4 260px;column-gap:12px;margin-top:28px}
+.gal button{display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:var(--card);cursor:zoom-in;break-inside:avoid;overflow:hidden;border-radius:2px;opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.gal button.in{opacity:1;transform:none}
+.gal img{display:block;width:100%;height:auto;transition:transform .9s ease}
+.gal button:hover img{transform:scale(1.04)}
+.note{margin:clamp(48px,7vw,96px) 0 0;padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px;line-height:1.9;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.note svg{width:28px;height:28px;color:var(--em)}
+footer{padding:36px max(5vw,16px) 48px;text-align:center;color:var(--mut);font-size:13px}
+footer a{color:var(--ink)}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(8,7,6,.94);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:86vh;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb button{position:absolute;border:0;background:rgba(255,255,255,.08);color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.18)}
+.lb .x{top:18px;right:18px}.lb .p{left:18px;top:50%;translate:0 -50%}.lb .n{right:18px;top:50%;translate:0 -50%}
+.lb .ct{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:13px;letter-spacing:.15em}
+@media(max-width:1000px){.rooms{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.hr .bk{display:none}.gal{columns:2 140px;column-gap:8px}.gal button{margin-bottom:8px}.lb .p,.lb .n{top:auto;bottom:10px;translate:none}}
+@media(prefers-reduced-motion:reduce){.hero img{animation:none}.gal button{opacity:1;transform:none;transition:none}}
+.flg{width:18px;height:12px;border-radius:2px;vertical-align:-1px;margin-inline-end:5px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">北狐之宿 ONE’s SAPPORO</a>
+<div class="hr"><a class="bk" href="index.html#foxes" id="bk"></a><span class="lang" role="group" aria-label="language"><button type="button" data-l="zh"><svg class="flg" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fe0000"/><rect width="15" height="10" fill="#000095"/><polygon points="7.50,0.80 8.17,2.49 9.60,1.36 9.34,3.16 11.14,2.90 10.01,4.33 11.70,5.00 10.01,5.67 11.14,7.10 9.34,6.84 9.60,8.64 8.17,7.51 7.50,9.20 6.83,7.51 5.40,8.64 5.66,6.84 3.86,7.10 4.99,5.67 3.30,5.00 4.99,4.33 3.86,2.90 5.66,3.16 5.40,1.36 6.83,2.49" fill="#fff"/><circle cx="7.5" cy="5" r="2.1" fill="#000095"/><circle cx="7.5" cy="5" r="1.7" fill="#fff"/></svg><span>中文</span></button><button type="button" data-l="ja"><svg class="flg" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg><span>日本語</span></button><button type="button" data-l="en"><svg class="flg" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/><circle cx="1.50" cy="1.30" r=".45" fill="#fff"/><circle cx="1.50" cy="3.35" r=".45" fill="#fff"/><circle cx="1.50" cy="5.40" r=".45" fill="#fff"/><circle cx="1.50" cy="7.45" r=".45" fill="#fff"/><circle cx="1.50" cy="9.50" r=".45" fill="#fff"/><circle cx="3.75" cy="1.30" r=".45" fill="#fff"/><circle cx="3.75" cy="3.35" r=".45" fill="#fff"/><circle cx="3.75" cy="5.40" r=".45" fill="#fff"/><circle cx="3.75" cy="7.45" r=".45" fill="#fff"/><circle cx="3.75" cy="9.50" r=".45" fill="#fff"/><circle cx="6.00" cy="1.30" r=".45" fill="#fff"/><circle cx="6.00" cy="3.35" r=".45" fill="#fff"/><circle cx="6.00" cy="5.40" r=".45" fill="#fff"/><circle cx="6.00" cy="7.45" r=".45" fill="#fff"/><circle cx="6.00" cy="9.50" r=".45" fill="#fff"/><circle cx="8.25" cy="1.30" r=".45" fill="#fff"/><circle cx="8.25" cy="3.35" r=".45" fill="#fff"/><circle cx="8.25" cy="5.40" r=".45" fill="#fff"/><circle cx="8.25" cy="7.45" r=".45" fill="#fff"/><circle cx="8.25" cy="9.50" r=".45" fill="#fff"/><circle cx="10.50" cy="1.30" r=".45" fill="#fff"/><circle cx="10.50" cy="3.35" r=".45" fill="#fff"/><circle cx="10.50" cy="5.40" r=".45" fill="#fff"/><circle cx="10.50" cy="7.45" r=".45" fill="#fff"/><circle cx="10.50" cy="9.50" r=".45" fill="#fff"/></svg><span>EN</span></button><button type="button" data-l="ko"><svg class="flg" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#0047a0"/><path d="M10 10a5 5 0 0 1 10 0a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 0-5 0" fill="#cd2e3a" transform="rotate(33.7 15 10)"/><g transform="translate(6.5,4.6) rotate(-56.3)" fill="#000"><rect x="-2.6" y="-2.1" width="5.2" height="1"/><rect x="-2.6" y="-0.5" width="5.2" height="1"/><rect x="-2.6" y="1.1" width="5.2" height="1"/></g><g transform="translate(23.5,15.4) rotate(-56.3)" fill="#000"><rect x="-2.6" y="-2.1" width="2.2" height="1" /><rect x="0.4" y="-2.1" width="2.2" height="1"/><rect x="-2.6" y="-0.5" width="2.2" height="1" /><rect x="0.4" y="-0.5" width="2.2" height="1"/><rect x="-2.6" y="1.1" width="2.2" height="1" /><rect x="0.4" y="1.1" width="2.2" height="1"/></g><g transform="translate(23.5,4.6) rotate(56.3)" fill="#000"><rect x="-2.6" y="-2.1" width="2.2" height="1" /><rect x="0.4" y="-2.1" width="2.2" height="1"/><rect x="-2.6" y="-0.5" width="5.2" height="1"/><rect x="-2.6" y="1.1" width="2.2" height="1" /><rect x="0.4" y="1.1" width="2.2" height="1"/></g><g transform="translate(6.5,15.4) rotate(56.3)" fill="#000"><rect x="-2.6" y="-2.1" width="5.2" height="1"/><rect x="-2.6" y="-0.5" width="2.2" height="1" /><rect x="0.4" y="-0.5" width="2.2" height="1"/><rect x="-2.6" y="1.1" width="5.2" height="1"/></g></svg><span>한국어</span></button></span></div></header>
+<section class="hero"><img src="photos/fox/8203.jpg" alt=""><div class="tx"><div class="kick" id="kk"></div><h1 id="h1"></h1><p id="hp"></p></div></section>
+<main>
+<section class="sec"><h2 id="rT"></h2><p class="ld" id="rL"></p><div class="rooms" id="rooms"></div></section>
+<section class="sec"><h2 id="gT"></h2><p class="ld" id="gL"></p><div class="gal" id="gal"></div></section>
+<div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><p id="nt" style="margin:0"></p></div>
+</main>
+<footer><a href="index.html" id="ft"></a></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><img id="lbi" alt=""><button class="x" id="lx" aria-label="close">✕</button><button class="p" id="lp" aria-label="previous">‹</button><button class="n" id="ln" aria-label="next">›</button><div class="ct" id="lc"></div></div>
+<script>
+const G=[["5875", 1717, 2576], ["5874", 1717, 2576], ["5869", 1717, 2576], ["5867", 1717, 2576], ["5863", 1717, 2576], ["5866", 1717, 2576], ["5868", 1717, 2576], ["5872", 1717, 2576], ["5865", 1717, 2576], ["5819", 2576, 1717], ["5889", 2576, 1717], ["5890", 2576, 1717], ["5888", 2576, 1717], ["5894", 2576, 1717], ["5895", 2576, 1717], ["5893", 2576, 1717], ["5891", 2576, 1717], ["5892", 2576, 1717], ["5883", 2576, 1717], ["5884", 2576, 1717], ["5877", 1717, 2576], ["5879", 2576, 1717], ["5880", 2576, 1717], ["5881", 2576, 1717], ["5845", 2576, 1717], ["5854", 1717, 2576], ["5853", 2576, 1717], ["5851", 2576, 1717], ["5839", 1717, 2576], ["5825", 1717, 2576], ["8203", 2576, 1717], ["8209", 2576, 1717], ["5799", 2576, 1717], ["5806", 2576, 1717], ["5813", 2576, 1717], ["5814", 2576, 1717]];
+const T={
+zh:{kk:'札幌・西18丁目',h1:'狐狸相簿',hp:'這些北狐，是主人二十年前在北海道的秋雨裡親手拍下的。牠們是七間房裡八隻狐狸的原型，也是掛在每間房牆上那幅無框畫的主角。',bk:'← 回首頁',rT:'住在房間裡的八隻狐狸',rL:'每間房一隻，702 住著一對。點選可以回首頁看那間房。',gT:'更多相遇的瞬間',gL:'點照片可以放大，用左右鍵或滑動切換。',nt:'照片中都是北海道的野生北狐。在野外遇到請保持距離，不要餵食或觸摸：狐狸可能帶有寄生蟲（包蟲），餵食也會讓牠們失去野性。',ft:'One\'s Sapporo W18 · 回首頁',room:''},
+ja:{kk:'札幌・西18丁目',h1:'キツネ写真館',hp:'オーナーが20年前、秋雨の北海道で撮影したキタキツネたち。7部屋に暮らす8匹のモデルであり、各部屋に飾るキャンバスアートの主役です。',bk:'← トップへ',rT:'お部屋に住む8匹',rL:'1部屋に1匹、702には仲良しの2匹。タップするとそのお部屋へ。',gT:'出会いの瞬間',gL:'写真をタップで拡大、矢印キーやスワイプで切り替えられます。',nt:'写真はすべて北海道の野生のキタキツネです。見かけても近づかず、餌をあげたり触ったりしないでください。エキノコックスの心配があり、餌付けは野生を失わせます。',ft:'One\'s Sapporo W18 · トップへ',room:''},
+en:{kk:'Nishi 18-chome, Sapporo',h1:'Fox Gallery',hp:'Ezo red foxes our owner photographed in the autumn rain of Hokkaido twenty years ago. They are the eight foxes behind our seven suites — and the stars of the canvas print on each suite\'s wall.',bk:'← Home',rT:'The eight suite foxes',rL:'One fox per suite, and a pair in 702. Tap one to see its suite.',gT:'More moments',gL:'Tap a photo to enlarge; use the arrow keys or swipe to browse.',nt:'All photos show wild Ezo red foxes in Hokkaido. If you meet one, keep your distance and please don\'t feed or touch it — foxes can carry parasites (echinococcus), and feeding takes away their wildness.',ft:'One\'s Sapporo W18 · Home',room:'Suite '},ko:{kk:'삿포로 · 니시18초메',h1:'여우 사진관',hp:'이 북여우들은 주인이 20년 전 홋카이도의 가을비 속에서 직접 찍은 사진입니다. 일곱 객실에 사는 여덟 여우의 모델이자, 객실마다 걸린 캔버스 액자의 주인공입니다.',bk:'← 홈으로',rT:'객실에 사는 여덟 여우',rL:'객실마다 한 마리, 702에는 단짝 두 마리. 누르면 그 객실로 이동합니다.',gT:'더 많은 만남의 순간',gL:'사진을 누르면 크게 볼 수 있고, 방향키나 스와이프로 넘길 수 있습니다.',nt:'사진은 모두 홋카이도의 야생 북여우입니다. 만나더라도 거리를 두고 먹이를 주거나 만지지 마세요. 여우는 기생충(에키노코쿠스)을 옮길 수 있고, 먹이를 주면 야생성을 잃게 됩니다.',ft:'ONE’s SAPPORO · 홈으로',room:'객실 '}};
+const $=i=>document.getElementById(i);const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L=new URLSearchParams(location.search).get('l');if(!T[L])L='zh';
+function render(){const t=T[L];document.documentElement.lang=L=='zh'?'zh-Hant':L;
+ for(const k of ['kk','h1','hp','bk','rT','rL','gT','gL','nt','ft'])$(k).textContent=t[k];
+ document.title=t.h1+'｜One\'s Sapporo W18';
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L));
+ const F=W18.FOX,out=[];
+ for(const [id,f] of Object.entries(F)){const nm=f.n[L].split(/ & |與|と|와/);f.img.forEach((im,i)=>out.push(`<a class="rc" href="index.html?l=${L}#foxes"><div class="im"><img src="photos/${im}_s.jpg" alt="${E(f.n.en)}" loading="lazy"></div><small>${t.room}${id}</small><b>${E(f.img.length>1?(nm[i]||f.n[L]):f.n[L])}</b></a>`))}
+ $('rooms').innerHTML=out.join('');
+ $('bk').href=`index.html?l=${L}#foxes`;$('ft').href=`index.html?l=${L}`;}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;history.replaceState(null,'','?l='+L);render()});
+$('gal').innerHTML=G.map(([n,w,h],i)=>`<button type="button" data-i="${i}" aria-label="photo ${i+1}"><img src="photos/fox/${n}.jpg" width="${w}" height="${h}" alt="" loading="lazy"></button>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px'});
+document.querySelectorAll('.gal button').forEach(b=>io.observe(b));
+let cur=0;const lb=$('lb');
+function show(i){cur=(i+G.length)%G.length;$('lbi').src='photos/fox/'+G[cur][0]+'.jpg';$('lc').textContent=(cur+1)+' / '+G.length;
+ const nx=new Image();nx.src='photos/fox/'+G[(cur+1)%G.length][0]+'.jpg'}
+function open(i){show(i);lb.classList.add('on');document.body.style.overflow='hidden';$('lx').focus()}
+function close(){lb.classList.remove('on');document.body.style.overflow=''}
+$('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)});
+$('lx').onclick=close;$('lp').onclick=()=>show(cur-1);$('ln').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
+let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));sx=null});
+render();
+</script>
+<style>button[data-x] span{display:none}button[data-x][aria-pressed=true] span{display:inline}button[data-x] .flg{width:18px;height:12px;vertical-align:-1px}.lang button span{display:none}.lang button[aria-pressed=true] span{display:inline}.lang button .flg{margin-inline-end:0}.lang button[aria-pressed=true] .flg{margin-inline-end:5px}@media(max-width:700px){.lang button span,button[data-x] span{display:none!important}.lang button .flg{margin:0!important}}.brand{white-space:nowrap}html[lang="zh-Hant"] body,html[lang="zh-Hant"] button,html[lang="zh-Hant"] input,html[lang="zh-Hant"] select,html[lang="zh-Hant"] textarea{font-family:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif}html[lang="zh-Hant"]{--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}html[lang="zh-Hant"] h1,html[lang="zh-Hant"] h2,html[lang="zh-Hant"] h3,html[lang="zh-Hant"] .hf,html[lang="zh-Hant"] .brand{font-weight:200!important}html[lang="zh-Hant"] body{font-weight:300}html[lang="zh-Hant"] b,html[lang="zh-Hant"] strong,html[lang="zh-Hant"] .btn{font-weight:600}.brand{font-family:Georgia,"Times New Roman","Noto Serif TC",serif!important}</style>
+<script>/*x18*/(function(){var F={
+cn:['简体中文','<rect width="30" height="20" fill="#de2910"/><polygon points="5,2.2 5.94,4.9 8.8,4.96 6.52,6.7 7.35,9.44 5,7.8 2.65,9.44 3.48,6.7 1.2,4.96 4.06,4.9" fill="#ffde00"/><circle cx="10" cy="2" r=".8" fill="#ffde00"/><circle cx="12" cy="4" r=".8" fill="#ffde00"/><circle cx="12" cy="7" r=".8" fill="#ffde00"/><circle cx="10" cy="9" r=".8" fill="#ffde00"/>'],
+th:['ไทย','<rect width="30" height="20" fill="#a51931"/><rect y="3.33" width="30" height="13.34" fill="#f4f5f8"/><rect y="6.67" width="30" height="6.66" fill="#2d2a4a"/>'],
+vi:['Tiếng Việt','<rect width="30" height="20" fill="#da251d"/><polygon points="15,4 16.76,9.43 22.47,9.43 17.85,12.79 19.62,18.22 15,14.86 10.38,18.22 12.15,12.79 7.53,9.43 13.24,9.43" fill="#ffff00"/>'],
+tl:['Filipino','<rect width="30" height="10" fill="#0038a8"/><rect y="10" width="30" height="10" fill="#ce1126"/><polygon points="0,0 17.3,10 0,20" fill="#fff"/><circle cx="5.8" cy="10" r="2.4" fill="#fcd116"/>'],
+id:['Indonesia','<rect width="30" height="10" fill="#ce1126"/><rect y="10" width="30" height="10" fill="#fff"/>'],
+hi:['हिन्दी','<rect width="30" height="6.67" fill="#ff9933"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".6"/><circle cx="15" cy="10" r=".5" fill="#000080"/>']};
+var box=document.querySelector('.lang')||((document.querySelector('button[data-l]')||{}).parentNode);if(!box)return;var q=new URLSearchParams(location.search).get('l');
+function go(k){var u=new URL(location.href);if(k==='zh')u.searchParams.delete('l');else u.searchParams.set('l',k);location.href=u.toString()}
+Object.keys(F).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.x=k;b.title=F[k][0];b.setAttribute('aria-pressed','false');
+b.innerHTML='<svg class="flg" viewBox="0 0 30 20" aria-hidden="true">'+F[k][1]+'</svg><span>'+F[k][0]+'</span>';
+b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();go(k)},true);var zb=box.querySelector('button[data-l="zh"]');if(k==='cn'&&zb)zb.after(b);else box.appendChild(b)});
+box.querySelectorAll('button[data-l]').forEach(function(b){if(!b.title)b.title=(b.textContent||'').trim()});
+if(!F[q])return;
+window.W18X=q;var en=box.querySelector('button[data-l="'+(q==='cn'?'zh':'en')+'"]');if(en)en.click();
+document.documentElement.lang=q==='tl'?'fil':q==='cn'?'zh-Hans':q;
+try{var u=new URL(location.href);u.searchParams.set('l',q);history.replaceState(null,'',u.toString())}catch(e){}
+function mark(){box.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.x===q?'true':'false')})}mark();setTimeout(mark,300);
+box.querySelectorAll('button[data-l]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();go(b.dataset.l)},true)});
+var s=document.createElement('script');s.src='x18.js';document.body.appendChild(s);})();</script>
+</body>
+</html>
