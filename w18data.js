@@ -102,7 +102,7 @@ function saveThread(key,arr){try{localStorage.setItem('w18g_'+key,JSON.stringify
 // 後端（Google Apps Script）網址：部署 Code.gs 後把網址貼在這裡，官網留言與住客訊息就會即時寄 Email／推 LINE 給所有負責人。留空則只存在瀏覽器（示範）。
 const API='';
 // 空房（與房價）同步網址：部署 Code.gs 後填「網址?avail=1」。只同步資料，不會開放線上訂房。
-const AVAIL='';
+const AVAIL='/avail.json';
 // 線上付款做好之前保持 false：官網不會送出訂房。
 const BOOK=false;
 function send(p){if(!API)return Promise.resolve(false);return fetch(API,{method:'POST',body:new URLSearchParams(p)}).then(r=>r.json()).then(j=>!!j.ok).catch(()=>false)}

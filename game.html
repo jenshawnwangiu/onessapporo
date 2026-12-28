@@ -56,7 +56,7 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
 <h1 id="t1"></h1><p id="t2"></p>
 <div class="route" id="route"></div>
 <div class="how"><div><b>👆</b><span id="h1"></span></div><div><b>🍜</b><span id="h2"></span></div><div><b>⛄</b><span id="h3"></span></div></div>
-<button class="go" id="play"></button>
+<button class="go" id="play"></button><br><a class="sub" id="gz" href="guess.html"></a>
 </div></div>
 <div class="panel" id="end" hidden><div class="box">
 <h1 id="e1"></h1><p id="e2"></p>
@@ -78,7 +78,7 @@ const qs=new URLSearchParams(location.search);let L=qs.get('l')||'zh';const X=['
 const t=T[L];const $=id=>document.getElementById(id);
 ['t1','t2','h1','h2','h3'].forEach(k=>$(k).textContent=t[k]);$('play').textContent=t.play;$('again').textContent=t.again;$('book').textContent=t.book;$('tip').textContent=t.tip;
 $('route').innerHTML=t.st.map((s,i)=>(i?'<i>→</i>':'')+'<span>'+s+'</span>').join('');
-const lq=qs.get('l');if(lq&&lq!=='zh'){$('home').href='index.html?l='+lq;$('book').href='rooms.html?l='+lq}
+const lq=qs.get('l');$('gz').textContent={zh:'另一個遊戲：看照片，北海道猜猜看 →',cn:'另一个游戏：看照片，北海道猜猜看 →',ja:'もう一つのゲーム：写真で当てる 北海道どこでしょう →',en:'Another game: guess the place from a photo →',ko:'다른 게임: 사진 보고 홋카이도 맞히기 →'}[L];if(lq&&lq!=='zh'){$('gz').href='guess.html?l='+lq;$('home').href='index.html?l='+lq;$('book').href='rooms.html?l='+lq}
 document.documentElement.lang=X||({zh:'zh-Hant',cn:'zh-Hans'}[L]||L);
 let best=0;try{best=+localStorage.getItem('w18game_best')||0}catch(e){}
 // ---------- canvas ----------
