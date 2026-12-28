@@ -1,0 +1,53 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *' # check the Agoda calendars every 10 minutes
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Collect and check the site files
+        run: |
+          mkdir ../dist
+          rsync -a --exclude='.git' --exclude='.github' --exclude='README.md' ./ ../dist/
+          # the photos of guess.html are stored as one zip
+          mkdir -p ../dist/photos/guess
+          unzip -qo .github/scripts/guess-photos.zip -d ../dist/photos/guess
+          test "$(ls ../dist/photos/guess/*.jpg | wc -l)" -ge 53 || { echo "Missing game photos"; exit 1; }
+          for f in index rooms access contact faq guest brochure foxes game guess legal admin 404; do
+            test -s "../dist/$f.html" || { echo "Missing $f.html"; exit 1; }
+          done
+          for f in w18data.js x18.js avail.json _headers photos/logo.jpg; do
+            test -s "../dist/$f" || { echo "Missing $f"; exit 1; }
+          done
+          if grep -rlE 'icalendar\?key' ../dist --include='*.html' --include='*.js' --include='*.json'; then
+            echo "Private calendar link found, not deploying"; exit 1
+          fi
+      - name: Read the Agoda calendars
+        id: avail
+        run: node .github/scripts/avail.mjs ../dist/avail.json
+        env:
+          AGODA_ICAL: ${{ secrets.AGODA_ICAL }}
+      - name: Deploy
+        if: github.event_name != 'schedule' || steps.avail.outputs.changed == 'true'
+        run: npx --yes wrangler@4 pages deploy ../dist --project-name=onessapporo --branch=main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 76c71b1d8337fa1cd4b8d7abc3078766
