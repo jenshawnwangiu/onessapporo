@@ -101,7 +101,11 @@ function thread(key){try{return JSON.parse(localStorage.getItem('w18g_'+key)||'[
 function saveThread(key,arr){try{localStorage.setItem('w18g_'+key,JSON.stringify(arr.slice(-200)))}catch(e){}}
 // 後端（Google Apps Script）網址：部署 Code.gs 後把網址貼在這裡，官網留言與住客訊息就會即時寄 Email／推 LINE 給所有負責人。留空則只存在瀏覽器（示範）。
 const API='';
-function send(p){if(!API)return Promise.resolve(false);return fetch(API,{method:'POST',body:new URLSearchParams(p),mode:'no-cors'}).then(()=>true).catch(()=>false)}
+// 空房（與房價）同步網址：部署 Code.gs 後填「網址?avail=1」。只同步資料，不會開放線上訂房。
+const AVAIL='';
+// 線上付款做好之前保持 false：官網不會送出訂房。
+const BOOK=false;
+function send(p){if(!API)return Promise.resolve(false);return fetch(API,{method:'POST',body:new URLSearchParams(p)}).then(r=>r.json()).then(j=>!!j.ok).catch(()=>false)}
 // ===== 交通圖解（官網與摺頁共用）=====
 const ACC={
  zh:{ex:'1號出口・有電梯',t:'怎麼來',l:'下面是三條最常用的路線。地下鐵東西線「西18丁目」站下車，走 4 分鐘就到。',r:['從新千歲機場','從札幌站','從薄野'],tot:['約 1 小時','約 20–30 分','約 20 分'],
@@ -181,5 +185,5 @@ const ACC_CSS=`.acc h2{margin-bottom:8px}.acld{color:var(--mut);margin:0 0 18px;
 @media(prefers-reduced-motion:reduce){.acbar::after{animation:none}}`;
 if(typeof document!=='undefined'&&!document.getElementById('acccss')){const st=document.createElement('style');st.id='acccss';st.textContent=ACC_CSS;document.head.appendChild(st)}
 
-window.W18={accessHTML,API,send,FOX,PHONE,ROOMS,nm,BK,tpl,match,overrides,setOverride,thread,saveThread};
+window.W18={accessHTML,API,AVAIL,BOOK,send,FOX,PHONE,ROOMS,nm,BK,tpl,match,overrides,setOverride,thread,saveThread};
 })();
