@@ -22,7 +22,7 @@ h2{font:500 22px var(--serif);margin:56px 0 14px;padding-top:8px;border-top:1px 
 table{width:100%;border-collapse:collapse}
 th,td{text-align:left;vertical-align:top;padding:14px 10px;border-bottom:1px solid var(--line)}
 th{width:30%;font-weight:400;color:var(--mut)}
-td{white-space:pre-line}
+td{white-space:pre-line;overflow-wrap:anywhere}
 .tbd{color:#a85f00;background:#fff4e0;border-bottom:1px dashed #a85f00}
 .pol{list-style:none;padding:0;margin:0}
 .pol li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -30,8 +30,8 @@ td{white-space:pre-line}
 .note{color:var(--mut);font-size:14px;white-space:pre-line}
 footer{border-top:1px solid var(--line);padding:22px max(4vw,16px);color:var(--mut);font-size:14px}
 footer a{color:inherit}
-@media(max-width:600px){th,td{display:block;width:100%;padding:6px 0}th{padding-top:14px;border:0}}
-</style>
+@media(max-width:600px){table,tbody,tr{display:block;width:100%}th,td{display:block;width:100%;padding:6px 0;overflow-wrap:anywhere}th{padding-top:14px;border:0}}
+.lang{flex-wrap:wrap}html,body{overflow-x:clip}</style>
 </head>
 <body>
 <header><a href="index.html" id="home">北狐之宿 ONE’s SAPPORO</a>
@@ -72,7 +72,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-presse
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>r(b.dataset.l));
 {const ql=new URLSearchParams(location.search).get('l');r(D[ql]?ql:'ja')}
 </script>
-<style>button[data-x] span{display:none}button[data-x][aria-pressed=true] span{display:inline}button[data-x] .flg{width:18px;height:12px;vertical-align:-1px}.lang button span{display:none}.lang button[aria-pressed=true] span{display:inline}.lang button .flg{margin-inline-end:0}.lang button[aria-pressed=true] .flg{margin-inline-end:5px}@media(max-width:700px){.lang button span,button[data-x] span{display:none!important}.lang button .flg{margin:0!important}}.brand{white-space:nowrap}html[lang="zh-Hant"] body,html[lang="zh-Hant"] button,html[lang="zh-Hant"] input,html[lang="zh-Hant"] select,html[lang="zh-Hant"] textarea{font-family:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif}html[lang="zh-Hant"]{--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}html[lang="zh-Hant"] h1,html[lang="zh-Hant"] h2,html[lang="zh-Hant"] h3,html[lang="zh-Hant"] .hf,html[lang="zh-Hant"] .brand{font-weight:200!important}html[lang="zh-Hant"] body{font-weight:300}html[lang="zh-Hant"] b,html[lang="zh-Hant"] strong,html[lang="zh-Hant"] .btn{font-weight:600}.brand{font-family:Georgia,"Times New Roman","Noto Serif TC",serif!important}</style>
+<style>button[data-x] span{display:none}button[data-x][aria-pressed=true] span{display:inline}button[data-x] .flg{width:18px;height:12px;vertical-align:-1px}.lang button span{display:none}.lang button[aria-pressed=true] span{display:inline}.lang button .flg{margin-inline-end:0}.lang button[aria-pressed=true] .flg{margin-inline-end:5px}@media(max-width:700px){.lang button span,button[data-x] span{display:none!important}.lang button .flg{margin:0!important}}.brand{white-space:nowrap}html[lang="zh-Hant"] body,html[lang="zh-Hant"] button,html[lang="zh-Hant"] input,html[lang="zh-Hant"] select,html[lang="zh-Hant"] textarea{font-family:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif}html[lang="zh-Hant"]{--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}html[lang="zh-Hant"] h1,html[lang="zh-Hant"] h2,html[lang="zh-Hant"] h3{font-weight:500!important}html[lang="zh-Hant"] .hf,html[lang="zh-Hant"] .brand{font-weight:500!important}html[lang="zh-Hant"] body{font-weight:400}html[lang="zh-Hant"] b,html[lang="zh-Hant"] strong,html[lang="zh-Hant"] .btn{font-weight:600}.brand{font-family:Georgia,"Times New Roman","Noto Serif TC",serif!important}</style>
 <script>/*x18*/(function(){var F={
 cn:['简体中文','<rect width="30" height="20" fill="#de2910"/><polygon points="5,2.2 5.94,4.9 8.8,4.96 6.52,6.7 7.35,9.44 5,7.8 2.65,9.44 3.48,6.7 1.2,4.96 4.06,4.9" fill="#ffde00"/><circle cx="10" cy="2" r=".8" fill="#ffde00"/><circle cx="12" cy="4" r=".8" fill="#ffde00"/><circle cx="12" cy="7" r=".8" fill="#ffde00"/><circle cx="10" cy="9" r=".8" fill="#ffde00"/>'],
 th:['ไทย','<rect width="30" height="20" fill="#a51931"/><rect y="3.33" width="30" height="13.34" fill="#f4f5f8"/><rect y="6.67" width="30" height="6.66" fill="#2d2a4a"/>'],
