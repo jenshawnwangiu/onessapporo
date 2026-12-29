@@ -68,7 +68,6 @@ button{cursor:pointer;min-height:44px;border-radius:2px;border:0;padding:0 16px;
 @media(max-width:700px){.lang button span{display:none}.lang .flg{margin:0}}.accsec{padding:clamp(48px,7vw,96px) max(5vw,16px)}.accsec .in{max-width:980px;margin:0 auto}.accsec h2{font-size:clamp(26px,3.2vw,40px)}
 </style>
 <script src="w18data.js"></script>
-<style>.show.one img{opacity:1!important;filter:none!important;animation:kb2 22s ease-in-out infinite alternate!important;object-position:50% 45%;mix-blend-mode:multiply}.show.one{background:transparent}.show.one .prog{display:none}@keyframes kb2{from{transform:scale(1.02)}to{transform:scale(1.08) translateX(-1.5%)}}@media(prefers-reduced-motion:reduce){.show.one img{animation:none}}</style>
 </head>
 <body data-pg="rooms">
 
@@ -196,8 +195,8 @@ button{cursor:pointer;min-height:44px;border-radius:2px;border:0;padding:0 16px;
 <p class="rise d2" id="hS"></p><p class="lic rise d2" id="hLic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 12.2l2.4 2.4 4.8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="hLicT"></span></p>
 <span class="scr" aria-hidden="true"></span>
 </div>
-<div class="show one" id="show">
-<img class="on" src="photos/hero_sketch.jpg" alt="Pencil sketch of an Ezo red fox yawning" fetchpriority="high">
+<div class="show" id="show">
+<img class="on" loading="lazy" src="photos/hero_1.jpg" alt="Ezo red fox Kohaku"><img data-src="photos/hero_2.jpg" alt="Ezo red fox"><img data-src="photos/hero_3.jpg" alt="Ezo red fox"><img data-src="photos/hero_4.jpg" alt="Ezo red fox Hayate">
 <div class="prog" id="prog"></div>
 </div>
 </section>
@@ -832,7 +831,7 @@ const sh=document.getElementById('show'),im=[...sh.querySelectorAll('img')],pg=d
 pg.innerHTML=im.map((_,i)=>`<button type="button" aria-label="photo ${i+1}"${i?'':' class="on"'}><i></i></button>`).join('');
 const bs=[...pg.children];const ld=()=>im.forEach(i=>{if(i.dataset.src){i.src=i.dataset.src;delete i.dataset.src}});if(!document.body.dataset.pg){if(document.readyState==='complete')ld();else addEventListener('load',ld)}
 function go(n){const pv=im[k];pv.classList.add('out');setTimeout(()=>pv.classList.remove('out'),2600);im[k].classList.remove('on');bs[k].classList.remove('on');k=(n+im.length)%im.length;void im[k].offsetWidth;im[k].classList.add('on');bs[k].classList.add('on');clearTimeout(tm);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tm=setTimeout(()=>go(k+1),7000)}
-bs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));if(im.length>1)go(0);
+bs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));go(0);
 const top=document.getElementById('top');const onS=()=>top.classList.toggle('solid',scrollY>innerHeight*.6||innerWidth<=860&&scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
 const P=['fox_202_s','503_002','fox_502_s','601_003','fox_203_s','502_002','fox_702b_s','702_001','fox_601_s','201_004','fox_503_s','203_001'];
 document.getElementById('track').innerHTML=P.concat(P).map(p=>`<img loading="lazy" decoding="async" src="photos/${p}.jpg" alt="" loading="lazy">`).join('');
