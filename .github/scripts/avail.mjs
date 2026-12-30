@@ -31,7 +31,7 @@ async function get(url) {
 let live = null;
 try { live = JSON.parse(await get(`${LIVE}?t=${Date.now()}`)); } catch { /* not published yet */ }
 const repo = JSON.parse(await readFile(OUT, 'utf8'));
-const old = live && live.booked ? live : repo;
+const old = live && live.booked && live.at >= repo.at ? live : repo; // the newer copy is the last known state
 let links = {};
 try { links = JSON.parse(process.env.AGODA_ICAL || '{}'); } catch { console.log('::error::AGODA_ICAL is not valid JSON'); }
 
