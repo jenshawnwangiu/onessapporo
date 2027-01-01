@@ -588,6 +588,30 @@ document.addEventListener('click',e=>{if(e.target.closest('.lang button'))setTim
 <div class="feed" id="feed" aria-live="polite"></div>
 </div>
 </div></section>
+<section class="mgmt" id="mgmt"><div class="wrap"><h2 id="mgT"></h2><p class="small" id="mgL"></p><dl id="mgD"></dl></div></section>
+<style>.mgmt .jp{font-family:"Hiragino Sans","Yu Gothic","YuGothic","Meiryo",sans-serif}html[lang^="zh"] .mgmt .jp{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500}.mgmt{scroll-margin-top:40px;padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}.mgmt h2{font-size:clamp(24px,2.8vw,34px);letter-spacing:.05em}.mgmt dl{margin:24px 0 0;border-top:1px solid var(--line)}.mgmt dl>div{display:grid;grid-template-columns:minmax(8em,14em) minmax(0,1fr);gap:6px 24px;padding:14px 0;border-bottom:1px solid var(--line)}.mgmt dt{color:var(--mut);font-size:15px}.mgmt dd{margin:0;overflow-wrap:anywhere}.mgmt dd a{color:var(--em)}.mgmt ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 20px}.mgmt ul b{display:inline-block;width:3em;font-weight:500}@media(max-width:600px){.mgmt dl>div{grid-template-columns:1fr}}</style>
+<script>/*mgmt*/(function(){
+var R=[['201','M010059949'],['202','M010059950'],['203','M010059952'],['502','M010059953'],['503','M010059954'],['601','M010059955'],['702','M010059956']];
+var JA='〒060-0061 北海道札幌市中央区南1条西5丁目7番地 愛生館ビル2F',JP='〒060-0001 北海道札幌市中央区北1条西19丁目1-17',EA='Aiseikan Bldg. 2F, Minami 1-jo Nishi 5-chome 7, Chuo-ku, Sapporo 060-0061, Japan',EP='Kita 1-jo Nishi 19-chome 1-17, Chuo-ku, Sapporo 060-0001, Japan';
+// t title, l lead, k labels, h phone hours, m message-board note for the languages that x18.js adds
+var M={
+zh:{t:'管理團隊與登記資訊',l:'本民宿依日本《住宅宿泊事業法》申報，由登錄的管理公司負責營運與住客聯絡。',k:['民宿業主','管理公司','管理業者登錄號碼','管理公司地址','電話','Email','民宿地址','各房届出番號'],h:'9:00–21:00，緊急情況 24 小時'},
+ja:{t:'管理チーム・届出情報',l:'当施設は住宅宿泊事業法に基づく届出済みの民泊です。登録を受けた管理会社が運営とお客様対応を行っています。',k:['住宅宿泊事業者','住宅宿泊管理業者','管理業者登録番号','管理会社所在地','電話番号','メール','施設所在地','届出番号（部屋別）'],h:'受付 9:00〜21:00、緊急時は24時間'},
+en:{t:'Management and registration',l:'This property is registered under Japan’s Private Lodging Business Act. A licensed management company runs it and looks after guests.',k:['Owner','Management company','Management licence','Management office','Phone','Email','Property address','Registration number by room'],h:'9:00–21:00, 24 hours for emergencies'},
+ko:{t:'관리팀 및 신고 정보',l:'본 숙소는 일본 주택숙박사업법에 따라 신고되었으며, 등록된 관리 회사가 운영과 고객 응대를 맡고 있습니다.',k:['숙박 사업자','관리 회사','관리업자 등록번호','관리 회사 주소','전화','이메일','숙소 주소','객실별 신고번호'],h:'9:00–21:00, 긴급 시 24시간'},
+th:{t:'ทีมผู้ดูแลและข้อมูลการจดทะเบียน',l:'ที่พักนี้จดทะเบียนตามกฎหมายธุรกิจที่พักส่วนบุคคลของญี่ปุ่น มีบริษัทจัดการที่ได้รับอนุญาตเป็นผู้ดูแลที่พักและผู้เข้าพัก',k:['เจ้าของ','บริษัทจัดการ','เลขทะเบียนบริษัทจัดการ','ที่อยู่บริษัทจัดการ','โทรศัพท์','อีเมล','ที่อยู่ที่พัก','เลขทะเบียนแต่ละห้อง'],h:'9:00–21:00 กรณีฉุกเฉินตลอด 24 ชั่วโมง',m:'สอบถามได้ทุกเรื่อง เขียนภาษาใดก็ได้ ทีมงานจะตอบกลับทางอีเมลของคุณโดยเร็วที่สุด หากเร่งด่วนกรุณาโทร'},
+vi:{t:'Đội ngũ quản lý và thông tin đăng ký',l:'Chỗ nghỉ này đã đăng ký theo Luật Kinh doanh lưu trú nhà ở của Nhật Bản, do công ty quản lý được cấp phép vận hành và hỗ trợ khách.',k:['Chủ sở hữu','Công ty quản lý','Số đăng ký quản lý','Địa chỉ công ty quản lý','Điện thoại','Email','Địa chỉ chỗ nghỉ','Số đăng ký từng phòng'],h:'9:00–21:00, khẩn cấp 24 giờ',m:'Bạn có thể hỏi bất cứ điều gì, bằng bất kỳ ngôn ngữ nào. Chúng tôi sẽ trả lời qua email của bạn sớm nhất có thể. Nếu khẩn cấp, vui lòng gọi điện.'},
+tl:{t:'Pamamahala at rehistro',l:'Nakarehistro ang tuluyang ito sa ilalim ng Private Lodging Business Act ng Japan. Isang lisensyadong kumpanya ang namamahala at tumutulong sa mga bisita.',k:['May-ari','Kumpanyang namamahala','Numero ng lisensya','Opisina ng pamamahala','Telepono','Email','Address ng tuluyan','Numero ng rehistro bawat kuwarto'],h:'9:00–21:00, 24 oras kapag emergency',m:'Magtanong ng kahit ano, sa kahit anong wika. Sasagot kami sa email mo sa lalong madaling panahon. Kung apurahan, tumawag po.'},
+id:{t:'Tim pengelola dan informasi registrasi',l:'Penginapan ini terdaftar menurut Undang-Undang Usaha Penginapan Pribadi Jepang dan dikelola oleh perusahaan berlisensi yang juga melayani tamu.',k:['Pemilik','Perusahaan pengelola','Nomor izin pengelola','Kantor pengelola','Telepon','Email','Alamat penginapan','Nomor registrasi per kamar'],h:'9:00–21:00, darurat 24 jam',m:'Silakan bertanya apa saja, dalam bahasa apa pun. Kami akan membalas ke email Anda secepatnya. Jika mendesak, silakan telepon.'},
+hi:{t:'प्रबंधन टीम और पंजीकरण जानकारी',l:'यह आवास जापान के निजी आवास व्यवसाय कानून के तहत पंजीकृत है। एक लाइसेंस प्राप्त प्रबंधन कंपनी इसे चलाती है और मेहमानों की सहायता करती है।',k:['मालिक','प्रबंधन कंपनी','प्रबंधन लाइसेंस संख्या','प्रबंधन कार्यालय','फ़ोन','ईमेल','आवास का पता','हर कमरे की पंजीकरण संख्या'],h:'9:00–21:00, आपातकाल में 24 घंटे',m:'कुछ भी पूछें, किसी भी भाषा में। हमारी टीम जल्द से जल्द आपके ईमेल पर जवाब देगी। ज़रूरी हो तो कृपया फ़ोन करें।'}};
+function $(i){return document.getElementById(i)}
+function j(s){return '<span lang="ja" class="jp" translate="no">'+s+'</span>'}function r(){var X=window.W18X,l=X&&X!=='cn'?X:(window.W18L||'zh'),d=M[l]||M.en,cj=l==='zh'||l==='ja';
+$('mgT').textContent=d.t;$('mgL').textContent=d.l;if(d.m)$('mS').textContent=d.m;
+var v=[l==='zh'?'日本王樣合同會社':cj?j('日本王様合同会社'):'Japan Wang\'s Corporation ('+j('日本王様合同会社')+')',cj?j('株式会社トライ'):'Try Co., Ltd. ('+j('株式会社トライ')+')',cj?j('国土交通大臣(02)第F00637号'):'Minister of Land, Infrastructure, Transport and Tourism (02) No. F00637',cj?j(JA):EA,
+'<a href="tel:+818060616347">'+(cj||l==='ko'?'080-6061-6347':'+81 80-6061-6347')+'</a> ('+d.h+')','<a href="mailto:tryerr.staff+ones@gmail.com">tryerr.staff+ones@gmail.com</a>',cj?j(JP):EP,
+'<ul>'+R.map(function(a){return '<li><b>'+a[0]+'</b> '+a[1]+'</li>'}).join('')+'</ul>'];
+$('mgD').innerHTML=d.k.map(function(n,i){return '<div><dt>'+n+'</dt><dd>'+v[i]+'</dd></div>'}).join('')}
+r();setTimeout(r,50);document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(r,0)})});addEventListener('load',function(){setTimeout(r,300)})})();</script>
 <style>
 .gst{background:var(--night);color:#ecebe8;padding:clamp(56px,8vw,110px) max(5vw,16px)}
 .gst .in{max-width:1240px;margin:0 auto}
@@ -768,7 +792,7 @@ function lang(l){L=l;window.W18L=l;const t=T[l];document.documentElement.lang=l=
  $('steps').innerHTML=t.steps.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');for(const k of['mT','mS','lmn','lmb','lmm','lmx','vq','vp','msend','mE','fdT'])$(k).textContent=t[k];$('admL').textContent=t.adm;$('navC').textContent=t.mT;window.gRender&&gRender();renderFeed();
  renderList();renderDet()}
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)lang(b.dataset.l)});
-$('sf').addEventListener('submit',e=>{e.preventDefault();renderList();renderDet()});
+$('sf').addEventListener('submit',e=>{e.preventDefault();renderList();renderDet();const s=document.querySelector('section.res');if(s){s.style.scrollMarginTop='72px';s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}});
 for(const id of['ci','co','gs','fAvail','fFam','sort'])$(id).addEventListener('change',()=>{renderList();renderDet()});
 $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;cur=ROOMS.find(r=>r.id==b.dataset.r);CM=null;PK=null;renderDet();$('det').scrollIntoView({behavior:'smooth'})});
 const LIVE={zh:['已收到您的訂房','訂單編號：','我們會用 Email 寄付款連結與住客專區密碼給您；付款完成即確認。','這段日期剛剛被訂走了，請選擇其他日期。','連線失敗，請稍後再試或在留言板聯絡我們。'],ja:['ご予約を受け付けました','予約番号：','お支払いリンクと住客専用ページのパスワードをメールでお送りします。お支払い完了で確定です。','この日程は先ほど埋まりました。別の日程をお選びください。','接続できませんでした。時間をおいて再度お試しいただくか、掲示板でご連絡ください。'],en:['Booking received','Booking number: ','We will email you a payment link and your guest-area password; the booking is confirmed once paid.','Those dates were just booked. Please choose other dates.','Could not connect. Please try again later or contact us on the message board.'],ko:['예약이 접수되었습니다','예약 번호: ','결제 링크와 투숙객 전용 페이지 비밀번호를 이메일로 보내 드립니다. 결제가 완료되면 예약이 확정됩니다.','방금 이 날짜가 예약되었습니다. 다른 날짜를 선택해 주세요.','연결에 실패했습니다. 잠시 후 다시 시도하시거나 게시판으로 문의해 주세요.']};
@@ -958,11 +982,11 @@ let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(scan,60)}).observe(
 }</script>
 <script>/*order*/(function(){var q=function(x){return document.querySelector(x)},f=q('footer.foot');
 var pg=document.body.dataset.pg||'home';
-var all=['.sbar','#demo','section.intro','#rooms','section.res','#det','#foxes','.strip','#area','#access','#flow','#faq','#contact','#guest','#more'];
+var all=['.sbar','#demo','section.intro','#rooms','section.res','#det','#foxes','.strip','#area','#access','#flow','#faq','#contact','#mgmt','#guest','#more'];
 all.forEach(function(x){var n=q(x);if(n)f.parentNode.insertBefore(n,f)});
 var h=q('section.how');if(h)h.style.display='none';
 var show={home:['.sbar','#demo','section.intro','#rooms','section.res','#det','#foxes','.strip','#area','#more'],
-rooms:['.sbar','#demo','#rooms','section.res','#det','#flow'],access:['#area','#access'],faq:['#faq'],contact:['#contact'],guest:['#guest']}[pg]||[];
+rooms:['.sbar','#demo','#rooms','section.res','#det','#flow'],access:['#area','#access'],faq:['#faq'],contact:['#contact','#mgmt'],guest:['#guest']}[pg]||[];
 all.forEach(function(x){var n=q(x);if(n&&show.indexOf(x)<0)n.style.display='none'});if(pg!=='home'){q('section.hero').style.display='none';
 document.body.classList.add('sub');var tp=q('#top');tp.classList.add('solid');addEventListener('scroll',function(){tp.classList.add('solid')},{passive:true});}
 var map={nav1:'rooms.html',navX:'index.html#foxes',nav2:'access.html',navF:'faq.html',navC:'contact.html',navG:'guest.html'};
