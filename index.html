@@ -720,7 +720,8 @@ function nights(){const a=$('ci').value,b=$('co').value;if(!a||!b||b<=a)return n
 const free=(r,ns)=>ns.every(d=>iso(d)>=CMIN&&ota(r,d)>0&&!(BK[r.id]||[]).some(([a,b])=>iso(d)>=a&&iso(d)<b));
 function quote(r,ns){const o=ns.reduce((s,d)=>s+ota(r,d),0),rm=ns.reduce((s,d)=>s+dir(ota(r,d)),0);return{o:o+r.cl,rm,x:rm+r.cl}}
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function agUrl(r){return `https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1844104&hid=${r.pid}&checkin=${$('ci').value}&checkout=${$('co').value}&adults=${$('gs').value}`}
+function bld(r){return W18.ROOMS.find(x=>x.id===r.id).b}
+function agUrl(r){const a=$('ci').value,b=$('co').value,n=a&&b?Math.round((P(b)-P(a))/864e5):0,lc={zh:'zh-tw/',cn:'zh-cn/',ja:'ja-jp/',ko:'ko-kr/',th:'th-th/',vi:'vi-vn/',id:'id-id/'}[window.W18X||L]||'';return `https://www.agoda.com/${lc}${/^Daiko/.test(bld(r))?'daiko-bl':'mondomio403-sapporo-odori-2km-4min-wlk-from-stn'}/hotel/sapporo-jp.html?cid=1844104${n>0?`&checkIn=${a}&los=${n}`:''}&adults=${$('gs').value}&rooms=1`}
 function renderList(){const t=T[L],ns=nights(),g=+$('gs').value;
  if(!ns){$('rT').textContent=t.bad;$('list').innerHTML='';return}
  let rs=ROOMS.filter(r=>r.g>=g&&(!$('fFam').checked||r.g>=3)).map(r=>({r,ok:free(r,ns),q:quote(r,ns)}));
@@ -736,7 +737,7 @@ function renderDet(){const t=T[L];if(!cur){$('det').hidden=true;return}const r=c
  if(!ns||!free(r,ns)){$('bSum').innerHTML=`<p class="full">${ns?t.full:t.bad}</p>`;$('bf').hidden=true}else{const q=quote(r,ns);$('bf').hidden=false;
  $('bSum').innerHTML=`<p style="margin:0">${$('ci').value} → ${$('co').value}（${ns.length} ${t.n}）・${$('gs').value} ${t.ppl}</p><div class="nights">${ns.map(d=>`<div class="line"><span>${iso(d).slice(5)}</span><span>${yen(dir(ota(r,d)))}</span></div>`).join('')}</div><div class="line"><span>${t.rm}</span><span>${yen(q.rm)}</span></div><div class="line"><span>${t.clean}</span><span>${yen(r.cl)}</span></div><div class="line tot"><span>${t.tot}</span><span>${yen(q.x)}</span></div>`}
  $('payM').innerHTML=['VISA','Mastercard','JCB','AMEX','Apple Pay','Google Pay','Alipay','WeChat Pay'].map(x=>`<span>${x}</span>`).join('');
- $('payN').textContent=t.payN;$('ag').innerHTML=`${t.ag} <a href="${agUrl(r)}">${t.agL}</a>`}
+ $('payN').textContent=t.payN;$('ag').innerHTML=`${t.ag} <a href="${agUrl(r)}" target="_blank" rel="noopener">${t.agL}</a> <span translate="no">(${bld(r)})</span>`}
 
 const CALT={zh:{wd:'日一二三四五六',hint:['點選入住日','再點選退房日'],k:['可訂','已滿','已選'],m:(y,m)=>`${y} 年 ${m} 月`},ja:{wd:'日月火水木金土',hint:['チェックイン日を選択','チェックアウト日を選択'],k:['空室','満室','選択中'],m:(y,m)=>`${y}年${m}月`},en:{wd:'SMTWTFS',hint:['Pick your check-in date','Now pick your check-out date'],k:['Available','Booked','Selected'],m:(y,m)=>new Date(y,m-1,1).toLocaleDateString('en',{month:'long',year:'numeric'})},ko:{wd:'일월화수목금토',hint:['체크인 날짜를 선택하세요','체크아웃 날짜를 선택하세요'],k:['예약 가능','예약 마감','선택'],m:(y,m)=>`${y}년 ${m}월`}};
 let CM=null,PK=null;const CMIN=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo'}).format(new Date()),CMAX='2027-08-31';
@@ -792,8 +793,10 @@ $('bf').addEventListener('submit',async e=>{e.preventDefault();const lv=LIVE[L]|
 async function liveAvail(){const u=W18.AVAIL||(W18.API?W18.API+'?avail=1':'');if(!u)return;try{const r=await fetch(u).then(x=>x.json());if(!r||!r.booked)return;
  for(const k in r.booked)if(Array.isArray(r.booked[k]))BK[k]=r.booked[k];
  for(const k in r.rates||{})LR[k]=r.rates[k];
- renderList();renderDet();const d=$('demo');if(d&&W18.BOOK)d.hidden=true}catch(e){}}
-liveAvail();setInterval(liveAvail,10*60*1000);
+ renderList();renderDet();if(r.at)AT=r.at;stamp();const d=$('demo');if(d&&W18.BOOK)d.hidden=true}catch(e){}}
+var AT='';function stamp(){const d=$('demo');if(!d||!AT)return;const t=d.textContent;if(window.W18X&&W18X!=='cn'&&/^Availability/.test(t))return;const j=new Date(Date.parse(AT)+324e5).toISOString(),n=t.replace(/\d{4}-\d\d-\d\d(?: \d\d:\d\d JST)?/,j.slice(0,10)+' '+j.slice(11,16)+' JST');if(n!==t)d.textContent=n}
+if($('demo'))new MutationObserver(stamp).observe($('demo'),{childList:true,characterData:true,subtree:true});
+liveAvail();setInterval(liveAvail,5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)liveAvail()});
 $('xC').addEventListener('click',()=>$('dlg').close());
 let MY=[];try{MY=JSON.parse(localStorage.getItem('w18posts')||'[]')}catch(e){}
 const saveMy=()=>{try{localStorage.setItem('w18posts',JSON.stringify(MY.slice(-30)))}catch(e){}};
