@@ -986,7 +986,7 @@ function sz(){var ow=W,oh=H;W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.hei
 var S=[0,1,2].map(function(kind){var o=new Path2D(),br=kind===0?[[.45,.25],[.72,.18]]:kind===1?[[.35,.3],[.6,.26],[.82,.15]]:[[.55,.34]];
  for(var k=0;k<6;k++){var co=Math.cos(k*PI/3),si=Math.sin(k*PI/3);(function(){function q(f,u,v){o[f](u*co-v*si,u*si+v*co)}q('moveTo',0,0);q('lineTo',1,0);br.forEach(function(b){[1,-1].forEach(function(d){q('moveTo',b[0],0);q('lineTo',b[0]+b[1]*.8,d*b[1])})})})()}
  return o});
-function t(now){if(c.clientWidth!==W||c.clientHeight!==H)sz();var d=last?Math.min(3,(now-last)/16.67):1;last=now;x.clearRect(0,0,W,H);
+function t(now){if(c.clientWidth!==W||c.clientHeight!==H)sz();var d=(last?Math.min(3,(now-last)/16.67):1)*.5;last=now;x.clearRect(0,0,W,H);
  F.forEach(function(s){if(!rm){s.y+=s.v*(.5+s.z/40)*d;s.p+=.012*d;s.x+=Math.sin(s.p)*.6*d;s.a+=s.va*d;if(s.y>H+40){s.y=-40;s.x=rnd(0,W)}}
   x.save();x.translate(s.x,s.y);x.rotate(s.a);x.globalAlpha=.75+s.z/160;x.scale(s.z*.44,s.z*.44);x.lineCap='round';x.strokeStyle='#6f9fd2';x.lineWidth=Math.max(.85,s.z*.036)/(s.z*.44);x.stroke(S[s.k]);x.restore()});
  if(!rm)requestAnimationFrame(t)}
