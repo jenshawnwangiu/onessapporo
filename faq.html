@@ -68,7 +68,7 @@ button{cursor:pointer;min-height:44px;border-radius:2px;border:0;padding:0 16px;
 @media(max-width:700px){.lang button span{display:none}.lang .flg{margin:0}}.accsec{padding:clamp(48px,7vw,96px) max(5vw,16px)}.accsec .in{max-width:980px;margin:0 auto}.accsec h2{font-size:clamp(26px,3.2vw,40px)}
 </style>
 <script src="w18data.js"></script>
-</head>
+<style>img[src*="fox_203b"]{object-position:60% 50%}</style></head>
 <body data-pg="faq">
 
 <style>
@@ -736,7 +736,7 @@ function renderDet(){const t=T[L];if(!cur){$('det').hidden=true;return}const r=c
  const lines=BASE[L].slice();lines[1]=BED[r.id][L];
  $('desc').innerHTML=`<div class="foxd">${W18.FOX[r.id].img.map(i=>`<img loading="lazy" decoding="async" src="photos/${i}_s.jpg" alt="">`).join('')}<p><b>${esc(W18.FOX[r.id].n[L])}</b>${esc(W18.FOX[r.id].l[L])}</p></div><p>${esc(lines[0])}</p><ul>${lines.slice(1,6).map(x=>`<li>${esc(x.replace(/^[・-]\s*/,''))}</li>`).join('')}</ul><p class="small">${esc(lines[6])}</p>`;
  if(!ns||!free(r,ns)){$('bSum').innerHTML=`<p class="full">${ns?t.full:t.bad}</p>`;$('bf').hidden=true}else{const q=quote(r,ns);$('bf').hidden=false;
- $('bSum').innerHTML=`<p style="margin:0">${$('ci').value} → ${$('co').value}（${ns.length} ${t.n}）・${$('gs').value} ${t.ppl}</p><div class="nights">${ns.map(d=>`<div class="line"><span>${iso(d).slice(5)}</span><span>${yen(dir(ota(r,d)))}</span></div>`).join('')}</div><div class="line"><span>${t.rm}</span><span>${yen(q.rm)}</span></div><div class="line"><span>${t.clean}</span><span>${yen(r.cl)}</span></div><div class="line tot"><span>${t.tot}</span><span>${yen(q.x)}</span></div>`}
+ $('bSum').innerHTML=`<p style="margin:0">${$('ci').value.replace(/-/g,'/')} → ${$('co').value.replace(/-/g,'/')}（${ns.length} ${t.n}）・${$('gs').value} ${t.ppl}</p><div class="nights">${ns.map(d=>`<div class="line"><span>${iso(d).replace(/-/g,'/')}</span><span>${yen(dir(ota(r,d)))}</span></div>`).join('')}</div><div class="line"><span>${t.rm}</span><span>${yen(q.rm)}</span></div><div class="line"><span>${t.clean}</span><span>${yen(r.cl)}</span></div><div class="line tot"><span>${t.tot}</span><span>${yen(q.x)}</span></div>`}
  $('payM').innerHTML=['VISA','Mastercard','JCB','AMEX','Apple Pay','Google Pay','Alipay','WeChat Pay'].map(x=>`<span>${x}</span>`).join('');
  $('payN').textContent=t.payN;$('ag').innerHTML=`${t.ag} <a href="${agUrl(r)}" target="_blank" rel="noopener">${t.agL}</a> <span translate="no">(${bld(r)})</span>`}
 
@@ -768,7 +768,7 @@ function lang(l){L=l;window.W18L=l;const t=T[l];document.documentElement.lang=l=
  $('steps').innerHTML=t.steps.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');for(const k of['mT','mS','lmn','lmb','lmm','lmx','vq','vp','msend','mE','fdT'])$(k).textContent=t[k];$('admL').textContent=t.adm;$('navC').textContent=t.mT;window.gRender&&gRender();renderFeed();
  renderList();renderDet()}
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)lang(b.dataset.l)});
-$('sf').addEventListener('submit',e=>{e.preventDefault();renderList();renderDet()});
+$('sf').addEventListener('submit',e=>{e.preventDefault();renderList();renderDet();const s=document.querySelector('section.res');if(s){s.style.scrollMarginTop='72px';s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}});
 for(const id of['ci','co','gs','fAvail','fFam','sort'])$(id).addEventListener('change',()=>{renderList();renderDet()});
 $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;cur=ROOMS.find(r=>r.id==b.dataset.r);CM=null;PK=null;renderDet();$('det').scrollIntoView({behavior:'smooth'})});
 const LIVE={zh:['已收到您的訂房','訂單編號：','我們會用 Email 寄付款連結與住客專區密碼給您；付款完成即確認。','這段日期剛剛被訂走了，請選擇其他日期。','連線失敗，請稍後再試或在留言板聯絡我們。'],ja:['ご予約を受け付けました','予約番号：','お支払いリンクと住客専用ページのパスワードをメールでお送りします。お支払い完了で確定です。','この日程は先ほど埋まりました。別の日程をお選びください。','接続できませんでした。時間をおいて再度お試しいただくか、掲示板でご連絡ください。'],en:['Booking received','Booking number: ','We will email you a payment link and your guest-area password; the booking is confirmed once paid.','Those dates were just booked. Please choose other dates.','Could not connect. Please try again later or contact us on the message board.'],ko:['예약이 접수되었습니다','예약 번호: ','결제 링크와 투숙객 전용 페이지 비밀번호를 이메일로 보내 드립니다. 결제가 완료되면 예약이 확정됩니다.','방금 이 날짜가 예약되었습니다. 다른 날짜를 선택해 주세요.','연결에 실패했습니다. 잠시 후 다시 시도하시거나 게시판으로 문의해 주세요.']};
@@ -795,7 +795,7 @@ async function liveAvail(){const u=W18.AVAIL||(W18.API?W18.API+'?avail=1':'');if
  for(const k in r.booked)if(Array.isArray(r.booked[k]))BK[k]=r.booked[k];
  for(const k in r.rates||{})LR[k]=r.rates[k];
  renderList();renderDet();if(r.at)AT=r.at;stamp();const d=$('demo');if(d&&W18.BOOK)d.hidden=true}catch(e){}}
-var AT='';function stamp(){const d=$('demo');if(!d||!AT)return;const t=d.textContent;if(window.W18X&&W18X!=='cn'&&/^Availability/.test(t))return;const j=new Date(Date.parse(AT)+324e5).toISOString(),n=t.replace(/\d{4}-\d\d-\d\d(?: \d\d:\d\d JST)?/,j.slice(0,10)+' '+j.slice(11,16)+' JST');if(n!==t)d.textContent=n}
+var AT='';function stamp(){const d=$('demo');if(!d||!AT)return;const t=d.textContent;if(window.W18X&&W18X!=='cn'&&/^Availability/.test(t))return;const j=new Date(Date.parse(AT)+324e5).toISOString(),n=t.replace(/\d{4}[-\/]\d\d[-\/]\d\d(?: \d\d:\d\d JST)?/,j.slice(0,10).replace(/-/g,'/')+' '+j.slice(11,16)+' JST');if(n!==t)d.textContent=n}
 if($('demo'))new MutationObserver(stamp).observe($('demo'),{childList:true,characterData:true,subtree:true});
 liveAvail();setInterval(liveAvail,5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)liveAvail()});
 $('xC').addEventListener('click',()=>$('dlg').close());
@@ -834,7 +834,7 @@ const bs=[...pg.children];const ld=()=>im.forEach(i=>{if(i.dataset.src){i.src=i.
 function go(n){const pv=im[k];pv.classList.add('out');setTimeout(()=>pv.classList.remove('out'),2600);im[k].classList.remove('on');bs[k].classList.remove('on');k=(n+im.length)%im.length;void im[k].offsetWidth;im[k].classList.add('on');bs[k].classList.add('on');clearTimeout(tm);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tm=setTimeout(()=>go(k+1),7000)}
 bs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));if(im.length)go(0);
 const top=document.getElementById('top');const onS=()=>top.classList.toggle('solid',scrollY>innerHeight*.6||innerWidth<=860&&scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
-const P=['fox_202_s','503_002','fox_502_s','601_003','fox_203_s','502_002','fox_702b_s','702_001','fox_601_s','201_004','fox_503_s','203_001'];
+const P=['fox_202_s','503_002','fox_502_s','601_003','fox_203b_s','502_002','fox_702b_s','702_001','fox_601_s','201_004','fox_503_s','203_001'];
 document.getElementById('track').innerHTML=P.concat(P).map(p=>`<img loading="lazy" decoding="async" src="photos/${p}.jpg" alt="" loading="lazy">`).join('');
 }</script>
 <script>{
@@ -922,7 +922,7 @@ return `<div class="gm ${m.w==='me'?'me':''}"><div class="who">${ESC(who)}${m.d?
 window.gRender=function(){const g=G[LL()];$('gsT').textContent=g.gT;for(const k of['gL','lgk','lgp','gbtn','gdemo'])$(k).textContent=g[k];$('navG').textContent=g.gT;$('gout').textContent=g.out;$('gcT').textContent=g.cT;$('gcS').textContent=g.cS;$('gsend').textContent=g.send;
  $('gq').innerHTML=g.quick.map(q=>`<button type="button">${ESC(q)}</button>`).join('');
  if($('gerr').textContent)$('gerr').textContent=g.gerr;
- if(me){const b=BK[me];$('gname').textContent=g.hi(b.name);const R=W18.ROOMS.find(x=>x.id===b.room);$('ginfo').textContent=`${W18.nm(R)} · ${R.f}F · ${b.ci} – ${b.co} · ${b.n} ${g.ppl}`;$('gd').innerHTML=guide(g);renderChat()}};
+ if(me){const b=BK[me];$('gname').textContent=g.hi(b.name);const R=W18.ROOMS.find(x=>x.id===b.room);$('ginfo').textContent=`${W18.nm(R)} · ${R.f}F · ${b.ci.replace(/-/g,'/')} – ${b.co.replace(/-/g,'/')} · ${b.n} ${g.ppl}`;$('gd').innerHTML=guide(g);renderChat()}};
 function enter(k){me=k;TH=load(k)||[];$('glog').hidden=true;$('gdemo').hidden=true;$('gerr').textContent='';$('gin').hidden=false;gRender()}
 $('glog').addEventListener('submit',e=>{e.preventDefault();const k=$('gk').value.trim().toUpperCase(),p=$('gpw').value.trim();if(BK[k]&&BK[k].pw===p){$('gpw').value='';enter(k)}else{$('gerr').textContent=G[LL()].gerr}});
 $('gout').addEventListener('click',()=>{me=null;$('gin').hidden=true;$('glog').hidden=false;$('gdemo').hidden=false});
@@ -938,7 +938,7 @@ gRender();
 
 <script>{
 const $=i=>document.getElementById(i);const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const X={zh:['七間房，八隻狐狸','北海道的北狐（キタキツネ）是札幌近郊的常客。我們讓每間房都有一隻自己的狐狸，房裡掛著牠的無框畫；最寬敞的 702 住著一對好朋友。照片都是主人二十年前在北海道親手拍的。','照片為北海道的野生北狐。在野外遇到狐狸請不要餵食或觸摸——牠們可能帶有寄生蟲（包蟲），餵食也會讓牠們失去野性。','號房','狐狸','看全部狐狸照片 →'],
+const X={zh:['七間房，八隻狐狸','北海道的北狐（キタキツネ）是札幌近郊的常客。我們讓每間房都有一隻自己的狐狸，房裡掛著牠的無框畫；最寬敞的 702 住著一對好朋友。照片都是主人二十年前在北海道親手拍的。','照片為北海道的野生北狐。在野外遇到狐狸請不要餵食或觸摸——牠們可能帶有體外寄生蟲和包蟲，餵食也會讓牠們失去野性。','號房','狐狸','看全部狐狸照片 →'],
 ja:['7部屋、8匹のキタキツネ','札幌近郊でよく出会うキタキツネ。ONE’s SAPPOROでは各部屋に1匹ずつ、その子のキャンバスアートを飾っています。いちばん広い702には仲良しの2匹が。写真はすべてオーナーが20年前に北海道で撮影したものです。','写真は北海道の野生のキタキツネです。見かけてもエサをあげたり触ったりしないでください（エキノコックスの心配があり、野生の暮らしも乱れます）。','号室','キツネ','キツネ写真をすべて見る →'],
 en:['Seven suites, eight foxes','Ezo red foxes are regular neighbours around Sapporo. Each suite has its own fox, with its canvas print on the wall — and our largest, 702, is home to a pair. Every photo was taken by our owner in Hokkaido twenty years ago.','These are wild Ezo red foxes from Hokkaido. If you meet one, please don\'t feed or touch it — they can carry parasites (echinococcus), and feeding takes away their wildness.','Suite ','Foxes','See all fox photos →'],ko:['객실 일곱, 여우 여덟','홋카이도의 북여우(키타키쓰네)는 삿포로 근교의 단골 이웃입니다. 객실마다 자기 여우가 한 마리씩 있고, 방에는 그 여우의 캔버스 액자가 걸려 있습니다. 가장 넓은 702에는 단짝 두 마리가 살아요. 사진은 모두 주인이 20년 전 홋카이도에서 직접 찍었습니다.','사진 속 여우는 모두 홋카이도의 야생 북여우입니다. 만나더라도 먹이를 주거나 만지지 마세요. 기생충(에키노코쿠스)을 옮길 수 있고, 먹이를 주면 야생성을 잃게 됩니다.','객실 ','여우','여우 사진 모두 보기 →']};
 const FST={"zh": "這七間房，是我們在札幌西18丁目慢慢整理出來的家。二十年前，我在北海道的秋雨裡遇見幾隻北狐，拍下了這些照片；現在牠們回到札幌，一間房一隻，掛在牆上等你回來。我們沒有櫃台，但每一則訊息都有人認真回覆。希望你在這裡，像住在自己的家一樣自在。", "ja": "札幌・西18丁目で、少しずつ整えてきた7つの部屋です。20年前、秋雨の北海道でキタキツネたちに出会い、この写真を撮りました。いま彼らは札幌に戻り、1部屋に1匹ずつ、壁であなたの帰りを待っています。フロントはありませんが、メッセージには必ずスタッフがお返事します。自分の家のように、のんびり過ごしてください。", "en": "These seven suites are a home we have put together, little by little, in Nishi-18-chome. Twenty years ago I met some Ezo red foxes in the autumn rain of Hokkaido and took these photos; now they are back in Sapporo, one to a suite, waiting on the wall for you. There is no front desk, but a real person answers every message. We hope you feel as at home here as in your own place.", "ko": "이 일곱 객실은 삿포로 니시18초메에서 조금씩 가꿔 온 집입니다. 20년 전 홋카이도의 가을비 속에서 북여우들을 만나 이 사진들을 찍었고, 이제 그 여우들이 삿포로로 돌아와 객실마다 한 마리씩 벽에서 당신을 기다립니다. 프런트는 없지만 모든 메시지에 직원이 직접 답합니다. 내 집처럼 편안하게 머무르시길 바랍니다."};

@@ -11,7 +11,7 @@ const nm=r=>`${r.b} ${r.id}`;
 const FOX={
 '201':{img:['fox_201'],n:{zh:'琥珀',ja:'コハク',en:'Kohaku',ko:'코하쿠'},r:'Kohaku',l:{zh:'琥珀色的眼睛，第一眼就讓人記住。',ja:'琥珀色の瞳、一度見たら忘れられない。',en:'Amber eyes you won\'t forget.',ko:'한번 보면 잊을 수 없는 호박색 눈동자.'}},
 '202':{img:['fox_202'],n:{zh:'紅葉',ja:'モミジ',en:'Momiji',ko:'모미지'},r:'Momiji',l:{zh:'喜歡坐在紅葉前看風景。',ja:'紅葉の前で景色を眺めるのが好き。',en:'Likes to sit and watch the autumn leaves.',ko:'단풍 앞에 앉아 풍경 보는 걸 좋아해요.'}},
-'203':{img:['fox_203'],n:{zh:'芒草',ja:'ススキ',en:'Susuki',ko:'스스키'},r:'Susuki',l:{zh:'安靜地穿過芒草叢，在草地裡等你回家。',ja:'ススキの原をそっと歩き、帰りを待つ。',en:'Slips quietly through the tall grass, waiting for you.',ko:'억새 사이를 조용히 지나 풀밭에서 당신을 기다려요.'}},
+'203':{img:['fox_203b'],n:{zh:'芒草',ja:'ススキ',en:'Susuki',ko:'스스키'},r:'Susuki',l:{zh:'安靜地穿過芒草叢，在草地裡等你回家。',ja:'ススキの原をそっと歩き、帰りを待つ。',en:'Slips quietly through the tall grass, waiting for you.',ko:'억새 사이를 조용히 지나 풀밭에서 당신을 기다려요.'}},
 '502':{img:['fox_502'],n:{zh:'哈欠',ja:'アクビ',en:'Akubi',ko:'아쿠비'},r:'Akubi',l:{zh:'最愛睡覺，看著牠就想打哈欠。',ja:'寝るのが大好き、見ているとあくびがうつる。',en:'Loves naps — its yawns are contagious.',ko:'낮잠을 제일 좋아해요. 보고 있으면 하품이 옮아요.'}},
 '503':{img:['fox_503'],n:{zh:'黃豆粉',ja:'キナコ',en:'Kinako',ko:'키나코'},r:'Kinako',l:{zh:'用溫柔的眼神迎接你，是 ONE’s SAPPORO 的招牌。',ja:'まっすぐな瞳でお出迎え、ONE’s SAPPOROの看板狐。',en:'Greets you eye to eye — the face of ONE’s SAPPORO.',ko:'똑바른 눈빛으로 맞아 주는 ONE’s SAPPORO의 간판 여우.'}},
 '601':{img:['fox_601'],n:{zh:'疾風',ja:'ハヤテ',en:'Hayate',ko:'하야테'},r:'Hayate',l:{zh:'眼神專注，動作最快。',ja:'まなざし鋭く、いちばん素早い。',en:'Sharp-eyed and the quickest of all.',ko:'눈빛이 날카롭고 가장 재빨라요.'}},
