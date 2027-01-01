@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '3,13,23,33,43,53 * * * *' # check the Agoda calendars every 10 minutes
+    - cron: '3,13,23,33,43,53 * * * *' # backup copy; the live sync is avail-live.js
   workflow_dispatch:
 
 permissions:
@@ -45,6 +45,17 @@ jobs:
         run: node .github/scripts/avail.mjs ../dist/avail.json
         env:
           AGODA_ICAL: ${{ secrets.AGODA_ICAL }}
+      - name: Live Agoda sync (runs on Cloudflare when a visitor opens the site)
+        run: |
+          mkdir -p functions
+          cp .github/scripts/avail-live.js functions/avail.json.js
+          if [ -n "$AGODA_ICAL" ] && [ "$GITHUB_EVENT_NAME" != schedule ]; then
+            printf '%s' "$AGODA_ICAL" | npx --yes wrangler@4 pages secret put AGODA_ICAL --project-name=onessapporo
+          fi
+        env:
+          AGODA_ICAL: ${{ secrets.AGODA_ICAL }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 76c71b1d8337fa1cd4b8d7abc3078766
       - name: Deploy
         if: github.event_name != 'schedule' || steps.avail.outputs.changed == 'true'
         run: npx --yes wrangler@4 pages deploy ../dist --project-name=onessapporo --branch=main
