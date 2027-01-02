@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月租申請｜北狐之宿 ONE’s SAPPORO</title><link rel="icon" type="image/jpeg" href="/photos/logo.jpg"><link rel="apple-touch-icon" href="/photos/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Serif+TC:wght@200;300;400;500;700&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbfcfc;--card:#ffffff;--ink:#23272c;--mut:#646b73;--em:#2f4a62;--line:#e1e6ea;--serif:"Shippori Mincho","Noto Serif TC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#ffffff,#f1f4f7);color:var(--ink);font:16px/1.85 "Noto Sans TC",system-ui,sans-serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(4vw,16px);border-bottom:1px solid var(--line)}
+header a{color:var(--ink);text-decoration:none;font:500 20px var(--serif);letter-spacing:.06em}
+.lang{display:flex;gap:4px}
+.lang button{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:13px inherit;cursor:pointer;min-height:34px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:900px;margin:0 auto;padding:48px max(5vw,16px) 80px}
+h1{font:500 clamp(26px,3.4vw,38px)/1.4 var(--serif);letter-spacing:.04em;margin:0 0 8px}
+h2{font:500 22px var(--serif);margin:56px 0 14px;padding-top:8px;border-top:1px solid var(--line)}
+.lead{color:var(--mut);margin:0 0 24px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:14px 10px;border-bottom:1px solid var(--line)}
+th{width:30%;font-weight:400;color:var(--mut)}
+td{white-space:pre-line;overflow-wrap:anywhere}
+.tbd{color:#a85f00;background:#fff4e0;border-bottom:1px dashed #a85f00}
+.pol{list-style:none;padding:0;margin:0}
+.pol li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pol b{font-weight:500}
+.note{color:var(--mut);font-size:14px;white-space:pre-line}
+footer{border-top:1px solid var(--line);padding:22px max(4vw,16px);color:var(--mut);font-size:14px}
+footer a{color:inherit}
+@media(max-width:600px){table,tbody,tr{display:block;width:100%}th,td{display:block;width:100%;padding:6px 0;overflow-wrap:anywhere}th{padding-top:14px;border:0}}
+.lang{flex-wrap:wrap}html,body{overflow-x:clip}</style>
+</head>
+<body>
+<header><a href="index.html" id="home">北狐之宿 ONE’s SAPPORO</a>
+<div class="lang" role="group" aria-label="language"><button data-l="ja">日本語</button><button data-l="zh">中文</button><button data-l="en">EN</button><button data-l="ko">한국어</button></div></header>
+<main id="m"></main>
+<footer id="f"></footer>
+<style>
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin:28px 0 0}
+form label{display:flex;flex-direction:column;gap:6px;color:var(--mut);font-size:14px;min-width:0}
+form .w{grid-column:1/-1}
+form input,form select,form textarea{width:100%;min-width:0;font-family:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:#fff;border:1px solid #b9c2ca;border-radius:6px;padding:11px 12px;min-height:46px}
+form textarea{min-height:110px;resize:vertical}
+form :focus-visible,.btn:focus-visible{outline:2px solid var(--em);outline-offset:2px}
+.btn{font-family:inherit;font-size:16px;border:1px solid var(--em);background:var(--em);color:#fff;border-radius:999px;padding:12px 28px;min-height:48px;cursor:pointer}
+.btn.s{background:transparent;color:var(--em)}
+.steps{padding-left:1.3em;margin:0}.steps li{padding:5px 0}
+#done{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+#done pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.8 inherit;font-family:inherit;background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+</style>
+<script src="w18data.js"></script>
+<script>
+const MAIL=['tryerr.staff+ones','jenshawnwang'].map(x=>x+'@gmail.com');
+const D={
+zh:{t:'月租申請',l:'想在札幌住一個月以上，可以在這裡提出申請。',
+ sh:'申請流程',st:['填寫下面的表單，用 Email 寄給我們。','管理公司トライ確認空房和條件後回覆您。','雙方同意租金與條件，訂好租約後才成立。'],
+ n:'這是申請，不是訂房，送出後不會扣款。月租金、押金、水電費等費用依房間、月份和租期而定，會在回覆時告訴您。',
+ fh:'申請內容',room:'想住的房間',any:'都可以，請推薦',p:'人',d:'希望入住日期',m:'租期',mo:n=>n+' 個月',more:'超過 12 個月',g:'入住人數',nm:'姓名',em:'Email',tel:'電話（可不填）',pu:'用途',pus:['工作、出差','留學','長期旅行','搬家、換屋期間','其他'],ms:'其他需求（可不填）',
+ b:'建立申請信',ok:'申請信準備好了',oks:'請按「用 Email 寄出」，在您的郵件程式按傳送才算送出。沒有開啟郵件程式的話，請複製內容寄到：',send:'用 Email 寄出',cp:'複製內容',cpd:'已複製',cpf:'無法複製，請長按上面的文字複製',over:(r,n)=>`${r} 號房最多住 ${n} 人`,home:'回首頁'},
+ja:{t:'マンスリー入居のお申し込み',l:'札幌で1か月以上の滞在をご希望の方は、こちらからお申し込みください。',
+ sh:'お申し込みの流れ',st:['下のフォームに入力し、メールでお送りください。','管理会社トライが空室と条件を確認し、ご返信します。','賃料と条件にご同意のうえ、賃貸借契約を結んだ時点で成立します。'],
+ n:'これはお申し込みであり、予約ではありません。送信時に料金は発生しません。月額賃料、敷金、水道光熱費などはお部屋・季節・期間によって異なるため、ご返信時にご案内します。',
+ fh:'お申し込み内容',room:'ご希望のお部屋',any:'おまかせ',p:'名',d:'入居希望日',m:'期間',mo:n=>n+'か月',more:'12か月以上',g:'入居人数',nm:'お名前',em:'メールアドレス',tel:'電話番号（任意）',pu:'ご利用目的',pus:['仕事・出張','留学','長期旅行','引っ越し・住み替え','その他'],ms:'その他のご要望（任意）',
+ b:'申込メールを作成',ok:'申込メールができました',oks:'「メールで送る」を押し、メールアプリで送信すると完了です。メールアプリが開かない場合は、内容をコピーして次の宛先へお送りください：',send:'メールで送る',cp:'内容をコピー',cpd:'コピーしました',cpf:'コピーできません。上の文章を長押ししてコピーしてください',over:(r,n)=>`${r}号室の定員は${n}名です`,home:'ホームへ戻る'},
+en:{t:'Monthly stay application',l:'Planning to stay in Sapporo for a month or longer? Apply here.',
+ sh:'How it works',st:['Fill in the form below and email it to us.','Our management company, Try Co., Ltd., checks availability and terms, then replies.','The stay is confirmed once both sides agree on the rent and terms and sign a lease.'],
+ n:'This is an application, not a booking, and nothing is charged when you send it. Monthly rent, deposit and utilities depend on the room, season and length of stay; we will explain them in our reply.',
+ fh:'Your application',room:'Preferred room',any:'No preference',p:'guests',d:'Move-in date',m:'Length of stay',mo:n=>n+(n>1?' months':' month'),more:'More than 12 months',g:'Number of people',nm:'Name',em:'Email',tel:'Phone (optional)',pu:'Purpose',pus:['Work','Study','Long trip','Between homes','Other'],ms:'Other requests (optional)',
+ b:'Prepare my email',ok:'Your email is ready',oks:'Press “Send by email”, then press send in your email app to complete your application. If no app opens, copy the text and email it to:',send:'Send by email',cp:'Copy text',cpd:'Copied',cpf:'Could not copy. Press and hold the text above to copy it',over:(r,n)=>`Room ${r} sleeps up to ${n}`,home:'Back to home'},
+ko:{t:'월 단위 입주 신청',l:'삿포로에서 한 달 이상 지내고 싶으시면 여기에서 신청해 주세요.',
+ sh:'신청 절차',st:['아래 양식을 작성해 이메일로 보내 주세요.','관리 회사 트라이가 빈방과 조건을 확인한 뒤 답장드립니다.','임대료와 조건에 서로 동의하고 임대차 계약을 맺으면 확정됩니다.'],
+ n:'이것은 신청이며 예약이 아닙니다. 보내도 요금이 청구되지 않습니다. 월세, 보증금, 공과금은 객실, 계절, 기간에 따라 다르며 답장에서 안내드립니다.',
+ fh:'신청 내용',room:'희망 객실',any:'상관없음',p:'명',d:'입주 희망일',m:'기간',mo:n=>n+'개월',more:'12개월 초과',g:'입주 인원',nm:'이름',em:'이메일',tel:'전화번호 (선택)',pu:'이용 목적',pus:['업무·출장','유학','장기 여행','이사 기간','기타'],ms:'기타 요청 (선택)',
+ b:'신청 메일 만들기',ok:'신청 메일이 준비되었습니다',oks:'「이메일로 보내기」를 누른 뒤 메일 앱에서 전송하면 완료됩니다. 메일 앱이 열리지 않으면 내용을 복사해 다음 주소로 보내 주세요:',send:'이메일로 보내기',cp:'내용 복사',cpd:'복사했습니다',cpf:'복사할 수 없습니다. 위 글을 길게 눌러 복사해 주세요',over:(r,n)=>`${r}호는 최대 ${n}명입니다`,home:'홈으로'}};
+const $=i=>document.getElementById(i);let L='zh';
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+function r(l){const keep={};document.querySelectorAll('form [id]').forEach(e=>keep[e.id]=e.value);L=l;const d=D[l];
+document.documentElement.lang=l=='zh'?'zh-Hant':l;document.title=d.t+'｜北狐之宿 ONE’s SAPPORO';
+const op=(v,t)=>`<option value="${v}">${t}</option>`;
+$('m').innerHTML=`<h1>${d.t}</h1><p class="lead">${d.l}</p>
+<h2>${d.sh}</h2><ol class="steps">${d.st.map(s=>`<li>${s}</li>`).join('')}</ol><p class="note">${d.n}</p>
+<h2>${d.fh}</h2><form id="fm">
+<label>${d.room}<select id="room">${op('',d.any)}${W18.ROOMS.map(x=>op(x.id,`${x.id}（${x.g} ${d.p}）`)).join('')}</select></label>
+<label>${d.g}<input id="g" type="number" inputmode="numeric" min="1" max="5" value="1" required></label>
+<label>${d.d}<input id="d" type="date" min="${today()}" required></label>
+<label>${d.m}<select id="mo">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>op(n,d.mo(n))).join('')}${op('12+',d.more)}</select></label>
+<label>${d.nm}<input id="nm" autocomplete="name" maxlength="80" required></label>
+<label>${d.em}<input id="em" type="email" autocomplete="email" maxlength="120" required></label>
+<label>${d.tel}<input id="tel" type="tel" autocomplete="tel" maxlength="40"></label>
+<label>${d.pu}<select id="pu">${d.pus.map((p,i)=>op(i,p)).join('')}</select></label>
+<label class="w">${d.ms}<textarea id="ms" maxlength="800"></textarea></label>
+<div class="w"><button class="btn">${d.b}</button></div></form><div id="done" hidden tabindex="-1"></div>`;
+for(const k in keep)if($(k))$(k).value=keep[k];
+const lim=()=>{const x=W18.ROOMS.find(x=>x.id===$('room').value),n=x?x.g:5;$('g').max=n;$('g').setCustomValidity(+$('g').value>n&&x?d.over(x.id,n):'')};
+$('room').onchange=$('g').oninput=lim;lim();
+$('fm').oninput=()=>{$('done').hidden=true};
+$('fm').onsubmit=e=>{e.preventDefault();lim();if(!$('fm').reportValidity())return;done()};
+const q=l!=='zh'?'?l='+l:'';$('home').href='index.html'+q;$('f').innerHTML=`北狐之宿 ONE’s SAPPORO｜<a href="index.html${q}">${d.home}</a> ｜ <a href="legal.html${q}">特定商取引法</a>`;
+document.querySelectorAll('.lang button[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
+/* 申請信一律附日文欄位名，方便トライ閱讀 */
+function text(){const J=D.ja,v=i=>$(i).value.trim(),row=(j,o,x)=>`${j}${L==='ja'||j===o?'':' / '+o}: ${x||'-'}`,d=D[L],mo=v('mo');
+return ['【マンスリー入居申込】 ONE’s SAPPORO','',row('お部屋',d.room,v('room')||J.any),row('入居希望日',d.d,v('d').replace(/-/g,'/')),row('期間',d.m,mo==='12+'?J.more:J.mo(+mo)),row('人数',d.g,v('g')),row('お名前',d.nm,v('nm')),row('メール',d.em,v('em')),row('電話',d.tel,v('tel')),row('目的',d.pu,J.pus[+v('pu')]),row('ご要望',d.ms,v('ms')),'言語: '+(window.W18X||L)].join('\n')}
+function done(){const d=D[L],t=text(),x=$('done');
+x.innerHTML=`<h2 style="margin-top:0;border:0">${d.ok}</h2><p>${d.oks} <b translate="no">${MAIL.join(', ')}</b></p><pre></pre><div class="row"><a class="btn" style="text-decoration:none" id="snd">${d.send}</a><button type="button" class="btn s" id="cp">${d.cp}</button></div>`;
+x.querySelector('pre').textContent=t;
+$('snd').href='mailto:'+MAIL.map(x=>x.replace('+','%2B')).join(',')+'?subject='+encodeURIComponent('マンスリー入居申込 '+$('d').value.replace(/-/g,'/')+' '+$('nm').value.trim())+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'));
+$('cp').onclick=()=>{const b=$('cp');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>b.textContent=d.cpd,()=>b.textContent=d.cpf)};
+x.hidden=false;x.focus({preventScroll:true});x.scrollIntoView({block:'start'})}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>r(b.dataset.l));
+{const ql=new URLSearchParams(location.search).get('l');r(D[ql]?ql:'zh')}
+</script>
+<style>button[data-x] span{display:none}button[data-x][aria-pressed=true] span{display:inline}button[data-x] .flg{width:18px;height:12px;vertical-align:-1px}.lang button span{display:none}.lang button[aria-pressed=true] span{display:inline}.lang button .flg{margin-inline-end:0}.lang button[aria-pressed=true] .flg{margin-inline-end:5px}@media(max-width:700px){.lang button span,button[data-x] span{display:none!important}.lang button .flg{margin:0!important}}.brand{white-space:nowrap}html[lang="zh-Hant"] body,html[lang="zh-Hant"] button,html[lang="zh-Hant"] input,html[lang="zh-Hant"] select,html[lang="zh-Hant"] textarea{font-family:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif}html[lang="zh-Hant"]{--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}html[lang="zh-Hant"] h1,html[lang="zh-Hant"] h2,html[lang="zh-Hant"] h3{font-weight:500!important}html[lang="zh-Hant"] .hf,html[lang="zh-Hant"] .brand{font-weight:500!important}html[lang="zh-Hant"] body{font-weight:400}html[lang="zh-Hant"] b,html[lang="zh-Hant"] strong,html[lang="zh-Hant"] .btn{font-weight:600}.brand{font-family:Georgia,"Times New Roman","Noto Serif TC",serif!important}</style>
+<script>/*x18*/(function(){var F={
+cn:['简体中文','<rect width="30" height="20" fill="#de2910"/><polygon points="5,2.2 5.94,4.9 8.8,4.96 6.52,6.7 7.35,9.44 5,7.8 2.65,9.44 3.48,6.7 1.2,4.96 4.06,4.9" fill="#ffde00"/><circle cx="10" cy="2" r=".8" fill="#ffde00"/><circle cx="12" cy="4" r=".8" fill="#ffde00"/><circle cx="12" cy="7" r=".8" fill="#ffde00"/><circle cx="10" cy="9" r=".8" fill="#ffde00"/>'],
+th:['ไทย','<rect width="30" height="20" fill="#a51931"/><rect y="3.33" width="30" height="13.34" fill="#f4f5f8"/><rect y="6.67" width="30" height="6.66" fill="#2d2a4a"/>'],
+vi:['Tiếng Việt','<rect width="30" height="20" fill="#da251d"/><polygon points="15,4 16.76,9.43 22.47,9.43 17.85,12.79 19.62,18.22 15,14.86 10.38,18.22 12.15,12.79 7.53,9.43 13.24,9.43" fill="#ffff00"/>'],
+tl:['Filipino','<rect width="30" height="10" fill="#0038a8"/><rect y="10" width="30" height="10" fill="#ce1126"/><polygon points="0,0 17.3,10 0,20" fill="#fff"/><circle cx="5.8" cy="10" r="2.4" fill="#fcd116"/>'],
+id:['Indonesia','<rect width="30" height="10" fill="#ce1126"/><rect y="10" width="30" height="10" fill="#fff"/>'],
+hi:['हिन्दी','<rect width="30" height="6.67" fill="#ff9933"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".6"/><circle cx="15" cy="10" r=".5" fill="#000080"/>']};
+var box=document.querySelector('.lang')||((document.querySelector('button[data-l]')||{}).parentNode);if(!box)return;var q=new URLSearchParams(location.search).get('l');
+function go(k){var u=new URL(location.href);if(k==='zh')u.searchParams.delete('l');else u.searchParams.set('l',k);location.href=u.toString()}
+Object.keys(F).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.x=k;b.title=F[k][0];b.setAttribute('aria-pressed','false');
+b.innerHTML='<svg class="flg" viewBox="0 0 30 20" aria-hidden="true">'+F[k][1]+'</svg><span>'+F[k][0]+'</span>';
+b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();go(k)},true);var zb=box.querySelector('button[data-l="zh"]');if(k==='cn'&&zb)zb.after(b);else box.appendChild(b)});
+box.querySelectorAll('button[data-l]').forEach(function(b){if(!b.title)b.title=(b.textContent||'').trim()});
+if(!F[q])return;
+window.W18X=q;var en=box.querySelector('button[data-l="'+(q==='cn'?'zh':'en')+'"]');if(en)en.click();
+document.documentElement.lang=q==='tl'?'fil':q==='cn'?'zh-Hans':q;
+try{var u=new URL(location.href);u.searchParams.set('l',q);history.replaceState(null,'',u.toString())}catch(e){}
+function mark(){box.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.x===q?'true':'false')})}mark();setTimeout(mark,300);
+box.querySelectorAll('button[data-l]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();go(b.dataset.l)},true)});
+var s=document.createElement('script');s.src='x18.js';document.body.appendChild(s);})();</script>
+</body>
+</html>
